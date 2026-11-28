@@ -21,6 +21,8 @@
 #      и шаги 6–8 ещё раз, уже с включённой поправкой
 #  10. введённая сумма после закрытия: по сроку из настроек (12 ч по умолчанию,
 #      24 ч, «всегда», «пока приложение открыто»)
+#  11. «Добавить валюту» с открытой клавиатурой: прокруткой видна последняя строка
+#  12. поиск валют: страна с подсказкой «почему нашлась», неверная раскладка, названия
 #
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -37,7 +39,8 @@ WORK=$(mktemp -d)
 # Что бы ни случилось, сеть на эмуляторе возвращаем: иначе после упавшего
 # прогона все следующие падали бы уже на первом шаге.
 net_on() { adb shell svc wifi enable >/dev/null 2>&1; adb shell svc data enable >/dev/null 2>&1; true; }
-trap 'net_on; rm -rf "$WORK"' EXIT
+# шаг 11 укорачивает экран — тоже возвращаем
+trap 'net_on; adb shell wm size reset >/dev/null 2>&1; rm -rf "$WORK"' EXIT
 fail() {
   echo "✗ $*" >&2
   echo "  что на экране:" >&2
@@ -93,7 +96,7 @@ wake()    { adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
 
 steps_basic() {
 # ── 1. холодный старт: ни кэша, ни настроек ────────────────────────────────
-echo "→ 1/10 холодный старт"
+echo "→ 1/12 холодный старт"
 adb shell pm clear $PKG >/dev/null
 adb logcat -c
 wake
@@ -113,7 +116,7 @@ sleep 2; n=$(fetches)
 echo "  ✓ курсы на экране, запросов: 1"
 
 # ── 2. частые нажатия не должны долбить API ────────────────────────────────
-echo "→ 2/10 защита от частых нажатий"
+echo "→ 2/12 защита от частых нажатий"
 screen
 BTN=$(grep -o 'resource-id="[^"]*btnRefresh"[^$]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' "$WORK/ui.txt" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1)
 [ -n "$BTN" ] || fail "не нашёл кнопку «обновить» на экране"
@@ -139,7 +142,7 @@ after=$(fetches)
 echo "  ✓ 1 нажатие → 1 запрос, следующие 11 за ${spent} с → 0 лишних"
 
 # ── 3. но кнопка не должна умирать насовсем ────────────────────────────────
-echo "→ 3/10 кнопка жива после паузы"
+echo "→ 3/12 кнопка жива после паузы"
 sleep 11
 adb shell input tap $TX $TY
 sleep 6
@@ -147,7 +150,7 @@ sleep 6
 echo "  ✓ после паузы запрос уходит"
 
 # ── 4. без сети работаем по кэшу ───────────────────────────────────────────
-echo "→ 4/10 поведение без сети"
+echo "→ 4/12 поведение без сети"
 adb shell svc wifi disable; adb shell svc data disable
 # Убеждаемся, что сеть действительно пропала: если команда не сработала,
 # приложение возьмёт свежие курсы, и проверка «работает по кэшу» прошла бы зря.
@@ -164,7 +167,7 @@ net_on
 [ "$offline_ok" -eq 1 ] || fail "без сети приложение не показало курсы из кэша с пометкой «Offline»"
 echo "  ✓ без сети считает по кэшу и пишет «Offline»"
 
-echo "→ 5/10 в фоне автообновление стоит"
+echo "→ 5/12 в фоне автообновление стоит"
 # Ждём запись в журнале с опросом, а не фиксированной паузой: медленному
 # эмулятору иногда не хватало трёх секунд, и тест падал через раз.
 wait_log() {   # wait_log <текст> <файл>
@@ -338,25 +341,25 @@ adb shell input keyevent KEYCODE_BACK
 }
 
 if from 6; then
-echo "→ 6/10 клавиатура убирается"
+echo "→ 6/12 клавиатура убирается"
 step_keyboard
 echo "  ✓ «Готово», тап по пустому месту и значок в шапке закрывают клавиатуру; активная строка не меняется"
 fi
 
 if from 7; then
-echo "→ 7/10 после клавиатуры список встаёт на место"
+echo "→ 7/12 после клавиатуры список встаёт на место"
 step_list_restore
 echo "  ✓ после «Готово», «Назад» и значка в шапке список стоит как до клавиатуры"
 fi
 
 if from 8; then
-echo "→ 8/10 тап по любому месту карточки открывает ввод"
+echo "→ 8/12 тап по любому месту карточки открывает ввод"
 step_card_tap
 echo "  ✓ тап по названию валюты: строка активна, клавиатура открыта, число выделено целиком"
 fi
 
 if from 9; then
-echo "→ 9/10 поправка к курсу"
+echo "→ 9/12 поправка к курсу"
 # Проверки не зависят от языка: в шагах 6–9 язык приложения — язык эмулятора,
 # поэтому элементы ищем по идентификаторам, а тексты сравниваем между собой.
 usd_rate() { grep -o 'text="1 EUR = [0-9.]* USD"' "$WORK/ui.txt" | grep -o '[0-9]\+\.[0-9]\+' | head -1 || true; }
@@ -493,7 +496,7 @@ ADJ=""
 fi
 
 if from 10; then
-echo "→ 10/10 сумма после закрытия приложения"
+echo "→ 10/12 сумма после закрытия приложения"
 # start_wait <что ждать на экране>: запуск без очистки данных
 start_wait() {
   wake; adb shell am start -n $ACT >/dev/null
@@ -550,6 +553,72 @@ launch_saved 'text="1 USD = ' EUR,USD,RSD "$SAVED" "$(ago 720)" '    <int name="
 launch_saved 'text="1 EUR = ' EUR,RSD "$SAVED" "$(ago 1)"
 [ "$(txt 'id/etAmount' 1)" = "42" ] || fail "валюту суммы убрали из списка, а старт не с 42 EUR (EUR «$(txt 'id/etAmount' 1)»)"
 echo "  ✓ 12 ч по умолчанию: сумма переживает закрытие, через 13 ч — снова 42; 24 ч и «Всегда» помнят; «Пока открыто» забывает"
+fi
+
+if from 11; then
+echo "→ 11/12 «Добавить валюту» с клавиатурой: прокруткой видны все найденные"
+# Экран как у невысокого телефона: при открытой клавиатуре на список остаётся
+# ~1 строка. Раньше у списка была постоянная высота, низ уходил под клавиатуру,
+# и прокрутка не доставала до последних строк. По «rub» последняя — AWG
+# (подстрока в «Aruba»): RUB, затем белорусские рубли, затем она.
+adb shell wm size 1080x1600
+launch_with EUR,USD
+for try in 1 2 3; do
+  screen; if onscreen 'id/etSearch'; then tap_on 'id/etSearch'; else tap_on 'id/btnAddCurrency'; fi
+  for i in $(seq 1 10); do sleep 0.5; kb_shown && break; done
+  kb_shown && break
+done
+kb_shown || fail "в «Добавить валюту» клавиатура не открылась"
+adb shell input text rub; sleep 1.5; screen
+read -r LX LT LR LB <<<"$(bounds 'id/listView')"
+[ -n "${LB:-}" ] || fail "нет списка валют в окне"
+seen=""
+for i in $(seq 1 25); do
+  screen; seen="$seen $(grep 'id/tvCode' "$WORK/ui.txt" | grep -o ' text="[A-Z0-9]*"' | cut -d'"' -f2 | tr '\n' ' ')"
+  echo "$seen" | grep -qw AWG && break
+  adb shell input swipe $(( (LX+LR)/2 )) $(( LB - 8 )) $(( (LX+LR)/2 )) $(( LT + 8 )) 400
+done
+kb_shown || fail "клавиатура закрылась при прокрутке — проверка не про то"
+echo "$seen" | grep -qw AWG || fail "при открытой клавиатуре прокруткой не дойти до последней строки AWG, видно:$(echo $seen | tr ' ' '\n' | awk '!a[$0]++' | paste -sd' ' -)"
+read -r _ RT _ RB <<<"$(bounds 'text="AWG"')"
+read -r _ CT _ _ <<<"$(bounds 'android:id/button2')"
+[ "$RB" -le "$CT" ] || fail "строка AWG под кнопкой «Отмена»: низ $RB, кнопка с $CT"
+adb shell input keyevent KEYCODE_BACK; adb shell input keyevent KEYCODE_BACK
+adb shell wm size reset
+echo "  ✓ экран 1080×1600, клавиатура открыта: по «rub» прокруткой видна последняя строка AWG, над кнопкой «Отмена»"
+fi
+
+if from 12; then
+echo "→ 12/12 поиск валют: страна, неверная раскладка, названия из словаря"
+# Сам алгоритм проверяет юнит-тест на общих случаях (tools/search/cases.json);
+# здесь — что окно им пользуется и показывает подсказку «почему нашлась».
+launch_with EUR,USD
+for try in 1 2 3; do
+  screen; if onscreen 'id/etSearch'; then tap_on 'id/etSearch'; else tap_on 'id/btnAddCurrency'; fi
+  for i in $(seq 1 10); do sleep 0.5; kb_shown && break; done
+  kb_shown && break
+done
+screen; onscreen 'id/etSearch' || fail "окно «Добавить валюту» не открылось"
+# первая строка текста в дампе — по атрибуту text до resource-id
+first_text() { screen; grep -o "text=\"[^\"]*\" resource-id=\"$PKG:id/$1\"" "$WORK/ui.txt" | head -1 | cut -d'"' -f2; }
+clear_search() { adb shell input keyevent KEYCODE_MOVE_END; adb shell input keyevent $(printf 'KEYCODE_DEL %.0s' $(seq 1 12)); }
+adb shell input text srb; sleep 1.5
+[ "$(first_text tvCode)" = RSD ] || fail "по «srb» первой не RSD: $(first_text tvCode)"
+[ "$(first_text tvWhy)" = "Serbia → RSD" ] || fail "по «srb» подсказка «$(first_text tvWhy)», ждали «Serbia → RSD»"
+clear_search; adb shell input text lbyfh; sleep 1.5
+[ "$(first_text tvCode)" = RSD ] || fail "по «lbyfh» (динар в латинской раскладке) первой не RSD: $(first_text tvCode)"
+clear_search; adb shell input text bitcoin; sleep 1.5
+[ "$(first_text tvCode)" = BTC ] && [ "$(first_text tvName)" = Bitcoin ] || fail "по «bitcoin» первой «$(first_text tvCode) $(first_text tvName)», ждали «BTC Bitcoin»"
+# убрали клавиатуру — список снова во всю высоту (раньше оставался коротким, как под клавиатурой)
+clear_search; adb shell input text '\$'; sleep 1.5; screen
+read -r _ T1 _ B1 <<<"$(bounds 'id/listView')"
+adb shell input keyevent KEYCODE_BACK; sleep 1.5
+kb_shown && fail "клавиша «Назад» не убрала клавиатуру"
+screen; onscreen 'id/etSearch' || fail "«Назад» закрыла окно вместо клавиатуры"
+read -r _ T2 _ B2 <<<"$(bounds 'id/listView')"
+[ $(( B2 - T2 )) -gt $(( (B1 - T1) * 3 / 2 )) ] || fail "клавиатуру убрали, а список не вырос: $(( B1 - T1 )) → $(( B2 - T2 )) px"
+adb shell input keyevent KEYCODE_BACK
+echo "  ✓ «srb» → RSD с подсказкой «Serbia → RSD», «lbyfh» → RSD, «bitcoin» → BTC Bitcoin; без клавиатуры список вырос $(( B1 - T1 )) → $(( B2 - T2 )) px"
 fi
 
 echo "✓ Android smoke пройден"

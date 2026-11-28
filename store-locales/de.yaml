@@ -65,7 +65,7 @@ description: 'FIXXE ist ein schneller, aufgeräumter Währungsrechner mit aktuel
   Eine der Reserve-Kursquellen: Rates By Exchange Rate API.
 
   '
-whats_new: "Kleine Verbesserungen und Fehlerbehebungen."
+whats_new: "Schlauere Währungssuche: nach Land, in jeder Sprache, nach Symbol oder Spitzname — sogar mit Tippfehler oder falschem Tastaturlayout."
 landing:
   credit_prefix: "Eine der Reserve-Kursquellen:"
   page_title: FIXXE — Währungsrechner

@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  Окно «Добавить валюту» — веб-версия. Открывается безголовым Chrome из
+  tools/smoke-web.sh; результат пишется в <pre id="result"> как PASS/FAIL.
+
+  1. Текст в поле поиска читается в тёмной и светлой теме (контраст ≥ 4.5).
+  2. app.js передаёт окнам видимую область (--vv-bottom), а окно в неё помещается:
+     при «клавиатуре» в 450 px низ окна над ней.
+  3. Поиск до одной валюты не двигает окно и поле ввода.
+  4. Новый поиск в окне: «srb» — первой RSD с подсказкой «Serbia → RSD», «кги» (не та
+     раскладка) — RUB, у валют без названия в приложении (BTC) — название из словаря.
+-->
+<meta charset="utf-8">
+<title>picker</title>
+<iframe id="app" style="width:420px;height:900px"></iframe>
+<pre id="result">RUNNING</pre>
+<script>
+const out = document.getElementById('result');
+const frame = document.getElementById('app');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const problems = [];
+const check = (ok, msg) => { if (!ok) problems.push(msg); };
+const KEYS = ['currencies', 'theme'];
+const put = (k, v) => localStorage.setItem('fixe.' + k, JSON.stringify(v));
+const clear = () => KEYS.forEach(k => localStorage.removeItem('fixe.' + k));
+
+const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number);
+const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+
+async function open(theme){
+  clear(); put('currencies', ['EUR', 'USD', 'ILS']); put('theme', theme);
+  await new Promise(r => { frame.onload = r; frame.src = '/web/index.html?' + Math.random(); });
+  const w = frame.contentWindow, d = frame.contentDocument;
+  for (let i = 0; i < 60 && !d.querySelector('.card[data-code="ILS"] .rate')?.textContent; i++) await wait(250);
+  if (!d.querySelector('.card[data-code="ILS"] .rate')?.textContent) throw new Error('курсы не загрузились');
+  d.getElementById('btnAdd').click(); await wait(200);
+  const inp = d.getElementById('psearch');
+  if (!inp) throw new Error('окно «Добавить валюту» не открылось');
+  return { w, d, inp };
+}
+const type = async (inp, v) => { inp.value = v; inp.dispatchEvent(new Event('input', {bubbles: true})); await wait(200); };
+
+(async () => {
+  try {
+    // 1. цвет текста в поиске
+    for (const [theme, name] of [[2, 'тёмная'], [1, 'светлая']]) {
+      const { w, d, inp } = await open(theme);
+      await type(inp, 'Rub');
+      const fg = rgb(w.getComputedStyle(inp).color), bg = rgb(w.getComputedStyle(d.querySelector('.modal')).backgroundColor);
+      const c = contrast(fg, bg);
+      check(c >= 4.5, `${name} тема: текст поиска rgb(${fg}) на фоне rgb(${bg}), контраст ${c.toFixed(2)}`);
+    }
+
+    // 2–3. окно над «клавиатурой» и не прыгает при поиске
+    const { w, d, inp } = await open(2);
+    const rs = d.documentElement.style;
+    check(rs.getPropertyValue('--vv-bottom') !== '', 'app.js не передаёт окнам видимую область (--vv-bottom)');
+    rs.setProperty('--vv-bottom', '450px'); await wait(100);
+    const box = () => d.querySelector('.modal').getBoundingClientRect();
+    const before = box(), inpTop = inp.getBoundingClientRect().top;
+    check(before.bottom <= w.innerHeight - 450 + 1, `окно уходит под клавиатуру: низ ${Math.round(before.bottom)}, видно до ${w.innerHeight - 450}`);
+    await type(inp, 'Isr');
+    const rows = d.querySelectorAll('#picks .pick-row').length;
+    check(rows === 1, `поиск «Isr»: ожидалась одна валюта, строк ${rows}`);
+    const after = box();
+    check(Math.abs(after.top - before.top) < 1 && Math.abs(after.height - before.height) < 1,
+      `окно сдвинулось при поиске: top ${Math.round(before.top)}→${Math.round(after.top)}, высота ${Math.round(before.height)}→${Math.round(after.height)}`);
+    check(Math.abs(inp.getBoundingClientRect().top - inpTop) < 1, 'поле поиска сдвинулось при поиске');
+    check(after.bottom <= w.innerHeight - 450 + 1, 'после поиска окно ушло под клавиатуру');
+
+    // 4. поиск по словарю: страна, раскладка, названия
+    const ready = () => { try { return w.eval('searchIndex'); } catch { return null; } };
+    for (let i = 0; i < 40 && !ready(); i++) await wait(250);
+    const list = () => [...d.querySelectorAll('#picks .pick-row')];
+    await type(inp, 'srb');
+    let first = list()[0];
+    check(first?.dataset.code === 'RSD', `поиск «srb»: первой ${first?.dataset.code}`);
+    check(first?.querySelector('.why')?.textContent === 'Serbia → RSD', `поиск «srb»: подсказка «${first?.querySelector('.why')?.textContent}»`);
+    await type(inp, 'кги');
+    check(list()[0]?.dataset.code === 'RUB', `поиск «кги»: первой ${list()[0]?.dataset.code}`);
+    await type(inp, 'bitcoin');
+    first = list()[0];
+    check(first?.dataset.code === 'BTC' && first.querySelector('.pn').textContent.startsWith('Bitcoin'), `поиск «bitcoin»: «${first?.textContent}»`);
+
+    out.textContent = problems.length ? 'FAIL\n' + problems.join('\n') : 'PASS';
+  } catch (e) {
+    out.textContent = 'FAIL\n' + (e.stack || e.message);
+  } finally { clear(); }
+})();
+</script>

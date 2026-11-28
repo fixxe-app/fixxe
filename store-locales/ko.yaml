@@ -65,7 +65,7 @@ description: 'FIXXE는 실시간 중간환율로 동작하는 빠르고 깔끔�
   예비 환율 출처 중 하나: Rates By Exchange Rate API.
 
   '
-whats_new: "소소한 개선 및 수정."
+whats_new: "더 똑똑해진 통화 검색: 국가, 모든 언어, 기호나 별칭으로 찾을 수 있으며, 오타가 있거나 키보드 배열이 틀려도 찾아 줍니다."
 landing:
   credit_prefix: "예비 환율 출처 중 하나:"
   page_title: FIXXE — 환율 계산기

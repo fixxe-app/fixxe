@@ -65,7 +65,7 @@ description: 'FIXXE er en hurtig og ren valutaomregner med aktuelle middelkurser
   En af reservekilderne til kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Små forbedringer og rettelser."
+whats_new: "Smartere valutasøgning: efter land, på ethvert sprog, efter symbol eller kælenavn — selv med en tastefejl eller forkert tastaturlayout."
 landing:
   credit_prefix: "En af reservekilderne til kurser:"
   page_title: FIXXE — valutaomregner

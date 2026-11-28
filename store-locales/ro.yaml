@@ -65,7 +65,7 @@ description: 'FIXXE este un convertor valutar rapid și curat, cu cursuri medii 
   Una dintre sursele de curs de rezervă: Rates By Exchange Rate API.
 
   '
-whats_new: "Mici îmbunătățiri și remedieri."
+whats_new: "Căutare mai inteligentă a monedelor: după țară, în orice limbă, după simbol sau poreclă — chiar și cu o greșeală de tastare sau aranjamentul greșit al tastaturii."
 landing:
   credit_prefix: "Una dintre sursele de curs de rezervă:"
   page_title: FIXXE — convertor valutar

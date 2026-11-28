@@ -65,7 +65,7 @@ description: 'FIXXE to szybki, przejrzysty przelicznik walut z aktualnymi kursam
   Jedno z zapasowych źródeł kursów: Rates By Exchange Rate API.
 
   '
-whats_new: "Drobne usprawnienia i poprawki."
+whats_new: "Sprytniejsze wyszukiwanie walut: po kraju, w dowolnym języku, po symbolu lub potocznej nazwie — nawet z literówką lub w złym układzie klawiatury."
 landing:
   credit_prefix: "Jedno z zapasowych źródeł kursów:"
   page_title: FIXXE — przelicznik walut

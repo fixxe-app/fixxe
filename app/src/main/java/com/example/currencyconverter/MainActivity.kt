@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.currencyconverter.data.CurrencyRepository
+import com.example.currencyconverter.data.CurrencySearch
 import com.example.currencyconverter.databinding.ActivityMainBinding
 import com.example.currencyconverter.ui.ReviewAsk
 import com.example.currencyconverter.ui.AmountFormat
@@ -53,6 +54,7 @@ class MainActivity : AppCompatActivity() {
         applyDefaultLanguage()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        loadSearch { }        // словарь поиска валют — в фоне, к открытию «Добавить валюту»
 
         // targetSdk 36 → принудительный edge-to-edge: разводим контент из-под
         // системных панелей (шапка под статус-бар, подвал над навигацией).
@@ -847,16 +849,23 @@ class MainActivity : AppCompatActivity() {
 
         var filter = -1                       // -1 = все, иначе индекс источника
         var filtered = mutableListOf<CurrencyInfo>()
+        val hints = HashMap<String, String>()   // почему нашлась: страна, другой язык, символ
         var dialog: AlertDialog? = null
 
         fun applyFilter() {
             val q = etSearch.text.toString().trim().lowercase()
             var list = vm.allCurrencyCodesUnion()
             if (filter >= 0) { val set = vm.codesForSource(filter); list = list.filter { set.contains(it) } }
-            if (q.isNotEmpty()) list = list.filter {
+            val index = CurrencySearch.shared
+            hints.clear()
+            if (q.isNotEmpty() && index != null) {
+                list = index.search(q, list).map { h -> h.hint?.let { hints[h.code] = it }; h.code }
+            } else if (q.isNotEmpty()) list = list.filter {
                 it.lowercase().contains(q) || CurrencyViewModel.currencyName(it).lowercase().contains(q)
             }
-            filtered = list.map { CurrencyInfo(it, CurrencyViewModel.currencyDisplayName(it)) }.toMutableList()
+            filtered = list.map {
+                CurrencyInfo(it, CurrencyViewModel.currencyDisplayName(it).ifEmpty { index?.name(it) ?: "" })
+            }.toMutableList()
         }
 
         val rowAdapter = object : BaseAdapter() {
@@ -875,6 +884,10 @@ class MainActivity : AppCompatActivity() {
                 view.findViewById<TextView>(R.id.tvFlag).text = currencyFlag(item.code)
                 view.findViewById<TextView>(R.id.tvCode).text = item.code
                 view.findViewById<TextView>(R.id.tvName).text = item.name
+                val why = view.findViewById<TextView>(R.id.tvWhy)
+                val hint = hints[item.code]
+                why.text = if (hint != null) "$hint → ${item.code}" else ""
+                why.visibility = if (hint != null) View.VISIBLE else View.GONE
                 view.findViewById<TextView>(R.id.tvAdded).visibility = if (added) View.VISIBLE else View.GONE
                 view.alpha = if (added) 0.4f else if (!inActive) 0.72f else 1f
                 // Цветные точки источников
@@ -946,6 +959,7 @@ class MainActivity : AppCompatActivity() {
         })
 
         buildChips(); refilterAndDraw()
+        loadSearch { if (dialog?.isShowing == true) refilterAndDraw() }
         if (!vm.sourceCodesLoaded()) vm.loadSourceCodes {
             runOnUiThread {
                 buildChips(); refilterAndDraw()
@@ -960,8 +974,51 @@ class MainActivity : AppCompatActivity() {
             .create()
 
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        // Окно прижато к верху: иначе при каждой смене высоты списка оно переезжает
+        dialog.window?.setGravity(android.view.Gravity.TOP)
         dialog.show()
         etSearch.requestFocus()
+        fitListAboveKeyboard(dialog, listView)
+    }
+
+    // Словарь поиска (~0,4 МБ) разбирается в фоне один раз; до готовности — простой поиск
+    private fun loadSearch(onReady: () -> Unit) {
+        if (CurrencySearch.shared != null) return
+        lifecycleScope.launch {
+            val index = withContext(Dispatchers.Default) {
+                runCatching { CurrencySearch(assets.open("search-data.json").bufferedReader().use { it.readText() }) }.getOrNull()
+            }
+            if (index != null) { CurrencySearch.shared = index; onReady() }
+        }
+    }
+
+    // Список — по месту над клавиатурой. С постоянной высотой его низ уходил под
+    // клавиатуру, и последние найденные строки было не прокрутить (видна одна-две).
+    // Без нижнего предела: на низком экране он сам уводил низ списка под клавиатуру.
+    private fun fitListAboveKeyboard(dialog: AlertDialog, list: View) {
+        val density = resources.displayMetrics.density
+        val maxH = (380 * density).toInt()
+        val gap = (8 * density).toInt()
+        val decor = dialog.window?.decorView ?: return
+        fun fit() {
+            val btn = dialog.getButton(AlertDialog.BUTTON_NEGATIVE) ?: return
+            // экран без клавиатуры — по окну приложения: у окна диалога он не обновляется,
+            // когда клавиатуру убирают, и список оставался коротким
+            val visible = Rect().also { window.decorView.getWindowVisibleDisplayFrame(it) }
+            val decorAt = IntArray(2).also { decor.getLocationOnScreen(it) }
+            val btnAt = IntArray(2).also { btn.getLocationOnScreen(it) }
+            val listAt = IntArray(2).also { list.getLocationOnScreen(it) }
+            val underList = decorAt[1] + decor.height - btnAt[1] + gap   // кнопки и низ окна
+            val want = (visible.bottom - underList - listAt[1]).coerceIn(0, maxH)
+            val lp = list.layoutParams
+            if (lp.height != want) { lp.height = want; list.layoutParams = lp }
+        }
+        decor.viewTreeObserver.addOnGlobalLayoutListener { fit() }
+        // Клавиатуру убрали: окно диалога само не перекладывается, а окно приложения — да
+        val screen = window.decorView.viewTreeObserver
+        val onScreen = android.view.ViewTreeObserver.OnGlobalLayoutListener { decor.post { fit() } }
+        screen.addOnGlobalLayoutListener(onScreen)
+        dialog.setOnDismissListener { window.decorView.viewTreeObserver.removeOnGlobalLayoutListener(onScreen) }
     }
 
     private fun confirmSwitch(code: String, srcIdx: Int) {

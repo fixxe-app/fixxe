@@ -168,13 +168,14 @@ svg.info{width:1.15em; height:1.15em; vertical-align:-.22em}
 .attribution[hidden]{display:none}
 
 /* Modal */
+/* --vv-top/--vv-bottom — видимая область над клавиатурой (app.js), иначе окно уходит под неё */
 .overlay{
-  position:fixed; inset:0; background:rgba(0,0,0,.4);
+  position:fixed; inset:0; top:var(--vv-top,0); bottom:var(--vv-bottom,0); background:rgba(0,0,0,.4);
   display:flex; align-items:center; justify-content:center; z-index:100; padding:20px;
 }
 .modal{
   background:var(--card); border-radius:14px; width:100%; max-width:400px;
-  max-height:85vh; display:flex; flex-direction:column; overflow:hidden;
+  max-height:min(85vh, 100%); display:flex; flex-direction:column; overflow:hidden;
   box-shadow:0 10px 40px rgba(0,0,0,.3);
 }
 .modal h3{margin:0; padding:18px 20px 6px; font-size:18px; flex-shrink:0}
@@ -194,12 +195,17 @@ svg.info{width:1.15em; height:1.15em; vertical-align:-.22em}
 }
 .modal .actions button:active{background:var(--press)}
 .search-box{display:flex; align-items:center; gap:8px; padding:14px 16px; border-bottom:1px solid var(--line); flex-shrink:0}
-.search-box input{flex:1; border:0; outline:none; font-size:16px; font-family:inherit; background:transparent}
+.search-box input{flex:1; border:0; outline:none; font-size:16px; font-family:inherit; background:transparent; color:var(--ink)}
+.search-box input::placeholder{color:var(--gray4)}
+/* выбор валюты не сжимается при поиске — иначе поле ввода прыгает вслед за списком */
+.pick-modal{height:min(85vh, 100%)}
 .pick-row{display:flex; align-items:center; gap:10px; padding:12px 16px; cursor:pointer; border-bottom:1px solid var(--line)}
 .pick-row:active{background:var(--hover)}
 .pick-row .pf{font-size:20px; width:30px; text-align:center}
 .pick-row .pc{font-weight:700; width:52px; font-size:14px}
 .pick-row .pn{flex:1; font-size:13px; color:var(--gray4); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+/* почему нашлась: страна, другой язык, символ */
+.pick-row .pn .why{display:block; font-size:11px; margin-top:2px; overflow:hidden; text-overflow:ellipsis}
 .pick-row.added{opacity:.4; cursor:default}
 .pick-row .added-tag{color:var(--green2); font-weight:700; font-size:15px; margin-inline-start:6px}
 .pick-row .src-dots{display:flex; gap:4px; align-items:center; margin-inline-start:8px}

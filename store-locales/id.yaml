@@ -65,7 +65,7 @@ description: 'FIXXE adalah konverter mata uang yang cepat dan rapi dengan kurs t
   Salah satu sumber kurs cadangan: Rates By Exchange Rate API.
 
   '
-whats_new: "Peningkatan kecil dan perbaikan."
+whats_new: "Pencarian mata uang yang lebih cerdas: berdasarkan negara, dalam bahasa apa pun, berdasarkan simbol atau julukan — bahkan dengan salah ketik atau tata letak keyboard yang keliru."
 landing:
   credit_prefix: "Salah satu sumber kurs cadangan:"
   page_title: FIXXE — konverter mata uang

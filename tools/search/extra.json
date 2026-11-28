@@ -1,0 +1,249 @@
+{
+ "_": "Ручная часть словаря поиска (tools/gen-search.mjs). popular — порядок при равном совпадении; names — английские названия, которых нет в CLDR или они неудачны; aliases — разговорные и местные названия, символы; regions — страны, которых нет в JDK.",
+ "popular": [
+  "USD",
+  "EUR",
+  "RSD",
+  "RUB",
+  "GBP",
+  "CHF",
+  "CNY",
+  "JPY",
+  "ILS",
+  "TRY",
+  "UAH",
+  "PLN",
+  "CZK",
+  "HUF",
+  "GEL",
+  "KZT",
+  "AED",
+  "INR",
+  "CAD",
+  "AUD",
+  "SEK",
+  "NOK",
+  "DKK",
+  "BAM",
+  "MKD",
+  "BGN",
+  "RON",
+  "THB",
+  "MXN",
+  "BRL",
+  "BTC",
+  "ETH",
+  "USDT",
+  "USDC"
+ ],
+ "names": {
+  "XBT": "Bitcoin",
+  "FOK": "Faroese Króna",
+  "KAS": "Kaspa",
+  "KID": "Kiribati Dollar",
+  "LUNC": "Terra Classic",
+  "ORDI": "ORDI",
+  "USDD": "USDD",
+  "FTT": "FTX Token",
+  "GMX": "GMX",
+  "HOT": "Holo",
+  "LEO": "UNUS SED LEO",
+  "ONE": "Harmony",
+  "PI": "Pi Network",
+  "XEC": "eCash",
+  "DFI": "DeFiChain",
+  "OKB": "OKB",
+  "SPL": "Seborga Luigino",
+  "MBX": "MARBLEX",
+  "HT": "Huobi Token",
+  "KCS": "KuCoin Token",
+  "DAI": "Dai",
+  "SHIB": "Shiba Inu",
+  "VET": "VeChain",
+  "RUNE": "THORChain",
+  "TUSD": "TrueUSD",
+  "QTUM": "Qtum",
+  "NEXO": "Nexo",
+  "GT": "GateToken",
+  "CNH": "Chinese Yuan (offshore)"
+ },
+ "aliases": {
+  "USD": [
+   "бакс",
+   "баксы",
+   "зелёные",
+   "buck",
+   "bucks",
+   "greenback",
+   "долар",
+   "dolar"
+  ],
+  "EUR": [
+   "евро",
+   "evro",
+   "euri"
+  ],
+  "GBP": [
+   "фунт",
+   "фунт стерлингов",
+   "quid",
+   "sterling"
+  ],
+  "CNY": [
+   "юань",
+   "жэньминьби",
+   "rmb",
+   "renminbi",
+   "yuan"
+  ],
+  "JPY": [
+   "иена",
+   "йена",
+   "yen"
+  ],
+  "RUB": [
+   "рубль",
+   "рубли",
+   "деревянный",
+   "rublja"
+  ],
+  "RSD": [
+   "dinar",
+   "динар",
+   "dinari",
+   "динари",
+   "din",
+   "дин",
+   "srpski dinar"
+  ],
+  "ILS": [
+   "шекель",
+   "шекели",
+   "шекелей",
+   "shekel",
+   "nis"
+  ],
+  "TRY": [
+   "лира",
+   "lira"
+  ],
+  "UAH": [
+   "гривна",
+   "гривня",
+   "гривны",
+   "hryvnia"
+  ],
+  "KZT": [
+   "тенге",
+   "tenge"
+  ],
+  "PLN": [
+   "злотый",
+   "злотые",
+   "zloty"
+  ],
+  "GEL": [
+   "лари",
+   "lari"
+  ],
+  "THB": [
+   "бат",
+   "baht"
+  ],
+  "AED": [
+   "дирхам",
+   "dirham"
+  ],
+  "BTC": [
+   "биткоин",
+   "биткойн",
+   "биток",
+   "биткоины",
+   "битки",
+   "bitcoin",
+   "btc"
+  ],
+  "XBT": [
+   "биткоин",
+   "bitcoin"
+  ],
+  "BCH": [
+   "биткоин кэш",
+   "bitcoin cash"
+  ],
+  "ETH": [
+   "эфир",
+   "эфириум",
+   "этериум",
+   "эфириума",
+   "ether",
+   "ethereum"
+  ],
+  "ETC": [
+   "эфириум классик"
+  ],
+  "USDT": [
+   "тезер",
+   "тетер",
+   "тезеры",
+   "юсдт",
+   "tether"
+  ],
+  "USDC": [
+   "юсдс",
+   "usd coin"
+  ],
+  "DOGE": [
+   "доге",
+   "доги",
+   "догикоин",
+   "dogecoin"
+  ],
+  "LTC": [
+   "лайткоин",
+   "litecoin"
+  ],
+  "XRP": [
+   "рипл",
+   "ripple"
+  ],
+  "SOL": [
+   "солана",
+   "solana"
+  ],
+  "ADA": [
+   "кардано",
+   "cardano"
+  ],
+  "TRX": [
+   "трон",
+   "tron"
+  ],
+  "DOT": [
+   "полкадот",
+   "polkadot"
+  ],
+  "SHIB": [
+   "шиба",
+   "шиба ину"
+  ],
+  "XMR": [
+   "монеро",
+   "monero"
+  ],
+  "LINK": [
+   "чейнлинк",
+   "chainlink"
+  ],
+  "AVAX": [
+   "аваланч",
+   "avalanche"
+  ]
+ },
+ "regions": {
+  "XK": [
+   "EUR",
+   "XKX"
+  ]
+ }
+}

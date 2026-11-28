@@ -65,7 +65,7 @@ description: 'FIXXE, canlı piyasa ortalaması kurlarla çalışan hızlı ve sa
   Yedek kur kaynaklarından biri: Rates By Exchange Rate API.
 
   '
-whats_new: "Küçük iyileştirmeler ve düzeltmeler."
+whats_new: "Daha akıllı para birimi araması: ülkeye göre, herhangi bir dilde, sembol veya takma adla — yazım hatasıyla ya da yanlış klavye düzeninde bile."
 landing:
   credit_prefix: "Yedek kur kaynaklarından biri:"
   page_title: FIXXE — döviz çevirici

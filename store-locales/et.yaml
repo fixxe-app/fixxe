@@ -65,7 +65,7 @@ description: 'FIXXE on kiire ja puhas valuutakalkulaator reaalajas keskkurssideg
   Üks varukursiallikatest: Rates By Exchange Rate API.
 
   '
-whats_new: "Väikesed täiustused ja parandused."
+whats_new: "Nutikam valuutaotsing: riigi järgi, mis tahes keeles, sümboli või hüüdnime järgi — isegi trükivea või vale klaviatuuripaigutusega."
 landing:
   credit_prefix: "Üks varukursiallikatest:"
   page_title: FIXXE — valuutakalkulaator

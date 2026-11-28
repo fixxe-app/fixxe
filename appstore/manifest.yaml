@@ -87,7 +87,7 @@ locales:
       '
     promotional_text: خمسة مصادر للأسعار مع تبديل تلقائي، أسعار دون اتصال مع تنبيه عند تقادمها، وتقريب ذكي يحفظ المبالغ الصغيرة.
     keywords: عملة,محول,صرف,سعر,مال,سفر,فوركس,عملات رقمية,مالية,يورو,fixer,fixe
-    whats_new: تحسينات وإصلاحات صغيرة.
+    whats_new: 'بحث أذكى عن العملات: حسب البلد، وبأي لغة، وبالرمز أو الاسم الدارج — حتى مع خطأ إملائي أو تخطيط لوحة مفاتيح خاطئ.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   cs:
@@ -157,7 +157,7 @@ locales:
       '
     promotional_text: Pět zdrojů kurzů s automatickým přepnutím, offline kurzy s upozorněním na stáří a chytré zaokrouhlování, které nezkazí malé částky.
     keywords: měna,převodník,kurz,směna,peníze,cestování,forex,krypto,finance,euro,fixer,fixe
-    whats_new: Drobná vylepšení a opravy.
+    whats_new: 'Chytřejší hledání měn: podle země, v libovolném jazyce, podle symbolu nebo přezdívky — i s překlepem nebo ve špatném rozložení klávesnice.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   da:
@@ -227,7 +227,7 @@ locales:
       '
     promotional_text: Fem kurskilder med automatisk skift, offlinekurser der advarer når de bliver gamle, og afrunding der ikke ødelægger små beløb.
     keywords: valuta,omregner,vekselkurs,kurs,penge,rejse,forex,krypto,økonomi,euro,fixer,fixe
-    whats_new: Små forbedringer og rettelser.
+    whats_new: 'Smartere valutasøgning: efter land, på ethvert sprog, efter symbol eller kælenavn — selv med en tastefejl eller forkert tastaturlayout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   de-DE:
@@ -297,7 +297,7 @@ locales:
       '
     promotional_text: Fünf Kursquellen mit automatischem Wechsel, Offline-Kurse mit Hinweis auf veraltete Daten und eine Rundung, die kleine Beträge nicht verfälscht.
     keywords: umrechnen,devisen,kurs,geld,reise,euro,dollar,franken,pfund,rechner,bargeld,krypto,werbefrei
-    whats_new: Kleine Verbesserungen und Fehlerbehebungen.
+    whats_new: 'Schlauere Währungssuche: nach Land, in jeder Sprache, nach Symbol oder Spitzname — sogar mit Tippfehler oder falschem Tastaturlayout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   el:
@@ -367,7 +367,7 @@ locales:
       '
     promotional_text: Πέντε πηγές ισοτιμιών με αυτόματη εναλλαγή, ισοτιμίες εκτός σύνδεσης με προειδοποίηση παλαιότητας και στρογγυλοποίηση που δεν χαλάει τα μικρά ποσά.
     keywords: νόμισμα,μετατροπέας,ισοτιμία,συνάλλαγμα,χρήματα,ταξίδι,forex,κρυπτο,ευρώ,fixer,fixe
-    whats_new: Μικρές βελτιώσεις και διορθώσεις.
+    whats_new: 'Εξυπνότερη αναζήτηση νομισμάτων: κατά χώρα, σε οποιαδήποτε γλώσσα, με σύμβολο ή παρατσούκλι — ακόμη και με τυπογραφικό λάθος ή λάθος διάταξη πληκτρολογίου.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-US:
@@ -437,7 +437,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: Small improvements and fixes.
+    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-GB:
@@ -507,7 +507,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: dinar,lari,tenge,dram,som,rsd,gel,kzt,amd,kgs,kurs,menjacnica,valuta,euro,pound,money,calculator
-    whats_new: Small improvements and fixes.
+    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-AU:
@@ -577,7 +577,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: Small improvements and fixes.
+    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-CA:
@@ -647,7 +647,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: Small improvements and fixes.
+    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   es-ES:
@@ -717,7 +717,7 @@ locales:
       '
     promotional_text: Cinco fuentes de tipos con relevo automático, tipos sin conexión con aviso cuando caducan y un redondeo que no estropea las cantidades pequeñas.
     keywords: moneda,euro,dólar,libra,peso,calculadora,viaje,dinero,forex,cripto,tasa,gratis,divisa,efectivo
-    whats_new: Pequeñas mejoras y correcciones.
+    whats_new: 'Búsqueda de divisas más inteligente: por país, en cualquier idioma, por símbolo o apodo, incluso con una errata o la distribución de teclado equivocada.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   es-MX:
@@ -787,7 +787,7 @@ locales:
       '
     promotional_text: Cinco fuentes de tipos con relevo automático, tipos sin conexión con aviso cuando caducan y un redondeo que no estropea las cantidades pequeñas.
     keywords: moneda,euro,dólar,libra,peso,calculadora,viaje,dinero,forex,cripto,tasa,gratis,divisa,efectivo
-    whats_new: Pequeñas mejoras y correcciones.
+    whats_new: 'Búsqueda de divisas más inteligente: por país, en cualquier idioma, por símbolo o apodo, incluso con una errata o la distribución de teclado equivocada.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fi:
@@ -857,7 +857,7 @@ locales:
       '
     promotional_text: Viisi kurssilähdettä automaattisella vaihdolla, offline-kurssit vanhenemisvaroituksella ja pyöristys, joka ei pilaa pieniä summia.
     keywords: valuutta,muunnin,valuuttakurssi,kurssi,raha,matkailu,forex,krypto,talous,euro,fixer,fixe
-    whats_new: Pieniä parannuksia ja korjauksia.
+    whats_new: 'Fiksumpi valuuttahaku: maan nimellä, millä tahansa kielellä, symbolilla tai lempinimellä — jopa kirjoitusvirheen tai väärän näppäimistöasettelun kanssa.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fr-FR:
@@ -927,7 +927,7 @@ locales:
       '
     promotional_text: Cinq sources de taux avec bascule automatique, taux hors ligne signalés quand ils datent, et un arrondi intelligent qui préserve les petits montants.
     keywords: devise,convertisseur,taux,change,argent,voyage,forex,crypto,finance,euro,fixer,fixe
-    whats_new: Petites améliorations et corrections.
+    whats_new: 'Recherche de devises plus intelligente : par pays, dans n''importe quelle langue, par symbole ou surnom — même avec une faute de frappe ou la mauvaise disposition de clavier.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fr-CA:
@@ -997,7 +997,7 @@ locales:
       '
     promotional_text: Cinq sources de taux avec bascule automatique, taux hors ligne signalés quand ils datent, et un arrondi intelligent qui préserve les petits montants.
     keywords: devise,convertisseur,taux,change,argent,voyage,forex,crypto,finance,euro,fixer,fixe
-    whats_new: Petites améliorations et corrections.
+    whats_new: 'Recherche de devises plus intelligente : par pays, dans n''importe quelle langue, par symbole ou surnom — même avec une faute de frappe ou la mauvaise disposition de clavier.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   he:
@@ -1067,7 +1067,7 @@ locales:
       '
     promotional_text: חמישה מקורות שערים עם מעבר אוטומטי, שערים לא מקוונים עם אזהרה כשהם מתיישנים, ועיגול חכם ששומר על סכומים קטנים.
     keywords: מטבע,ממיר,שער,חליפין,כסף,טיולים,פורקס,קריפטו,פיננסים,שקל,fixer,fixe
-    whats_new: שיפורים ותיקונים קטנים.
+    whats_new: 'חיפוש מטבעות חכם יותר: לפי מדינה, בכל שפה, לפי סמל או כינוי — גם עם שגיאת הקלדה או פריסת מקלדת שגויה.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hi:
@@ -1137,7 +1137,7 @@ locales:
       '
     promotional_text: स्वतः बदलने वाले पाँच दर-स्रोत, पुरानी पड़ने पर चेतावनी देती ऑफ़लाइन दरें, और छोटी रकम बचाने वाला समझदार पूर्णांकन।
     keywords: मुद्रा,कनवर्टर,विनिमय,दर,पैसा,यात्रा,फॉरेक्स,क्रिप्टो,वित्त,रुपया,fixer,fixe
-    whats_new: छोटे सुधार और बग फ़िक्स।
+    whats_new: 'मुद्रा की बेहतर खोज: देश के नाम से, किसी भी भाषा में, चिह्न या बोलचाल के नाम से — टाइपिंग की गलती या गलत कीबोर्ड लेआउट के साथ भी।'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hr:
@@ -1207,7 +1207,7 @@ locales:
       '
     promotional_text: Pet izvora tečaja s automatskom zamjenom, offline tečajevi s upozorenjem na starost i zaokruživanje koje ne kvari male iznose.
     keywords: valuta,pretvarač,tečaj,mjenjačnica,novac,putovanje,forex,kripto,financije,euro,fixer,fixe
-    whats_new: Manja poboljšanja i ispravci.
+    whats_new: 'Pametnije pretraživanje valuta: po državi, na bilo kojem jeziku, po simbolu ili nadimku — čak i s tipfelerom ili pogrešnim rasporedom tipkovnice.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hu:
@@ -1277,7 +1277,7 @@ locales:
       '
     promotional_text: Öt árfolyamforrás automatikus váltással, offline árfolyamok elavulási figyelmeztetéssel és okos kerekítés, amely a kis összegeket is megőrzi.
     keywords: valuta,átváltó,árfolyam,pénz,utazás,deviza,forex,kripto,pénzügy,euró,fixer,fixe
-    whats_new: Kisebb fejlesztések és javítások.
+    whats_new: 'Okosabb pénznemkeresés: ország szerint, bármilyen nyelven, szimbólum vagy becenév alapján — akár elgépeléssel vagy rossz billentyűzetkiosztással is.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   id:
@@ -1347,7 +1347,7 @@ locales:
       '
     promotional_text: Lima sumber kurs dengan pergantian otomatis, kurs offline yang memberi tahu saat menua, dan pembulatan yang tidak merusak jumlah kecil.
     keywords: mata uang,konverter,kurs,tukar,uang,wisata,forex,kripto,keuangan,rupiah,fixer,fixe
-    whats_new: Peningkatan kecil dan perbaikan.
+    whats_new: 'Pencarian mata uang yang lebih cerdas: berdasarkan negara, dalam bahasa apa pun, berdasarkan simbol atau julukan — bahkan dengan salah ketik atau tata letak keyboard yang keliru.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   it:
@@ -1417,7 +1417,7 @@ locales:
       '
     promotional_text: Cinque fonti di tassi con passaggio automatico, tassi offline con avviso quando invecchiano e un arrotondamento che non rovina gli importi piccoli.
     keywords: valuta,convertitore,cambio,tasso,denaro,viaggio,forex,cripto,finanza,euro,fixer,fixe
-    whats_new: Piccoli miglioramenti e correzioni.
+    whats_new: 'Ricerca delle valute più intelligente: per paese, in qualsiasi lingua, per simbolo o soprannome, anche con un errore di battitura o il layout di tastiera sbagliato.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ja:
@@ -1487,7 +1487,7 @@ locales:
       '
     promotional_text: 自動で切り替わる5つのレート情報源、古くなると知らせるオフラインレート、そして少額を崩さない賢い丸め。
     keywords: 通貨,換算,為替,レート,両替,旅行,外国為替,暗号資産,金融,円,fixer,fixe
-    whats_new: 細かな改善と修正。
+    whats_new: 通貨検索がより賢く：国名、あらゆる言語、記号や通称で検索できます。入力ミスやキーボード配列の間違いがあっても見つかります。
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ko:
@@ -1557,7 +1557,7 @@ locales:
       '
     promotional_text: 자동으로 전환되는 다섯 곳의 환율 출처, 오래되면 알려주는 오프라인 환율, 작은 금액을 망치지 않는 똑똑한 반올림.
     keywords: 환율,환전,통화,변환,계산기,여행,외환,암호화폐,금융,원화,fixer,fixe
-    whats_new: 소소한 개선 및 수정.
+    whats_new: '더 똑똑해진 통화 검색: 국가, 모든 언어, 기호나 별칭으로 찾을 수 있으며, 오타가 있거나 키보드 배열이 틀려도 찾아 줍니다.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   'no':
@@ -1627,7 +1627,7 @@ locales:
       '
     promotional_text: Fem kurskilder med automatisk bytte, offlinekurser som varsler når de blir gamle, og avrunding som ikke ødelegger små beløp.
     keywords: valuta,omregner,vekslingskurs,kurs,penger,reise,forex,krypto,økonomi,euro,fixer,fixe
-    whats_new: Små forbedringer og rettelser.
+    whats_new: 'Smartere valutasøk: etter land, på alle språk, etter symbol eller kallenavn — selv med skrivefeil eller feil tastaturoppsett.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   nl-NL:
@@ -1697,7 +1697,7 @@ locales:
       '
     promotional_text: Vijf koersbronnen met automatische wissel, offline koersen met waarschuwing als ze verouderen, en afronding die kleine bedragen heel laat.
     keywords: valuta,omrekenen,wisselkoers,koers,geld,reizen,forex,crypto,financiën,euro,fixer,fixe
-    whats_new: Kleine verbeteringen en oplossingen.
+    whats_new: 'Slimmer zoeken naar valuta: op land, in elke taal, op symbool of bijnaam — zelfs met een typfout of de verkeerde toetsenbordindeling.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pl:
@@ -1767,7 +1767,7 @@ locales:
       '
     promotional_text: Pięć źródeł kursów z automatycznym przełączaniem, kursy offline z ostrzeżeniem o nieaktualności i zaokrąglanie, które nie psuje małych kwot.
     keywords: waluta,przelicznik,kurs,wymiana,pieniądze,podróż,forex,krypto,finanse,euro,fixer,fixe
-    whats_new: Drobne usprawnienia i poprawki.
+    whats_new: 'Sprytniejsze wyszukiwanie walut: po kraju, w dowolnym języku, po symbolu lub potocznej nazwie — nawet z literówką lub w złym układzie klawiatury.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pt-PT:
@@ -1837,7 +1837,7 @@ locales:
       '
     promotional_text: Cinco fontes de taxas com troca automática, taxas offline com aviso quando envelhecem e um arredondamento que não estraga valores pequenos.
     keywords: moeda,conversor,câmbio,taxa,dinheiro,viagem,forex,cripto,finanças,euro,fixer,fixe
-    whats_new: Pequenas melhorias e correções.
+    whats_new: 'Pesquisa de moedas mais inteligente: por país, em qualquer idioma, por símbolo ou apelido — mesmo com um erro de digitação ou o layout de teclado errado.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pt-BR:
@@ -1907,7 +1907,7 @@ locales:
       '
     promotional_text: Cinco fontes de taxas com troca automática, taxas offline com aviso quando envelhecem e um arredondamento que não estraga valores pequenos.
     keywords: moeda,conversor,câmbio,taxa,dinheiro,viagem,forex,cripto,finanças,euro,fixer,fixe
-    whats_new: Pequenas melhorias e correções.
+    whats_new: 'Pesquisa de moedas mais inteligente: por país, em qualquer idioma, por símbolo ou apelido — mesmo com um erro de digitação ou o layout de teclado errado.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ro:
@@ -1977,7 +1977,7 @@ locales:
       '
     promotional_text: Cinci surse de curs cu trecere automată, cursuri offline cu avertisment când se învechesc și rotunjire care nu strică sumele mici.
     keywords: valuta,convertor,curs,schimb,bani,calatorie,forex,cripto,finante,euro,fixer,fixe
-    whats_new: Mici îmbunătățiri și remedieri.
+    whats_new: 'Căutare mai inteligentă a monedelor: după țară, în orice limbă, după simbol sau poreclă — chiar și cu o greșeală de tastare sau aranjamentul greșit al tastaturii.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ru:
@@ -2047,7 +2047,7 @@ locales:
       '
     promotional_text: Пять источников курсов с автоматическим резервом, работа офлайн с предупреждением об устаревании и умное округление, которое бережёт малые суммы.
     keywords: курс,обменник,доллар,евро,рубль,тенге,лари,динар,драм,сом,лира,калькулятор,деньги,обмен,юань
-    whats_new: Небольшие улучшения и исправления.
+    whats_new: 'Умный поиск валют: по стране, на любом языке, по символу или разговорному названию — даже с опечаткой или в неверной раскладке.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   sk:
@@ -2117,7 +2117,7 @@ locales:
       '
     promotional_text: Päť zdrojov kurzov s automatickým prepnutím, offline kurzy s upozornením na vek a chytré zaokrúhľovanie, ktoré nepokazí malé sumy.
     keywords: mena,prevodník,kurz,výmena,peniaze,cestovanie,forex,krypto,financie,euro,fixer,fixe
-    whats_new: Drobné vylepšenia a opravy.
+    whats_new: 'Inteligentnejšie vyhľadávanie mien: podľa krajiny, v akomkoľvek jazyku, podľa symbolu alebo prezývky — aj s preklepom alebo v nesprávnom rozložení klávesnice.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   sv:
@@ -2187,7 +2187,7 @@ locales:
       '
     promotional_text: Fem kurskällor med automatiskt byte, offlinekurser som varnar när de blivit gamla och avrundning som inte förstör små belopp.
     keywords: valuta,omvandlare,växelkurs,kurs,pengar,resa,forex,krypto,ekonomi,euro,fixer,fixe
-    whats_new: Små förbättringar och buggfixar.
+    whats_new: 'Smartare valutasökning: efter land, på valfritt språk, efter symbol eller smeknamn — även med stavfel eller fel tangentbordslayout.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   th:
@@ -2257,7 +2257,7 @@ locales:
       '
     promotional_text: ห้าแหล่งอัตราที่สลับให้อัตโนมัติ อัตราออฟไลน์ที่เตือนเมื่อเก่าเกินไป และการปัดเศษที่ไม่ทำให้จำนวนเล็ก ๆ เพี้ยน
     keywords: สกุลเงิน,แปลงค่า,อัตราแลกเปลี่ยน,เงิน,ท่องเที่ยว,ฟอเร็กซ์,คริปโต,การเงิน,บาท,fixer,fixe
-    whats_new: ปรับปรุงและแก้ไขเล็กน้อย
+    whats_new: 'ค้นหาสกุลเงินได้ฉลาดขึ้น: ตามประเทศ ในทุกภาษา ตามสัญลักษณ์หรือชื่อเรียกเล่น — แม้พิมพ์ผิดหรือใช้แป้นพิมพ์ผิดภาษา'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   tr:
@@ -2327,7 +2327,7 @@ locales:
       '
     promotional_text: Otomatik yedekli beş kur kaynağı, eskidiğinde uyaran çevrimdışı kurlar ve küçük tutarları bozmayan akıllı yuvarlama.
     keywords: döviz,çevirici,kur,para,seyahat,forex,kripto,finans,hesaplama,euro,fixer,fixe
-    whats_new: Küçük iyileştirmeler ve düzeltmeler.
+    whats_new: 'Daha akıllı para birimi araması: ülkeye göre, herhangi bir dilde, sembol veya takma adla — yazım hatasıyla ya da yanlış klavye düzeninde bile.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   vi:
@@ -2397,7 +2397,7 @@ locales:
       '
     promotional_text: Năm nguồn tỷ giá tự động chuyển đổi, tỷ giá ngoại tuyến có cảnh báo khi cũ, và cách làm tròn không phá hỏng số tiền nhỏ.
     keywords: tiền tệ,quy đổi,tỷ giá,ngoại tệ,tiền,du lịch,forex,crypto,tài chính,euro,fixer,fixe
-    whats_new: Cải tiến và sửa lỗi nhỏ.
+    whats_new: 'Tìm tiền tệ thông minh hơn: theo quốc gia, bằng mọi ngôn ngữ, theo ký hiệu hoặc tên gọi thân mật — kể cả khi gõ sai hoặc sai bố cục bàn phím.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   zh-Hans:
@@ -2467,6 +2467,6 @@ locales:
       '
     promotional_text: 五个汇率来源自动接替，离线汇率会提示是否过期，智能取整不会把小额算没。
     keywords: 货币,汇率,换算,兑换,外汇,旅行,加密货币,金融,计算器,人民币,fixer,fixe
-    whats_new: 细节改进与问题修复。
+    whats_new: 更智能的货币搜索：可按国家、任意语言、符号或俗称查找，即使有错字或键盘布局不对也能找到。
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html

@@ -7,6 +7,8 @@ struct FIXXEApp: App {
     init() {
         // язык для съёмки кадров магазина задаётся аргументом запуска
         if !ScreenshotArgs.lang.isEmpty { L10n.chosenLang = ScreenshotArgs.lang }
+        // словарь поиска валют — в фоне, к открытию «Добавить валюту»
+        DispatchQueue.global(qos: .utility).async { _ = CurrencySearch.shared }
 
         // iOS 15: очистка фона List (на iOS 16+ это делает compatHideListBackground)
         if #unavailable(iOS 16.0) {

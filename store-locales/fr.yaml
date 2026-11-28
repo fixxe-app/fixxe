@@ -65,7 +65,7 @@ description: 'FIXXE est un convertisseur de devises rapide et épuré, avec des 
   L’une des sources de taux de secours : Rates By Exchange Rate API.
 
   '
-whats_new: "Petites améliorations et corrections."
+whats_new: "Recherche de devises plus intelligente : par pays, dans n'importe quelle langue, par symbole ou surnom — même avec une faute de frappe ou la mauvaise disposition de clavier."
 landing:
   credit_prefix: "L’une des sources de taux de secours :"
   page_title: FIXXE — convertisseur de devises

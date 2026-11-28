@@ -65,7 +65,7 @@ description: 'FIXXE on nopea ja selkeä valuuttamuunnin, jossa on ajantasaiset k
   Yksi varakurssilähteistä: Rates By Exchange Rate API.
 
   '
-whats_new: "Pieniä parannuksia ja korjauksia."
+whats_new: "Fiksumpi valuuttahaku: maan nimellä, millä tahansa kielellä, symbolilla tai lempinimellä — jopa kirjoitusvirheen tai väärän näppäimistöasettelun kanssa."
 landing:
   credit_prefix: "Yksi varakurssilähteistä:"
   page_title: FIXXE — valuuttamuunnin

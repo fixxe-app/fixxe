@@ -70,7 +70,7 @@ description: 'FIXXE is a fast, clean currency converter and currency calculator 
   One of the backup rate sources: Rates By Exchange Rate API.
 
   '
-whats_new: "Small improvements and fixes."
+whats_new: "Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout."
 landing:
   credit_prefix: "One of the backup rate sources:"
   page_title: FIXXE — currency converter

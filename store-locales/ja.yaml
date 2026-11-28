@@ -65,7 +65,7 @@ description: 'FIXXEは、実勢の仲値レートで動く速くて見やすい�
   予備のレート情報源の一つ：Rates By Exchange Rate API.
 
   '
-whats_new: "細かな改善と修正。"
+whats_new: "通貨検索がより賢く：国名、あらゆる言語、記号や通称で検索できます。入力ミスやキーボード配列の間違いがあっても見つかります。"
 landing:
   credit_prefix: "予備のレート情報源の一つ："
   page_title: FIXXE — 通貨換算アプリ

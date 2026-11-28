@@ -65,7 +65,7 @@ description: 'A FIXXE gyors, letisztult valutaváltó élő középárfolyamokka
   Az egyik tartalék árfolyamforrás: Rates By Exchange Rate API.
 
   '
-whats_new: "Kisebb fejlesztések és javítások."
+whats_new: "Okosabb pénznemkeresés: ország szerint, bármilyen nyelven, szimbólum vagy becenév alapján — akár elgépeléssel vagy rossz billentyűzetkiosztással is."
 landing:
   credit_prefix: "Az egyik tartalék árfolyamforrás:"
   page_title: FIXXE — valutaváltó

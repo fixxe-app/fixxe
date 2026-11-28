@@ -65,7 +65,7 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   Una de las fuentes de tipos de respaldo: Rates By Exchange Rate API.
 
   '
-whats_new: "Pequeñas mejoras y correcciones."
+whats_new: "Búsqueda de divisas más inteligente: por país, en cualquier idioma, por símbolo o apodo, incluso con una errata o la distribución de teclado equivocada."
 landing:
   credit_prefix: "Una de las fuentes de tipos de respaldo:"
   page_title: FIXXE — conversor de divisas

@@ -65,7 +65,7 @@ description: 'FIXXE ir ātrs un pārskatāms valūtas konvertors ar reāllaika v
   Viens no rezerves kursu avotiem: Rates By Exchange Rate API.
 
   '
-whats_new: "Nelieli uzlabojumi un labojumi."
+whats_new: "Gudrāka valūtu meklēšana: pēc valsts, jebkurā valodā, pēc simbola vai iesaukas — pat ar drukas kļūdu vai nepareizu tastatūras izkārtojumu."
 landing:
   credit_prefix: "Viens no rezerves kursu avotiem:"
   page_title: FIXXE — valūtas konvertors

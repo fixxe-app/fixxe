@@ -6,7 +6,10 @@
 #     «обновить» обязана пережить частые нажатия и остаться живой.
 #   AmountMemoryUITests (UI) — введённая сумма после закрытия: 12 ч по
 #     умолчанию, 24 ч, «всегда», «пока приложение открыто».
-#   FIXXETests (юнит) — переключение строк не сдвигает суммы. Это ловит баг,
+#   SearchUITests (UI) — «Добавить валюту» ищет по словарю: страна с подсказкой,
+#     неверная раскладка, названия криптовалют.
+#   FIXXETests (юнит) — переключение строк не сдвигает суммы; поиск валют на
+#     общих проверках tools/search/cases.json. Это ловит баг,
 #     который проявлялся только на Mac: там UI-тесты Apple не запускает,
 #     поэтому поведение Mac воспроизведено прямо в тесте модели.
 #
@@ -43,6 +46,7 @@ xcodebuild test \
   -destination "platform=iOS Simulator,id=$UDID" \
   -only-testing:FIXXEUITests/RatesLoadTests \
   -only-testing:FIXXEUITests/AmountMemoryUITests \
+  -only-testing:FIXXEUITests/SearchUITests \
   -only-testing:FIXXETests \
   > "$LOG" 2>&1
 code=$?

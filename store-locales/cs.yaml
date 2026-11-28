@@ -65,7 +65,7 @@ description: 'FIXXE je rychlý a přehledný převodník měn s aktuálními st�
   Jeden ze záložních zdrojů kurzů: Rates By Exchange Rate API.
 
   '
-whats_new: "Drobná vylepšení a opravy."
+whats_new: "Chytřejší hledání měn: podle země, v libovolném jazyce, podle symbolu nebo přezdívky — i s překlepem nebo ve špatném rozložení klávesnice."
 landing:
   credit_prefix: "Jeden ze záložních zdrojů kurzů:"
   page_title: FIXXE — převodník měn

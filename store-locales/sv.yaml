@@ -65,7 +65,7 @@ description: 'FIXXE är en snabb och ren valutaomvandlare med aktuella mittkurse
   En av reservkällorna för kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Små förbättringar och buggfixar."
+whats_new: "Smartare valutasökning: efter land, på valfritt språk, efter symbol eller smeknamn — även med stavfel eller fel tangentbordslayout."
 landing:
   credit_prefix: "En av reservkällorna för kurser:"
   page_title: FIXXE — valutaomvandlare

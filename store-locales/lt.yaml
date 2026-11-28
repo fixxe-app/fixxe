@@ -65,7 +65,7 @@ description: 'FIXXE — greitas ir tvarkingas valiutų keitiklis su tikralaikiai
   Vienas iš atsarginių kursų šaltinių: Rates By Exchange Rate API.
 
   '
-whats_new: "Smulkūs patobulinimai ir pataisymai."
+whats_new: "Išmanesnė valiutų paieška: pagal šalį, bet kuria kalba, pagal simbolį ar pravardę — net su rašybos klaida ar netinkamu klaviatūros išdėstymu."
 landing:
   credit_prefix: "Vienas iš atsarginių kursų šaltinių:"
   page_title: FIXXE — valiutų keitiklis

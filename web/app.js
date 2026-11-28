@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.71';
+const APP_VERSION = '1.72';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -170,9 +170,17 @@ function linkAbout(){
 }
 
 /* ---------- Currency helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, ch=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const cName = c => NAMES[c] || c;
 // название рядом с кодом: пусто, если названия нет (иначе дубль «BTC  BTC»)
-const cDisplayName = c => NAMES[c] || '';
+const cDisplayName = c => NAMES[c] || searchIndex?.items[c]?.name || '';
+
+// Словарь поиска (названия и страны на всех языках) — ~130 КБ, грузится, когда открывают окно «Добавить валюту»
+let searchIndex = null, searchLoading = null;
+function loadSearch(){
+  return searchLoading ||= fetch('search-data.json?v=1').then(r=> r.json())
+    .then(d=> { searchIndex = FxSearch.build(d); }).catch(()=> { searchLoading = null; });
+}
 const cFlag = c => FLAGS[c] || '🌐';
 const cSym  = c => SYMBOLS[c] || c;
 
@@ -603,8 +611,11 @@ if (window.visualViewport){
   const fit = ()=>{
     // Масштаб — это не клавиатура: при увеличении пальцами видимая область
     // тоже становится меньше, и без этой проверки окно ужималось бы вдвое.
-    if (Math.abs(vv.scale - 1) > 0.01){ app.style.top = app.style.bottom = ''; return; }
+    const rs = document.documentElement.style;
+    if (Math.abs(vv.scale - 1) > 0.01){ app.style.top = app.style.bottom = ''; rs.removeProperty('--vv-top'); rs.removeProperty('--vv-bottom'); return; }
     const hidden = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    rs.setProperty('--vv-top', vv.offsetTop + 'px');      // окна (.overlay) — тоже над клавиатурой
+    rs.setProperty('--vv-bottom', hidden + 'px');
     // iOS Safari при выезде клавиатуры ещё и сдвигает видимую область вниз
     // (offsetTop > 0) — без верхнего отступа шапка уезжала бы за край.
     app.style.top    = vv.offsetTop > 0 ? vv.offsetTop + 'px' : '';
@@ -744,7 +755,7 @@ function clearAll(){
 
 function showAdd(){
   let filter = 'all';   // 'all' | 0 | 1 | 2 (индекс источника)
-  const m = modal(`<div class="modal">
+  const m = modal(`<div class="modal pick-modal">
     <div class="search-box">🔍<input id="psearch" placeholder="${t('search_hint')}"></div>
     <div class="src-filter" id="chips"></div>
     <div class="pick-list" id="picks"></div>
@@ -775,14 +786,16 @@ function showAdd(){
   const draw = q=>{
     let list = allCodes();
     if (filter!=='all'){ const set=sourceCodes[SOURCE_META[filter].name]; list = list.filter(c=> set && set.has(c)); }
-    if (q) list = list.filter(c=> c.toLowerCase().includes(q) || cName(c).toLowerCase().includes(q));
-    picks.innerHTML = list.map(c=>{
+    let found = list.map(code=> ({code}));
+    if (q && searchIndex) found = FxSearch.search(searchIndex, q, list);
+    else if (q) found = list.filter(c=> c.toLowerCase().includes(q) || cName(c).toLowerCase().includes(q)).map(code=> ({code}));
+    picks.innerHTML = found.map(({code: c, hint})=>{
       const added = displayCurrencies.includes(c);
       const inActive = allRates[c]!==undefined;
       const dots = sourcesWith(c).map(i=>`<span class="dot" style="background:${SOURCE_META[i].color}" title="${SOURCE_META[i].short}"></span>`).join('');
       return `<div class="pick-row${added?' added':''}${(!inActive&&!added)?' unavail':''}" data-code="${c}">`+
         `<span class="pf">${cFlag(c)}</span><span class="pc">${c}</span>`+
-        `<span class="pn">${cDisplayName(c)}</span>`+
+        `<span class="pn">${esc(cDisplayName(c))}${hint?`<small class="why">${esc(hint)} → ${c}</small>`:''}</span>`+
         `<span class="src-dots">${dots}</span>`+
         `${added?'<span class="added-tag" title="'+t('already_added')+'">✓</span>':''}</div>`;
     }).join('');
@@ -798,6 +811,7 @@ function showAdd(){
   };
 
   drawChips(); draw('');
+  if (!searchIndex) loadSearch().then(()=> { if (searchIndex) draw(inp.value.trim().toLowerCase()); });
   // если списки источников ещё не загрузились — подтянуть и перерисовать
   if (!sourceCodes['F.A.']) loadSourceCodes().then(()=>{ drawChips(); draw(inp.value.trim().toLowerCase()); });
   inp.addEventListener('input', ()=> draw(inp.value.trim().toLowerCase()));

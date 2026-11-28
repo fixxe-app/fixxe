@@ -65,7 +65,7 @@ description: 'FIXXE je hiter in pregleden pretvornik valut z živimi srednjimi t
   Eden od rezervnih virov tečajev: Rates By Exchange Rate API.
 
   '
-whats_new: "Manjše izboljšave in popravki."
+whats_new: "Pametnejše iskanje valut: po državi, v katerem koli jeziku, po simbolu ali vzdevku — tudi s tipkarsko napako ali napačno razporeditvijo tipkovnice."
 landing:
   credit_prefix: "Eden od rezervnih virov tečajev:"
   page_title: FIXXE — pretvornik valut

@@ -65,7 +65,7 @@ description: 'O FIXXE é um conversor de moedas rápido e limpo, com taxas médi
   Uma das fontes de taxas de reserva: Rates By Exchange Rate API.
 
   '
-whats_new: "Pequenas melhorias e correções."
+whats_new: "Pesquisa de moedas mais inteligente: por país, em qualquer idioma, por símbolo ou apelido — mesmo com um erro de digitação ou o layout de teclado errado."
 landing:
   credit_prefix: "Uma das fontes de taxas de reserva:"
   page_title: FIXXE — conversor de moedas

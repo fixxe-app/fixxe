@@ -65,7 +65,7 @@ description: 'FIXXE 是一款快速、清爽的货币换算工具，用的是实
   备用汇率来源之一：Rates By Exchange Rate API.
 
   '
-whats_new: "细节改进与问题修复。"
+whats_new: "更智能的货币搜索：可按国家、任意语言、符号或俗称查找，即使有错字或键盘布局不对也能找到。"
 landing:
   credit_prefix: "备用汇率来源之一："
   page_title: FIXXE — 货币换算

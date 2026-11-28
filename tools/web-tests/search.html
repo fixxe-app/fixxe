@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  Поиск валют (web/search.js) на общих проверках tools/search/cases.json — тех же,
+  что гоняют Android и iOS. Открывается безголовым Chrome из tools/smoke-web.sh;
+  результат — в <pre id="result"> как PASS/FAIL.
+-->
+<meta charset="utf-8">
+<title>search</title>
+<script src="/web/search.js"></script>
+<pre id="result">RUNNING</pre>
+<script>
+(async () => {
+  const out = document.getElementById('result');
+  const problems = [];
+  try {
+    const [cases, data] = await Promise.all(['/tools/search/cases.json', '/web/search-data.json'].map(u => fetch(u).then(r => r.json())));
+    const S = FxSearch, idx = S.build(data), codes = Object.keys(data.c).sort();
+    for (const [a, b] of cases.fold) if (S.fold(a) !== b) problems.push(`fold «${a}» → «${S.fold(a)}», ждали «${b}»`);
+    for (const [a, b] of cases.skel) if (S.skel(a) !== b) problems.push(`skel «${a}» → «${S.skel(a)}», ждали «${b}»`);
+    for (const [a, b] of cases.layout) if (S.swapLayout(a) !== b) problems.push(`раскладка «${a}» → «${S.swapLayout(a)}», ждали «${b}»`);
+    for (const c of cases.queries) {
+      const r = S.search(idx, c.q, codes);
+      const top = r.slice(0, 4).map(x => x.code + (x.hint ? `(${x.hint})` : '')).join(' ');
+      if (r[0]?.code !== c.first) problems.push(`«${c.q}»: первым ${top || 'ничего'}, ждали ${c.first}`);
+      else if ('hint' in c && (r[0].hint ?? null) !== c.hint) problems.push(`«${c.q}»: подсказка «${r[0].hint}», ждали «${c.hint}»`);
+      for (const h of c.has || []) if (!r.some(x => x.code === h)) problems.push(`«${c.q}»: не нашлась ${h}`);
+    }
+    out.textContent = problems.length ? 'FAIL\n' + problems.join('\n') : `PASS`;
+  } catch (e) { out.textContent = 'FAIL\n' + (e.stack || e.message); }
+})();
+</script>

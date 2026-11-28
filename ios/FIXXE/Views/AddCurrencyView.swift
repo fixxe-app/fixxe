@@ -15,24 +15,25 @@ struct AddCurrencyView: View {
     /// add» не делала ничего.
     @State private var showSwitch = false
 
-    private var codes: [String] {
+    /// Найденные валюты; hint — почему нашлась (страна, другой язык, символ)
+    private var found: [CurrencySearch.Hit] {
         var list = vm.allCodesUnion
         if filter >= 0 {
             let name = RatesService.sources[filter].name
             list = list.filter { vm.sourceCodes[name]?.contains($0) ?? false }
         }
         let q = query.trimmingCharacters(in: .whitespaces).lowercased()
-        if !q.isEmpty {
-            list = list.filter { $0.lowercased().contains(q) || CurrencyData.name($0).lowercased().contains(q) }
-        }
-        return list
+        if q.isEmpty { return list.map { CurrencySearch.Hit(code: $0, hint: nil) } }
+        if let search = CurrencySearch.shared { return search.search(q, codes: list) }
+        return list.filter { $0.lowercased().contains(q) || CurrencyData.name($0).lowercased().contains(q) }
+            .map { CurrencySearch.Hit(code: $0, hint: nil) }
     }
 
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
                 chips
-                List(codes, id: \.self) { code in row(code) }
+                List(found, id: \.code) { hit in row(hit.code, hint: hit.hint) }
                     .listStyle(.plain)
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
@@ -85,15 +86,23 @@ struct AddCurrencyView: View {
         }
     }
 
-    private func row(_ code: String) -> some View {
+    private func row(_ code: String, hint: String?) -> some View {
         let added = vm.currencies.contains(code)
         let inActive = vm.isAvailableNow(code)
         return HStack(spacing: 10) {
             FlagView(code: code, size: 21)
             Text(code).font(.subheadline.bold()).frame(width: 54, alignment: .leading)
-            Text(CurrencyData.displayName(code) ?? "")
-                .font(.footnote).foregroundColor(.secondary)
-                .lineLimit(1)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(CurrencyData.displayName(code) ?? CurrencySearch.shared?.name(code) ?? "")
+                    .font(.footnote).foregroundColor(.secondary)
+                    .lineLimit(1)
+                if let hint = hint {
+                    Text("\(hint) → \(code)")
+                        .font(.caption2).foregroundColor(.secondary)
+                        .lineLimit(1)
+                        .accessibilityIdentifier("why-\(code)")
+                }
+            }
             Spacer()
             HStack(spacing: 4) {
                 ForEach(vm.sourcesWith(code), id: \.self) { i in

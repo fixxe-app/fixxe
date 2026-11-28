@@ -1,8 +1,8 @@
 // FIXXE service worker — offline app shell + fresh rates
-const CACHE = 'fixe-v71';
+const CACHE = 'fixe-v72';
 const SHELL = [
   './', './index.html', './styles.css', './app.js',
-  './i18n.js', './currency-data.js', './manifest.webmanifest',
+  './i18n.js', './currency-data.js', './search.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-1024.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png',
   './icons/badge-app-store.svg', './icons/badge-google-play.png'

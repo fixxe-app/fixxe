@@ -65,7 +65,7 @@ description: 'FIXXE je brz i pregledan konvertor valuta sa živim srednjim kurse
   Jedan od rezervnih izvora kursa: Rates By Exchange Rate API.
 
   '
-whats_new: "Manja poboljšanja i ispravke."
+whats_new: "Pametnija pretraga valuta: po državi, na bilo kojem jeziku, po simbolu ili nadimku — čak i sa greškom u kucanju ili pogrešnim rasporedom tastature."
 landing:
   credit_prefix: "Jedan od rezervnih izvora kursa:"
   page_title: FIXXE — konvertor valuta

@@ -65,7 +65,7 @@ description: 'FIXXE è un convertitore di valute rapido e pulito, con tassi medi
   Una delle fonti di tassi di riserva: Rates By Exchange Rate API.
 
   '
-whats_new: "Piccoli miglioramenti e correzioni."
+whats_new: "Ricerca delle valute più intelligente: per paese, in qualsiasi lingua, per simbolo o soprannome, anche con un errore di battitura o il layout di tastiera sbagliato."
 landing:
   credit_prefix: "Una delle fonti di tassi di riserva:"
   page_title: FIXXE — convertitore di valute
