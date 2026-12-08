@@ -32,6 +32,9 @@ locales:
       • خمسة مصادر للأسعار مع تبديل تلقائي — Coinbase وFXRatesAPI وExchangeRate-API وF.A. وFrankfurter (البنك المركزي الأوروبي). الأسعار المباشرة تطابق الأسعار المرجعية التي تراها في محركات البحث وعلى كبرى مواقع العملات. إذا تعطّل مزوّد، ينتقل التطبيق تلقائيًا إلى التالي ويبيّن من أين جاءت الأرقام. معظم المحوّلات تعتمد على واجهة واحدة ولا تعرض شيئًا عند تعطّلها. تفضّل مصدرًا واحدًا؟ اختره في الإعدادات — وتبقى المصادر الأخرى احتياطًا.
 
 
+      • أسعار البنوك المركزية الرسمية — اختر من الإعدادات أحد أكثر من 70 بنكًا مركزيًا واطّلع على السعر الساري اليوم بتاريخه وكما ينشره البنك تمامًا: للضرائب والجمارك والفواتير والمخالفات. العملات التي لا يُسعّرها البنك تُحوَّل بسعر السوق ويُشار إليها بوضوح.
+
+
       • يعمل دون اتصال — تبقى آخر الأسعار على جهازك، فيواصل التطبيق الحساب بلا شبكة. وإذا مضى على تلك الأسعار أكثر من يوم، يقولها صراحةً بدل أن يُظهرها وكأنها حديثة.
 
 
@@ -87,7 +90,7 @@ locales:
       '
     promotional_text: خمسة مصادر للأسعار مع تبديل تلقائي، أسعار دون اتصال مع تنبيه عند تقادمها، وتقريب ذكي يحفظ المبالغ الصغيرة.
     keywords: عملة,محول,صرف,سعر,مال,سفر,فوركس,عملات رقمية,مالية,يورو,fixer,fixe
-    whats_new: 'بحث أذكى عن العملات: حسب البلد، وبأي لغة، وبالرمز أو الاسم الدارج — حتى مع خطأ إملائي أو تخطيط لوحة مفاتيح خاطئ.'
+    whats_new: 'جديد: أسعار البنوك المركزية الرسمية. اختر أحد أكثر من 70 بنكًا مركزيًا من الإعدادات ← مصدر الأسعار واطّلع على السعر الساري اليوم كما ينشره البنك تمامًا.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   cs:
@@ -100,6 +103,9 @@ locales:
 
 
       • Pět zdrojů kurzů s automatickým přepnutím — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. a Frankfurter (ECB). Živé kurzy se shodují s referenčními kurzy, které vidíte ve webovém vyhledávání a na velkých měnových webech. Když poskytovatel neodpovídá, aplikace automaticky přejde na další a ukáže, odkud čísla pocházejí. Většina převodníků závisí na jediném API a při jeho výpadku prostě neukáže nic. Dáváte přednost jednomu zdroji? Zvolte ho v Nastavení — ostatní zůstanou jako záloha.
+
+
+      • Oficiální kurzy centrálních bank — v nastavení zvolte jednu ze 70+ centrálních bank a uvidíte kurz platný dnes, s datem a přesně tak, jak ho banka zveřejňuje: pro daně, clo, faktury a pokuty. Měny, které banka nevyhlašuje, se přepočítají tržním kurzem a jsou zřetelně označené.
 
 
       • Funguje offline — poslední kurzy zůstávají v zařízení, takže aplikace počítá i bez připojení. A jsou-li ty kurzy starší než den, řekne to na rovinu, místo aby je vydávala za aktuální.
@@ -157,7 +163,7 @@ locales:
       '
     promotional_text: Pět zdrojů kurzů s automatickým přepnutím, offline kurzy s upozorněním na stáří a chytré zaokrouhlování, které nezkazí malé částky.
     keywords: měna,převodník,kurz,směna,peníze,cestování,forex,krypto,finance,euro,fixer,fixe
-    whats_new: 'Chytřejší hledání měn: podle země, v libovolném jazyce, podle symbolu nebo přezdívky — i s překlepem nebo ve špatném rozložení klávesnice.'
+    whats_new: 'Novinka: oficiální kurzy centrálních bank. Zvolte jednu ze 70+ centrálních bank v Nastavení → Zdroj kurzů a uvidíte kurz platný dnes, přesně tak, jak ho banka zveřejňuje.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   da:
@@ -170,6 +176,9 @@ locales:
 
 
       • Fem kurskilder med automatisk skift — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. og Frankfurter (ECB). Livekurserne svarer til de referencekurser, du ser i websøgning og på store valutasider. Hvis en udbyder er nede, skifter appen automatisk til den næste og viser, hvor tallene kommer fra. De fleste omregnere hænger på ét enkelt API og viser ganske enkelt intet, når det svigter. Foretrækker du én kilde? Vælg den i Indstillinger — de andre bliver som reserve.
+
+
+      • Officielle centralbankkurser — vælg en af 70+ centralbanker i indstillingerne og se den kurs, der gælder i dag, med dato og præcis som banken offentliggør den: til skat, told, fakturaer og bøder. Valutaer, som banken ikke noterer, omregnes til markedskurs og er tydeligt markeret.
 
 
       • Virker offline — de seneste kurser bliver på enheden, så appen regner videre uden forbindelse. Og er kurserne mere end et døgn gamle, siger den det ligeud i stedet for at lade dem gå for at være friske.
@@ -227,7 +236,7 @@ locales:
       '
     promotional_text: Fem kurskilder med automatisk skift, offlinekurser der advarer når de bliver gamle, og afrunding der ikke ødelægger små beløb.
     keywords: valuta,omregner,vekselkurs,kurs,penge,rejse,forex,krypto,økonomi,euro,fixer,fixe
-    whats_new: 'Smartere valutasøgning: efter land, på ethvert sprog, efter symbol eller kælenavn — selv med en tastefejl eller forkert tastaturlayout.'
+    whats_new: 'Nyt: officielle centralbankkurser. Vælg en af 70+ centralbanker under Indstillinger → Kurskilde og se den kurs, der gælder i dag, præcis som banken offentliggør den.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   de-DE:
@@ -240,6 +249,9 @@ locales:
 
 
       • Fünf Kursquellen mit automatischem Wechsel — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. und Frankfurter (EZB). Die Live-Kurse entsprechen den Referenzkursen, die Sie in der Websuche und auf großen Währungsseiten sehen. Fällt ein Anbieter aus, wechselt die App automatisch zum nächsten und zeigt, woher die Zahlen stammen. Die meisten Rechner hängen an einer einzigen API und zeigen bei Ausfall schlicht nichts an. Lieber eine bestimmte Quelle? Wählen Sie sie in den Einstellungen — die anderen bleiben als Reserve.
+
+
+      • Amtliche Zentralbankkurse — wählen Sie in den Einstellungen eine von 70+ Zentralbanken und sehen Sie den heute gültigen Kurs mit Datum, genau so, wie die Bank ihn veröffentlicht: für Steuern, Zoll, Rechnungen und Bußgelder. Währungen, die die Bank nicht notiert, werden zum Marktkurs umgerechnet und deutlich gekennzeichnet.
 
 
       • Funktioniert offline — die letzten Kurse bleiben auf dem Gerät, die App rechnet also auch ohne Verbindung weiter. Und sind diese Kurse älter als einen Tag, sagt sie das deutlich, statt sie als aktuell auszugeben.
@@ -297,7 +309,7 @@ locales:
       '
     promotional_text: Fünf Kursquellen mit automatischem Wechsel, Offline-Kurse mit Hinweis auf veraltete Daten und eine Rundung, die kleine Beträge nicht verfälscht.
     keywords: umrechnen,devisen,kurs,geld,reise,euro,dollar,franken,pfund,rechner,bargeld,krypto,werbefrei
-    whats_new: 'Schlauere Währungssuche: nach Land, in jeder Sprache, nach Symbol oder Spitzname — sogar mit Tippfehler oder falschem Tastaturlayout.'
+    whats_new: 'Neu: amtliche Zentralbankkurse. Wählen Sie unter Einstellungen → Kursquelle eine von 70+ Zentralbanken und sehen Sie den heute gültigen Kurs, genau so, wie die Bank ihn veröffentlicht.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   el:
@@ -310,6 +322,9 @@ locales:
 
 
       • Πέντε πηγές ισοτιμιών με αυτόματη εναλλαγή — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. και Frankfurter (ΕΚΤ). Οι ζωντανές ισοτιμίες ταυτίζονται με τις ισοτιμίες αναφοράς που βλέπετε στην αναζήτηση στο διαδίκτυο και στους μεγάλους ιστότοπους συναλλάγματος. Αν μια πηγή πέσει, η εφαρμογή περνά αυτόματα στην επόμενη και δείχνει από πού προήλθαν οι αριθμοί. Οι περισσότεροι μετατροπείς στηρίζονται σε ένα μόνο API και, όταν αυτό αποτύχει, απλώς δεν δείχνουν τίποτα. Προτιμάτε μία πηγή; Επιλέξτε τη στις Ρυθμίσεις — οι υπόλοιπες μένουν ως εφεδρεία.
+
+
+      • Επίσημες ισοτιμίες κεντρικών τραπεζών — επιλέξτε στις ρυθμίσεις μία από 70+ κεντρικές τράπεζες και δείτε την ισοτιμία που ισχύει σήμερα, με ημερομηνία και ακριβώς όπως τη δημοσιεύει η τράπεζα: για φόρους, τελωνεία, τιμολόγια και πρόστιμα. Τα νομίσματα που δεν δημοσιεύει η τράπεζα μετατρέπονται με την ισοτιμία αγοράς και επισημαίνονται καθαρά.
 
 
       • Λειτουργεί εκτός σύνδεσης — οι τελευταίες ισοτιμίες μένουν στη συσκευή, οπότε η εφαρμογή συνεχίζει να υπολογίζει χωρίς δίκτυο. Κι αν αυτές οι ισοτιμίες είναι πάνω από μία ημέρα παλιές, το λέει καθαρά αντί να τις παρουσιάζει ως τρέχουσες.
@@ -367,7 +382,7 @@ locales:
       '
     promotional_text: Πέντε πηγές ισοτιμιών με αυτόματη εναλλαγή, ισοτιμίες εκτός σύνδεσης με προειδοποίηση παλαιότητας και στρογγυλοποίηση που δεν χαλάει τα μικρά ποσά.
     keywords: νόμισμα,μετατροπέας,ισοτιμία,συνάλλαγμα,χρήματα,ταξίδι,forex,κρυπτο,ευρώ,fixer,fixe
-    whats_new: 'Εξυπνότερη αναζήτηση νομισμάτων: κατά χώρα, σε οποιαδήποτε γλώσσα, με σύμβολο ή παρατσούκλι — ακόμη και με τυπογραφικό λάθος ή λάθος διάταξη πληκτρολογίου.'
+    whats_new: 'Νέο: επίσημες ισοτιμίες κεντρικών τραπεζών. Επιλέξτε μία από 70+ κεντρικές τράπεζες στις Ρυθμίσεις → Πηγή ισοτιμιών και δείτε την ισοτιμία που ισχύει σήμερα, ακριβώς όπως τη δημοσιεύει η τράπεζα.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-US:
@@ -380,6 +395,9 @@ locales:
 
 
       • Five rate sources with automatic fallback — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. and Frankfurter (ECB). The live rates match the reference rates you see in web search and on major currency sites. If a provider is down, the app automatically switches to the next one and shows which source the numbers came from. Most converters depend on a single API and simply show nothing when it fails. Prefer one source? Pick it in Settings — the others stay as a backup.
+
+
+      • Official central bank rates — choose one of 70+ central banks in Settings and see the rate in force today, with its date, exactly as the bank publishes it: handy for taxes, customs, invoices and fines. Currencies the bank does not quote are converted at the market rate and clearly marked.
 
 
       • Works offline — the last rates are kept on your device, so the app keeps converting with no connection. And if those rates are more than a day old, it says so plainly instead of pretending they are current.
@@ -437,7 +455,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
+    whats_new: 'New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, exactly as the bank publishes it.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-GB:
@@ -450,6 +468,9 @@ locales:
 
 
       • Five rate sources with automatic fallback — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. and Frankfurter (ECB). The live rates match the reference rates you see in web search and on major currency sites. If a provider is down, the app automatically switches to the next one and shows which source the numbers came from. Most converters depend on a single API and simply show nothing when it fails. Prefer one source? Pick it in Settings — the others stay as a backup.
+
+
+      • Official central bank rates — choose one of 70+ central banks in Settings and see the rate in force today, with its date, exactly as the bank publishes it: handy for taxes, customs, invoices and fines. Currencies the bank does not quote are converted at the market rate and clearly marked.
 
 
       • Works offline — the last rates are kept on your device, so the app keeps converting with no connection. And if those rates are more than a day old, it says so plainly instead of pretending they are current.
@@ -507,7 +528,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: dinar,lari,tenge,dram,som,rsd,gel,kzt,amd,kgs,kurs,menjacnica,valuta,euro,pound,money,calculator
-    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
+    whats_new: 'New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, exactly as the bank publishes it.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-AU:
@@ -522,6 +543,9 @@ locales:
       • Five rate sources with automatic fallback — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. and Frankfurter (ECB). The live rates match the reference rates you see in web search and on major currency sites. If a provider is down, the app automatically switches to the next one and shows which source the numbers came from. Most converters depend on a single API and simply show nothing when it fails. Prefer one source? Pick it in Settings — the others stay as a backup.
 
 
+      • Official central bank rates — choose one of 70+ central banks in Settings and see the rate in force today, with its date, exactly as the bank publishes it: handy for taxes, customs, invoices and fines. Currencies the bank does not quote are converted at the market rate and clearly marked.
+
+
       • Works offline — the last rates are kept on your device, so the app keeps converting with no connection. And if those rates are more than a day old, it says so plainly instead of pretending they are current.
 
 
@@ -577,7 +601,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
+    whats_new: 'New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, exactly as the bank publishes it.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-CA:
@@ -592,6 +616,9 @@ locales:
       • Five rate sources with automatic fallback — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. and Frankfurter (ECB). The live rates match the reference rates you see in web search and on major currency sites. If a provider is down, the app automatically switches to the next one and shows which source the numbers came from. Most converters depend on a single API and simply show nothing when it fails. Prefer one source? Pick it in Settings — the others stay as a backup.
 
 
+      • Official central bank rates — choose one of 70+ central banks in Settings and see the rate in force today, with its date, exactly as the bank publishes it: handy for taxes, customs, invoices and fines. Currencies the bank does not quote are converted at the market rate and clearly marked.
+
+
       • Works offline — the last rates are kept on your device, so the app keeps converting with no connection. And if those rates are more than a day old, it says so plainly instead of pretending they are current.
 
 
@@ -647,7 +674,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: 'Smarter currency search: find a currency by country, in any language, by symbol or nickname — even with a typo or the wrong keyboard layout.'
+    whats_new: 'New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, exactly as the bank publishes it.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   es-ES:
@@ -662,6 +689,9 @@ locales:
       • Cinco fuentes de tipos con relevo automático: Coinbase, FXRatesAPI, ExchangeRate-API, F.A. y Frankfurter (BCE). Los tipos en vivo coinciden con los tipos de referencia que ves en los buscadores y en los grandes sitios de divisas. Si un proveedor se cae, la aplicación pasa automáticamente al siguiente y muestra de dónde salen las cifras. La mayoría de los conversores dependen de una sola API y, cuando falla, simplemente no muestran nada. ¿Prefieres una sola fuente? Elígela en Ajustes — las demás quedan de reserva.
 
 
+      • Tipos oficiales de los bancos centrales: elija en Ajustes uno de los 70+ bancos centrales y vea el tipo vigente hoy, con su fecha y tal como lo publica el banco: para impuestos, aduanas, facturas y multas. Las monedas que el banco no cotiza se convierten al tipo de mercado y se marcan claramente.
+
+
       • Funciona sin conexión: los últimos tipos se guardan en el dispositivo, así que la aplicación sigue calculando sin red. Y si esos tipos tienen más de un día, lo dice claramente en vez de hacerlos pasar por actuales.
 
 
@@ -717,7 +747,7 @@ locales:
       '
     promotional_text: Cinco fuentes de tipos con relevo automático, tipos sin conexión con aviso cuando caducan y un redondeo que no estropea las cantidades pequeñas.
     keywords: moneda,euro,dólar,libra,peso,calculadora,viaje,dinero,forex,cripto,tasa,gratis,divisa,efectivo
-    whats_new: 'Búsqueda de divisas más inteligente: por país, en cualquier idioma, por símbolo o apodo, incluso con una errata o la distribución de teclado equivocada.'
+    whats_new: 'Novedad: tipos oficiales de los bancos centrales. Elija uno de los 70+ bancos centrales en Ajustes → Fuente de tipos y vea el tipo vigente hoy, tal como lo publica el banco.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   es-MX:
@@ -732,6 +762,9 @@ locales:
       • Cinco fuentes de tipos con relevo automático: Coinbase, FXRatesAPI, ExchangeRate-API, F.A. y Frankfurter (BCE). Los tipos en vivo coinciden con los tipos de referencia que ves en los buscadores y en los grandes sitios de divisas. Si un proveedor se cae, la aplicación pasa automáticamente al siguiente y muestra de dónde salen las cifras. La mayoría de los conversores dependen de una sola API y, cuando falla, simplemente no muestran nada. ¿Prefieres una sola fuente? Elígela en Ajustes — las demás quedan de reserva.
 
 
+      • Tipos oficiales de los bancos centrales: elija en Ajustes uno de los 70+ bancos centrales y vea el tipo vigente hoy, con su fecha y tal como lo publica el banco: para impuestos, aduanas, facturas y multas. Las monedas que el banco no cotiza se convierten al tipo de mercado y se marcan claramente.
+
+
       • Funciona sin conexión: los últimos tipos se guardan en el dispositivo, así que la aplicación sigue calculando sin red. Y si esos tipos tienen más de un día, lo dice claramente en vez de hacerlos pasar por actuales.
 
 
@@ -787,7 +820,7 @@ locales:
       '
     promotional_text: Cinco fuentes de tipos con relevo automático, tipos sin conexión con aviso cuando caducan y un redondeo que no estropea las cantidades pequeñas.
     keywords: moneda,euro,dólar,libra,peso,calculadora,viaje,dinero,forex,cripto,tasa,gratis,divisa,efectivo
-    whats_new: 'Búsqueda de divisas más inteligente: por país, en cualquier idioma, por símbolo o apodo, incluso con una errata o la distribución de teclado equivocada.'
+    whats_new: 'Novedad: tipos oficiales de los bancos centrales. Elija uno de los 70+ bancos centrales en Ajustes → Fuente de tipos y vea el tipo vigente hoy, tal como lo publica el banco.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fi:
@@ -800,6 +833,9 @@ locales:
 
 
       • Viisi kurssilähdettä automaattisella vaihdolla — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. ja Frankfurter (EKP). Reaaliaikaiset kurssit vastaavat viitekursseja, jotka näet verkkohaussa ja suurilla valuuttasivustoilla. Jos palveluntarjoaja kaatuu, sovellus siirtyy automaattisesti seuraavaan ja näyttää, mistä luvut ovat peräisin. Useimmat muuntimet nojaavat yhteen ainoaan rajapintaan eivätkä näytä sen kaatuessa yhtään mitään. Suositko yhtä lähdettä? Valitse se asetuksista — muut jäävät varalle.
+
+
+      • Keskuspankkien viralliset kurssit — valitse asetuksista yksi yli 70 keskuspankista ja näe tänään voimassa oleva kurssi päivämäärineen juuri niin kuin pankki sen julkaisee: veroihin, tulliin, laskuihin ja sakkoihin. Valuutat, joita pankki ei noteeraa, muunnetaan markkinakurssilla ja merkitään selvästi.
 
 
       • Toimii ilman verkkoa — viimeisimmät kurssit säilyvät laitteessa, joten sovellus laskee myös yhteydettä. Ja jos kurssit ovat yli vuorokauden vanhoja, se sanoo sen suoraan sen sijaan että esittäisi ne tuoreina.
@@ -857,7 +893,7 @@ locales:
       '
     promotional_text: Viisi kurssilähdettä automaattisella vaihdolla, offline-kurssit vanhenemisvaroituksella ja pyöristys, joka ei pilaa pieniä summia.
     keywords: valuutta,muunnin,valuuttakurssi,kurssi,raha,matkailu,forex,krypto,talous,euro,fixer,fixe
-    whats_new: 'Fiksumpi valuuttahaku: maan nimellä, millä tahansa kielellä, symbolilla tai lempinimellä — jopa kirjoitusvirheen tai väärän näppäimistöasettelun kanssa.'
+    whats_new: 'Uutta: keskuspankkien viralliset kurssit. Valitse yksi yli 70 keskuspankista kohdasta Asetukset → Kurssilähde ja näe tänään voimassa oleva kurssi juuri niin kuin pankki sen julkaisee.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fr-FR:
@@ -872,6 +908,9 @@ locales:
       • Cinq sources de taux avec bascule automatique — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. et Frankfurter (BCE). Les taux en direct correspondent aux taux de référence que vous voyez dans les moteurs de recherche et sur les grands sites de change. Si un fournisseur tombe, l''application passe automatiquement au suivant et indique d''où viennent les chiffres. La plupart des convertisseurs dépendent d''une seule API et n''affichent plus rien dès qu''elle flanche. Vous préférez une source ? Choisissez-la dans les Paramètres — les autres restent en secours.
 
 
+      • Cours officiels des banques centrales — choisissez dans les réglages l’une des 70+ banques centrales et voyez le cours en vigueur aujourd’hui, avec sa date, exactement tel que la banque le publie : pour les impôts, la douane, les factures et les amendes. Les devises que la banque ne cote pas sont converties au cours du marché et clairement signalées.
+
+
       • Fonctionne hors ligne — les derniers taux restent sur votre appareil, l''application continue donc de convertir sans connexion. Et si ces taux datent de plus d''une journée, elle le dit clairement au lieu de les faire passer pour récents.
 
 
@@ -927,7 +966,7 @@ locales:
       '
     promotional_text: Cinq sources de taux avec bascule automatique, taux hors ligne signalés quand ils datent, et un arrondi intelligent qui préserve les petits montants.
     keywords: devise,convertisseur,taux,change,argent,voyage,forex,crypto,finance,euro,fixer,fixe
-    whats_new: 'Recherche de devises plus intelligente : par pays, dans n''importe quelle langue, par symbole ou surnom — même avec une faute de frappe ou la mauvaise disposition de clavier.'
+    whats_new: 'Nouveau : cours officiels des banques centrales. Choisissez l’une des 70+ banques centrales dans Réglages → Source des cours et voyez le cours en vigueur aujourd’hui, exactement tel que la banque le publie.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fr-CA:
@@ -942,6 +981,9 @@ locales:
       • Cinq sources de taux avec bascule automatique — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. et Frankfurter (BCE). Les taux en direct correspondent aux taux de référence que vous voyez dans les moteurs de recherche et sur les grands sites de change. Si un fournisseur tombe, l''application passe automatiquement au suivant et indique d''où viennent les chiffres. La plupart des convertisseurs dépendent d''une seule API et n''affichent plus rien dès qu''elle flanche. Vous préférez une source ? Choisissez-la dans les Paramètres — les autres restent en secours.
 
 
+      • Cours officiels des banques centrales — choisissez dans les réglages l’une des 70+ banques centrales et voyez le cours en vigueur aujourd’hui, avec sa date, exactement tel que la banque le publie : pour les impôts, la douane, les factures et les amendes. Les devises que la banque ne cote pas sont converties au cours du marché et clairement signalées.
+
+
       • Fonctionne hors ligne — les derniers taux restent sur votre appareil, l''application continue donc de convertir sans connexion. Et si ces taux datent de plus d''une journée, elle le dit clairement au lieu de les faire passer pour récents.
 
 
@@ -997,7 +1039,7 @@ locales:
       '
     promotional_text: Cinq sources de taux avec bascule automatique, taux hors ligne signalés quand ils datent, et un arrondi intelligent qui préserve les petits montants.
     keywords: devise,convertisseur,taux,change,argent,voyage,forex,crypto,finance,euro,fixer,fixe
-    whats_new: 'Recherche de devises plus intelligente : par pays, dans n''importe quelle langue, par symbole ou surnom — même avec une faute de frappe ou la mauvaise disposition de clavier.'
+    whats_new: 'Nouveau : cours officiels des banques centrales. Choisissez l’une des 70+ banques centrales dans Réglages → Source des cours et voyez le cours en vigueur aujourd’hui, exactement tel que la banque le publie.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   he:
@@ -1010,6 +1052,9 @@ locales:
 
 
       • חמישה מקורות שערים עם מעבר אוטומטי — Coinbase, FXRatesAPI, ExchangeRate-API, ‏F.A. ו-Frankfurter (הבנק המרכזי האירופי). השערים החיים תואמים לשערי הייחוס שאתם רואים בחיפוש ברשת ובאתרי המטבע הגדולים. אם ספק נופל, האפליקציה עוברת אוטומטית לבא אחריו ומראה מאיפה הגיעו המספרים. רוב הממירים תלויים בממשק אחד בלבד, וכשהוא נופל הם פשוט לא מציגים כלום. מעדיפים מקור אחד? בחרו אותו בהגדרות — האחרים נשארים כגיבוי.
+
+
+      • שערים רשמיים של בנקים מרכזיים — בחרו בהגדרות אחד מ-70+ בנקים מרכזיים וראו את השער התקף היום, עם תאריך ובדיוק כפי שהבנק מפרסם אותו: למסים, למכס, לחשבוניות ולקנסות. מטבעות שהבנק אינו מצטט מחושבים לפי שער השוק ומסומנים בבירור.
 
 
       • עובד לא מקוון — השערים האחרונים נשמרים במכשיר, כך שהאפליקציה ממשיכה לחשב גם בלי חיבור. ואם השערים האלה בני יותר מיממה, היא אומרת זאת במפורש במקום להציג אותם כעדכניים.
@@ -1067,7 +1112,7 @@ locales:
       '
     promotional_text: חמישה מקורות שערים עם מעבר אוטומטי, שערים לא מקוונים עם אזהרה כשהם מתיישנים, ועיגול חכם ששומר על סכומים קטנים.
     keywords: מטבע,ממיר,שער,חליפין,כסף,טיולים,פורקס,קריפטו,פיננסים,שקל,fixer,fixe
-    whats_new: 'חיפוש מטבעות חכם יותר: לפי מדינה, בכל שפה, לפי סמל או כינוי — גם עם שגיאת הקלדה או פריסת מקלדת שגויה.'
+    whats_new: 'חדש: שערים רשמיים של בנקים מרכזיים. בחרו אחד מ-70+ בנקים מרכזיים בהגדרות ← מקור השערים וראו את השער התקף היום, בדיוק כפי שהבנק מפרסם אותו.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hi:
@@ -1080,6 +1125,9 @@ locales:
 
 
       • स्वतः बदलने वाले पाँच दर-स्रोत — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. और Frankfurter (ECB)। लाइव दरें उन्हीं संदर्भ दरों से मेल खाती हैं जो आप वेब सर्च और बड़ी मुद्रा वेबसाइटों पर देखते हैं। कोई स्रोत बंद हो जाए तो ऐप अपने-आप अगले पर चला जाता है और बताता है कि आँकड़े कहाँ से आए। ज़्यादातर कनवर्टर एक ही API पर टिके होते हैं और उसके गिरते ही कुछ नहीं दिखाते। कोई एक स्रोत पसंद है? उसे सेटिंग्स में चुनें — बाक़ी बैकअप के रूप में बने रहते हैं।
+
+
+      • केंद्रीय बैंकों की आधिकारिक दरें — सेटिंग्स में 70+ केंद्रीय बैंकों में से एक चुनें और आज लागू दर तारीख के साथ ठीक वैसे देखें जैसे बैंक उसे प्रकाशित करता है: कर, सीमा शुल्क, चालान और जुर्मानों के लिए। जिन मुद्राओं की दर बैंक नहीं देता, वे बाज़ार दर से बदली जाती हैं और साफ़ चिह्नित होती हैं।
 
 
       • ऑफ़लाइन काम करता है — पिछली दरें आपके उपकरण पर रहती हैं, इसलिए बिना कनेक्शन भी ऐप गणना करता रहता है। और अगर वे दरें एक दिन से पुरानी हों, तो वह साफ़ कह देता है, उन्हें ताज़ा बताकर नहीं चलाता।
@@ -1137,7 +1185,7 @@ locales:
       '
     promotional_text: स्वतः बदलने वाले पाँच दर-स्रोत, पुरानी पड़ने पर चेतावनी देती ऑफ़लाइन दरें, और छोटी रकम बचाने वाला समझदार पूर्णांकन।
     keywords: मुद्रा,कनवर्टर,विनिमय,दर,पैसा,यात्रा,फॉरेक्स,क्रिप्टो,वित्त,रुपया,fixer,fixe
-    whats_new: 'मुद्रा की बेहतर खोज: देश के नाम से, किसी भी भाषा में, चिह्न या बोलचाल के नाम से — टाइपिंग की गलती या गलत कीबोर्ड लेआउट के साथ भी।'
+    whats_new: 'नया: केंद्रीय बैंकों की आधिकारिक दरें। सेटिंग्स → दर का स्रोत में 70+ केंद्रीय बैंकों में से एक चुनें और आज लागू दर ठीक वैसे देखें जैसे बैंक उसे प्रकाशित करता है।'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hr:
@@ -1150,6 +1198,9 @@ locales:
 
 
       • Pet izvora tečaja s automatskom zamjenom — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. i Frankfurter (ESB). Tečajevi uživo podudaraju se s referentnim tečajevima koje vidite u internetskom pretraživanju i na velikim valutnim stranicama. Ako izvor padne, aplikacija automatski prelazi na sljedeći i pokazuje odakle su brojke. Većina pretvarača ovisi o jednom jedinom API-ju i, kad on zakaže, jednostavno ne prikazuje ništa. Više vam odgovara jedan izvor? Odaberite ga u postavkama — ostali ostaju kao pričuva.
+
+
+      • Službeni tečajevi središnjih banaka — u postavkama odaberite jednu od 70+ središnjih banaka i vidite tečaj koji vrijedi danas, s datumom i točno onako kako ga banka objavljuje: za poreze, carinu, račune i kazne. Valute kojih nema na tečajnoj listi banke preračunavaju se po tržišnom tečaju i jasno su označene.
 
 
       • Radi bez interneta — posljednji tečajevi ostaju na uređaju, pa aplikacija računa i bez veze. A ako su ti tečajevi stariji od jednog dana, to otvoreno kaže umjesto da ih prikazuje kao svježe.
@@ -1207,7 +1258,7 @@ locales:
       '
     promotional_text: Pet izvora tečaja s automatskom zamjenom, offline tečajevi s upozorenjem na starost i zaokruživanje koje ne kvari male iznose.
     keywords: valuta,pretvarač,tečaj,mjenjačnica,novac,putovanje,forex,kripto,financije,euro,fixer,fixe
-    whats_new: 'Pametnije pretraživanje valuta: po državi, na bilo kojem jeziku, po simbolu ili nadimku — čak i s tipfelerom ili pogrešnim rasporedom tipkovnice.'
+    whats_new: 'Novo: službeni tečajevi središnjih banaka. Odaberite jednu od 70+ središnjih banaka u „Postavke → Izvor tečajeva“ i vidite tečaj koji vrijedi danas, točno onako kako ga banka objavljuje.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hu:
@@ -1220,6 +1271,9 @@ locales:
 
 
       • Öt árfolyamforrás automatikus váltással — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. és Frankfurter (EKB). Az élő árfolyamok megegyeznek azokkal a referencia-árfolyamokkal, amelyeket a webes keresőkben és a nagy devizaoldalakon lát. Ha egy szolgáltató kiesik, az alkalmazás automatikusan a következőre vált, és megmutatja, honnan származnak a számok. A legtöbb váltó egyetlen API-ra támaszkodik, és annak kiesésekor egyszerűen semmit sem mutat. Egy forrást részesít előnyben? Válassza ki a Beállításokban — a többi tartalékként megmarad.
+
+
+      • Hivatalos jegybanki árfolyamok — a beállításokban válasszon a 70+ jegybank közül, és lássa a ma érvényes árfolyamot dátummal, pontosan úgy, ahogy a bank közzéteszi: adóhoz, vámhoz, számlákhoz és bírságokhoz. A bank által nem jegyzett devizákat piaci árfolyamon számolja, és ezt egyértelműen jelöli.
 
 
       • Offline is működik — az utolsó árfolyamok a készüléken maradnak, így az alkalmazás kapcsolat nélkül is számol. Ha pedig ezek az árfolyamok egy napnál régebbiek, ezt kereken kimondja, ahelyett hogy frissnek tüntetné fel őket.
@@ -1277,7 +1331,7 @@ locales:
       '
     promotional_text: Öt árfolyamforrás automatikus váltással, offline árfolyamok elavulási figyelmeztetéssel és okos kerekítés, amely a kis összegeket is megőrzi.
     keywords: valuta,átváltó,árfolyam,pénz,utazás,deviza,forex,kripto,pénzügy,euró,fixer,fixe
-    whats_new: 'Okosabb pénznemkeresés: ország szerint, bármilyen nyelven, szimbólum vagy becenév alapján — akár elgépeléssel vagy rossz billentyűzetkiosztással is.'
+    whats_new: 'Újdonság: hivatalos jegybanki árfolyamok. Válasszon a 70+ jegybank közül a Beállítások → Árfolyamforrás menüben, és lássa a ma érvényes árfolyamot pontosan úgy, ahogy a bank közzéteszi.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   id:
@@ -1290,6 +1344,9 @@ locales:
 
 
       • Lima sumber kurs dengan pergantian otomatis — Coinbase, FXRatesAPI, ExchangeRate-API, F.A., dan Frankfurter (ECB). Kurs langsung sama dengan kurs referensi yang Anda lihat di penelusuran web dan di situs mata uang besar. Jika satu penyedia tumbang, aplikasi otomatis beralih ke berikutnya dan menunjukkan dari mana angkanya berasal. Kebanyakan konverter bergantung pada satu API saja dan tidak menampilkan apa pun begitu API itu mati. Lebih suka satu sumber? Pilih di Pengaturan — sumber lain tetap menjadi cadangan.
+
+
+      • Kurs resmi bank sentral — pilih salah satu dari 70+ bank sentral di Pengaturan dan lihat kurs yang berlaku hari ini, lengkap dengan tanggalnya, persis seperti yang diumumkan bank: untuk pajak, bea cukai, faktur, dan denda. Mata uang yang tidak dikurskan bank dikonversi dengan kurs pasar dan ditandai dengan jelas.
 
 
       • Jalan tanpa koneksi — kurs terakhir tersimpan di perangkat, jadi aplikasi tetap menghitung tanpa jaringan. Dan kalau kurs itu sudah lebih dari sehari, aplikasi mengatakannya terus terang alih-alih berpura-pura masih baru.
@@ -1347,7 +1404,7 @@ locales:
       '
     promotional_text: Lima sumber kurs dengan pergantian otomatis, kurs offline yang memberi tahu saat menua, dan pembulatan yang tidak merusak jumlah kecil.
     keywords: mata uang,konverter,kurs,tukar,uang,wisata,forex,kripto,keuangan,rupiah,fixer,fixe
-    whats_new: 'Pencarian mata uang yang lebih cerdas: berdasarkan negara, dalam bahasa apa pun, berdasarkan simbol atau julukan — bahkan dengan salah ketik atau tata letak keyboard yang keliru.'
+    whats_new: 'Baru: kurs resmi bank sentral. Pilih salah satu dari 70+ bank sentral di Pengaturan → Sumber kurs dan lihat kurs yang berlaku hari ini, persis seperti yang diumumkan bank.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   it:
@@ -1360,6 +1417,9 @@ locales:
 
 
       • Cinque fonti di tassi con passaggio automatico — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. e Frankfurter (BCE). I tassi in tempo reale coincidono con i tassi di riferimento che vedi nella ricerca web e sui principali siti di cambio. Se un fornitore non risponde, l''app passa automaticamente al successivo e mostra da dove arrivano i numeri. La maggior parte dei convertitori dipende da una sola API e, quando cade, non mostra più nulla. Preferisci una fonte? Sceglila nelle Impostazioni — le altre restano di riserva.
+
+
+      • Cambi ufficiali delle banche centrali: scegli nelle impostazioni una delle 70+ banche centrali e vedi il cambio in vigore oggi, con la data ed esattamente come lo pubblica la banca: per tasse, dogana, fatture e multe. Le valute che la banca non quota sono convertite al cambio di mercato e segnalate chiaramente.
 
 
       • Funziona offline — gli ultimi tassi restano sul dispositivo, così l''app continua a convertire anche senza connessione. E se quei tassi hanno più di un giorno, lo dice chiaramente invece di spacciarli per aggiornati.
@@ -1417,7 +1477,7 @@ locales:
       '
     promotional_text: Cinque fonti di tassi con passaggio automatico, tassi offline con avviso quando invecchiano e un arrotondamento che non rovina gli importi piccoli.
     keywords: valuta,convertitore,cambio,tasso,denaro,viaggio,forex,cripto,finanza,euro,fixer,fixe
-    whats_new: 'Ricerca delle valute più intelligente: per paese, in qualsiasi lingua, per simbolo o soprannome, anche con un errore di battitura o il layout di tastiera sbagliato.'
+    whats_new: 'Novità: cambi ufficiali delle banche centrali. Scegli una delle 70+ banche centrali in Impostazioni → Fonte dei cambi e vedi il cambio in vigore oggi, esattamente come lo pubblica la banca.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ja:
@@ -1430,6 +1490,9 @@ locales:
 
 
       • 自動で切り替わる5つのレート情報源 — Coinbase、FXRatesAPI、ExchangeRate-API、F.A.、Frankfurter（ECB）。ライブレートは、ウェブ検索や大手為替サイトで目にする参考レートと一致します。ある提供元が落ちてもアプリは自動で次へ切り替え、数字の出どころを表示します。多くの換算アプリは単一のAPIに頼り、それが止まると何も表示できません。特定の情報源を使いたいなら設定で選べます — ほかは予備として残ります。
+
+
+      • 中央銀行の公式レート：設定で70以上の中央銀行から1つを選ぶと、本日適用のレートを日付とともに、銀行が公表したとおりに表示します。税金、通関、請求書、罰金などに。銀行が公表していない通貨は市場レートで換算し、はっきり表示します。
 
 
       • オフラインでも動く — 最後のレートは端末に残るので、通信がなくても計算を続けられます。そのレートが1日以上前のものなら、新しいふりをせずにはっきりそう伝えます。
@@ -1487,7 +1550,7 @@ locales:
       '
     promotional_text: 自動で切り替わる5つのレート情報源、古くなると知らせるオフラインレート、そして少額を崩さない賢い丸め。
     keywords: 通貨,換算,為替,レート,両替,旅行,外国為替,暗号資産,金融,円,fixer,fixe
-    whats_new: 通貨検索がより賢く：国名、あらゆる言語、記号や通称で検索できます。入力ミスやキーボード配列の間違いがあっても見つかります。
+    whats_new: 新機能：中央銀行の公式レート。設定 → レートの取得元で70以上の中央銀行から1つを選ぶと、本日適用のレートを銀行が公表したとおりに表示します。
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ko:
@@ -1500,6 +1563,9 @@ locales:
 
 
       • 자동으로 전환되는 다섯 곳의 환율 출처 — Coinbase, FXRatesAPI, ExchangeRate-API, F.A., Frankfurter(ECB). 실시간 환율은 웹 검색과 주요 환율 사이트에서 보는 기준 환율과 일치합니다. 한 곳이 멈추면 앱이 자동으로 다음 출처로 넘어가고 숫자가 어디서 왔는지 보여줍니다. 대부분의 계산기는 단 하나의 API에 기대고 있어, 그것이 멈추면 아무것도 보여주지 못합니다. 한 출처만 쓰고 싶다면 설정에서 고르세요 — 나머지는 예비로 남습니다.
+
+
+      • 중앙은행 공식 환율 — 설정에서 70개 이상의 중앙은행 중 하나를 선택하면 오늘 적용되는 환율을 날짜와 함께 은행이 발표한 그대로 볼 수 있습니다. 세금, 통관, 송장, 과태료에 유용합니다. 은행이 고시하지 않는 통화는 시장 환율로 환산되며 명확히 표시됩니다.
 
 
       • 오프라인에서도 동작 — 마지막 환율이 기기에 남아 있어 연결이 없어도 계산이 이어집니다. 그 환율이 하루보다 오래됐다면 최신인 척하지 않고 분명히 알려줍니다.
@@ -1557,7 +1623,7 @@ locales:
       '
     promotional_text: 자동으로 전환되는 다섯 곳의 환율 출처, 오래되면 알려주는 오프라인 환율, 작은 금액을 망치지 않는 똑똑한 반올림.
     keywords: 환율,환전,통화,변환,계산기,여행,외환,암호화폐,금융,원화,fixer,fixe
-    whats_new: '더 똑똑해진 통화 검색: 국가, 모든 언어, 기호나 별칭으로 찾을 수 있으며, 오타가 있거나 키보드 배열이 틀려도 찾아 줍니다.'
+    whats_new: '새 기능: 중앙은행 공식 환율. 설정 → 환율 출처에서 70개 이상의 중앙은행 중 하나를 선택하면 오늘 적용되는 환율을 은행이 발표한 그대로 볼 수 있습니다.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   'no':
@@ -1570,6 +1636,9 @@ locales:
 
 
       • Fem kurskilder med automatisk bytte — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. og Frankfurter (ESB). Livekursene samsvarer med referansekursene du ser i nettsøk og på store valutanettsteder. Om en leverandør er nede, går appen automatisk over til den neste og viser hvor tallene kommer fra. De fleste kalkulatorer henger på ett eneste API og viser rett og slett ingenting når det svikter. Foretrekker du én kilde? Velg den i Innstillinger — de andre blir værende som reserve.
+
+
+      • Offisielle sentralbankkurser — velg en av 70+ sentralbanker i innstillingene og se kursen som gjelder i dag, med dato og nøyaktig slik banken publiserer den: til skatt, toll, fakturaer og bøter. Valutaer som banken ikke noterer, regnes om til markedskurs og er tydelig merket.
 
 
       • Virker offline — de siste kursene blir liggende på enheten, så appen regner videre uten forbindelse. Og er kursene mer enn et døgn gamle, sier den det rett ut i stedet for å la dem gå for å være ferske.
@@ -1627,7 +1696,7 @@ locales:
       '
     promotional_text: Fem kurskilder med automatisk bytte, offlinekurser som varsler når de blir gamle, og avrunding som ikke ødelegger små beløp.
     keywords: valuta,omregner,vekslingskurs,kurs,penger,reise,forex,krypto,økonomi,euro,fixer,fixe
-    whats_new: 'Smartere valutasøk: etter land, på alle språk, etter symbol eller kallenavn — selv med skrivefeil eller feil tastaturoppsett.'
+    whats_new: 'Nytt: offisielle sentralbankkurser. Velg en av 70+ sentralbanker under Innstillinger → Kurskilde og se kursen som gjelder i dag, nøyaktig slik banken publiserer den.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   nl-NL:
@@ -1640,6 +1709,9 @@ locales:
 
 
       • Vijf koersbronnen met automatische wissel — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. en Frankfurter (ECB). De live koersen komen overeen met de referentiekoersen die je ziet in zoekmachines en op grote valutasites. Valt een aanbieder uit, dan schakelt de app automatisch over naar de volgende en laat zien waar de cijfers vandaan komen. De meeste omrekeners hangen aan één API en tonen bij uitval domweg niets. Liever één bron? Kies die in Instellingen — de andere blijven als reserve.
+
+
+      • Officiële koersen van centrale banken — kies in de instellingen een van 70+ centrale banken en zie de koers die vandaag geldt, met datum en precies zoals de bank hem publiceert: voor belastingen, douane, facturen en boetes. Valuta die de bank niet noteert, worden tegen de marktkoers omgerekend en duidelijk gemarkeerd.
 
 
       • Werkt offline — de laatste koersen blijven op je toestel, dus de app rekent ook zonder verbinding door. En zijn die koersen ouder dan een dag, dan zegt hij dat gewoon in plaats van ze voor actueel te laten doorgaan.
@@ -1697,7 +1769,7 @@ locales:
       '
     promotional_text: Vijf koersbronnen met automatische wissel, offline koersen met waarschuwing als ze verouderen, en afronding die kleine bedragen heel laat.
     keywords: valuta,omrekenen,wisselkoers,koers,geld,reizen,forex,crypto,financiën,euro,fixer,fixe
-    whats_new: 'Slimmer zoeken naar valuta: op land, in elke taal, op symbool of bijnaam — zelfs met een typfout of de verkeerde toetsenbordindeling.'
+    whats_new: 'Nieuw: officiële koersen van centrale banken. Kies een van 70+ centrale banken onder Instellingen → Koersbron en zie de koers die vandaag geldt, precies zoals de bank hem publiceert.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pl:
@@ -1710,6 +1782,9 @@ locales:
 
 
       • Pięć źródeł kursów z automatycznym przełączaniem — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. i Frankfurter (EBC). Kursy na żywo pokrywają się z kursami referencyjnymi, które widzisz w wyszukiwarce i na dużych serwisach walutowych. Gdy dostawca przestaje odpowiadać, aplikacja automatycznie przechodzi do następnego i pokazuje, skąd pochodzą liczby. Większość przeliczników opiera się na jednym API i po jego awarii po prostu nic nie pokazuje. Wolisz jedno źródło? Wybierz je w Ustawieniach — pozostałe zostaną jako zapas.
+
+
+      • Oficjalne kursy banków centralnych — w ustawieniach wybierz jeden z 70+ banków centralnych i zobacz kurs obowiązujący dziś, z datą i dokładnie tak, jak publikuje go bank: do podatków, cła, faktur i mandatów. Waluty spoza tabeli banku są przeliczane po kursie rynkowym i wyraźnie oznaczone.
 
 
       • Działa offline — ostatnie kursy zostają na urządzeniu, więc aplikacja liczy także bez połączenia. A jeśli te kursy mają więcej niż dobę, mówi o tym wprost, zamiast udawać, że są świeże.
@@ -1767,7 +1842,7 @@ locales:
       '
     promotional_text: Pięć źródeł kursów z automatycznym przełączaniem, kursy offline z ostrzeżeniem o nieaktualności i zaokrąglanie, które nie psuje małych kwot.
     keywords: waluta,przelicznik,kurs,wymiana,pieniądze,podróż,forex,krypto,finanse,euro,fixer,fixe
-    whats_new: 'Sprytniejsze wyszukiwanie walut: po kraju, w dowolnym języku, po symbolu lub potocznej nazwie — nawet z literówką lub w złym układzie klawiatury.'
+    whats_new: 'Nowość: oficjalne kursy banków centralnych. Wybierz jeden z 70+ banków centralnych w Ustawieniach → Źródło kursów i zobacz kurs obowiązujący dziś, dokładnie tak, jak publikuje go bank.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pt-PT:
@@ -1782,6 +1857,9 @@ locales:
       • Cinco fontes de taxas com troca automática — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. e Frankfurter (BCE). As taxas ao vivo coincidem com as taxas de referência que você vê na pesquisa na web e nos grandes sites de câmbio. Se um fornecedor cair, a aplicação passa automaticamente para o seguinte e mostra de onde vieram os números. A maioria dos conversores depende de uma única API e, quando ela falha, simplesmente não mostra nada. Prefere uma só fonte? Escolha-a nas Configurações — as outras ficam como reserva.
 
 
+      • Câmbio oficial dos bancos centrais — escolha nas definições um dos 70+ bancos centrais e veja o câmbio em vigor hoje, com a data e exatamente como o banco o publica: para impostos, alfândega, faturas e multas. As moedas que o banco não cota são convertidas ao câmbio de mercado e claramente assinaladas.
+
+
       • Funciona offline — as últimas taxas ficam no seu dispositivo, por isso a aplicação continua a converter sem ligação. E se essas taxas tiverem mais de um dia, di-lo com todas as letras em vez de as fazer passar por atuais.
 
 
@@ -1837,7 +1915,7 @@ locales:
       '
     promotional_text: Cinco fontes de taxas com troca automática, taxas offline com aviso quando envelhecem e um arredondamento que não estraga valores pequenos.
     keywords: moeda,conversor,câmbio,taxa,dinheiro,viagem,forex,cripto,finanças,euro,fixer,fixe
-    whats_new: 'Pesquisa de moedas mais inteligente: por país, em qualquer idioma, por símbolo ou apelido — mesmo com um erro de digitação ou o layout de teclado errado.'
+    whats_new: 'Novidade: câmbio oficial dos bancos centrais. Escolha um dos 70+ bancos centrais em Definições → Fonte do câmbio e veja o câmbio em vigor hoje, exatamente como o banco o publica.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pt-BR:
@@ -1852,6 +1930,9 @@ locales:
       • Cinco fontes de taxas com troca automática — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. e Frankfurter (BCE). As taxas ao vivo coincidem com as taxas de referência que você vê na pesquisa na web e nos grandes sites de câmbio. Se um fornecedor cair, a aplicação passa automaticamente para o seguinte e mostra de onde vieram os números. A maioria dos conversores depende de uma única API e, quando ela falha, simplesmente não mostra nada. Prefere uma só fonte? Escolha-a nas Configurações — as outras ficam como reserva.
 
 
+      • Câmbio oficial dos bancos centrais — escolha nas definições um dos 70+ bancos centrais e veja o câmbio em vigor hoje, com a data e exatamente como o banco o publica: para impostos, alfândega, faturas e multas. As moedas que o banco não cota são convertidas ao câmbio de mercado e claramente assinaladas.
+
+
       • Funciona offline — as últimas taxas ficam no seu dispositivo, por isso a aplicação continua a converter sem ligação. E se essas taxas tiverem mais de um dia, di-lo com todas as letras em vez de as fazer passar por atuais.
 
 
@@ -1907,7 +1988,7 @@ locales:
       '
     promotional_text: Cinco fontes de taxas com troca automática, taxas offline com aviso quando envelhecem e um arredondamento que não estraga valores pequenos.
     keywords: moeda,conversor,câmbio,taxa,dinheiro,viagem,forex,cripto,finanças,euro,fixer,fixe
-    whats_new: 'Pesquisa de moedas mais inteligente: por país, em qualquer idioma, por símbolo ou apelido — mesmo com um erro de digitação ou o layout de teclado errado.'
+    whats_new: 'Novidade: câmbio oficial dos bancos centrais. Escolha um dos 70+ bancos centrais em Definições → Fonte do câmbio e veja o câmbio em vigor hoje, exatamente como o banco o publica.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ro:
@@ -1920,6 +2001,9 @@ locales:
 
 
       • Cinci surse de curs cu trecere automată — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. și Frankfurter (BCE). Cursurile live coincid cu cursurile de referință pe care le vedeți în căutarea pe internet și pe marile site-uri valutare. Dacă un furnizor cade, aplicația trece automat la următorul și arată de unde vin cifrele. Majoritatea convertoarelor depind de un singur API și, când acesta cedează, pur și simplu nu mai arată nimic. Preferați o singură sursă? Alegeți-o în Setări — celelalte rămân drept rezervă.
+
+
+      • Cursuri oficiale ale băncilor centrale — alegeți în setări una dintre cele 70+ bănci centrale și vedeți cursul valabil astăzi, cu data și exact cum îl publică banca: pentru taxe, vamă, facturi și amenzi. Valutele pe care banca nu le cotează se convertesc la cursul pieței și sunt marcate clar.
 
 
       • Funcționează offline — ultimele cursuri rămân pe dispozitiv, așa că aplicația continuă să calculeze fără conexiune. Iar dacă acele cursuri sunt mai vechi de o zi, o spune răspicat în loc să le dea drept actuale.
@@ -1977,7 +2061,7 @@ locales:
       '
     promotional_text: Cinci surse de curs cu trecere automată, cursuri offline cu avertisment când se învechesc și rotunjire care nu strică sumele mici.
     keywords: valuta,convertor,curs,schimb,bani,calatorie,forex,cripto,finante,euro,fixer,fixe
-    whats_new: 'Căutare mai inteligentă a monedelor: după țară, în orice limbă, după simbol sau poreclă — chiar și cu o greșeală de tastare sau aranjamentul greșit al tastaturii.'
+    whats_new: 'Nou: cursuri oficiale ale băncilor centrale. Alegeți una dintre cele 70+ bănci centrale în Setări → Sursa cursurilor și vedeți cursul valabil astăzi, exact cum îl publică banca.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ru:
@@ -1990,6 +2074,9 @@ locales:
 
 
       • Пять источников курсов с автоматическим резервом — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. и Frankfurter (ECB). Живые курсы совпадают со справочными курсами, которые вы видите в поиске и на крупных валютных сайтах. Если источник недоступен, приложение автоматически переключается на следующий и показывает, откуда взяты цифры. Большинство конвертеров зависят от одного API и просто ничего не показывают, когда он падает. Предпочитаете один источник? Выберите его в настройках — остальные останутся в резерве.
+
+
+      • Официальные курсы центробанков — выберите в настройках один из 70+ центробанков и смотрите курс, действующий сегодня, с датой и ровно так, как его публикует банк: для налогов, таможни, счетов и штрафов. Валюты, которых нет в курсе банка, считаются по рыночному курсу и заметно помечены.
 
 
       • Работает офлайн — последние курсы хранятся на устройстве, так что приложение считает и без связи. А если этим курсам больше суток, оно честно об этом говорит, а не делает вид, что они свежие.
@@ -2047,7 +2134,7 @@ locales:
       '
     promotional_text: Пять источников курсов с автоматическим резервом, работа офлайн с предупреждением об устаревании и умное округление, которое бережёт малые суммы.
     keywords: курс,обменник,доллар,евро,рубль,тенге,лари,динар,драм,сом,лира,калькулятор,деньги,обмен,юань
-    whats_new: 'Умный поиск валют: по стране, на любом языке, по символу или разговорному названию — даже с опечаткой или в неверной раскладке.'
+    whats_new: 'Новое: официальные курсы центробанков. Выберите один из 70+ центробанков в «Настройки → Источник курсов» и смотрите курс, действующий сегодня, ровно так, как его публикует банк.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   sk:
@@ -2060,6 +2147,9 @@ locales:
 
 
       • Päť zdrojov kurzov s automatickým prepnutím — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. a Frankfurter (ECB). Živé kurzy sa zhodujú s referenčnými kurzami, ktoré vidíte vo webovom vyhľadávaní a na veľkých menových weboch. Keď poskytovateľ neodpovedá, aplikácia automaticky prejde na ďalší a ukáže, odkiaľ čísla pochádzajú. Väčšina prevodníkov závisí od jediného API a pri jeho výpadku jednoducho neukáže nič. Uprednostňujete jeden zdroj? Zvoľte ho v Nastaveniach — ostatné zostanú ako záloha.
+
+
+      • Oficiálne kurzy centrálnych bánk — v nastaveniach vyberte jednu zo 70+ centrálnych bánk a uvidíte kurz platný dnes, s dátumom a presne tak, ako ho banka zverejňuje: na dane, clo, faktúry a pokuty. Meny, ktoré banka nevyhlasuje, sa prepočítajú trhovým kurzom a sú zreteľne označené.
 
 
       • Funguje offline — posledné kurzy zostávajú v zariadení, takže aplikácia počíta aj bez pripojenia. A ak sú tie kurzy staršie ako deň, povie to priamo, namiesto aby ich vydávala za aktuálne.
@@ -2117,7 +2207,7 @@ locales:
       '
     promotional_text: Päť zdrojov kurzov s automatickým prepnutím, offline kurzy s upozornením na vek a chytré zaokrúhľovanie, ktoré nepokazí malé sumy.
     keywords: mena,prevodník,kurz,výmena,peniaze,cestovanie,forex,krypto,financie,euro,fixer,fixe
-    whats_new: 'Inteligentnejšie vyhľadávanie mien: podľa krajiny, v akomkoľvek jazyku, podľa symbolu alebo prezývky — aj s preklepom alebo v nesprávnom rozložení klávesnice.'
+    whats_new: 'Novinka: oficiálne kurzy centrálnych bánk. Vyberte jednu zo 70+ centrálnych bánk v Nastavenia → Zdroj kurzov a uvidíte kurz platný dnes, presne tak, ako ho banka zverejňuje.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   sv:
@@ -2130,6 +2220,9 @@ locales:
 
 
       • Fem kurskällor med automatiskt byte — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. och Frankfurter (ECB). Livekurserna stämmer med referenskurserna du ser i webbsökningar och på stora valutasajter. Om en leverantör ligger nere byter appen automatiskt till nästa och visar varifrån siffrorna kommer. De flesta omvandlare hänger på ett enda API och visar helt enkelt ingenting när det fallerar. Föredrar du en enda källa? Välj den i Inställningar — de andra finns kvar som reserv.
+
+
+      • Officiella centralbankskurser — välj en av 70+ centralbanker i inställningarna och se kursen som gäller i dag, med datum och exakt som banken publicerar den: för skatt, tull, fakturor och böter. Valutor som banken inte noterar räknas om till marknadskurs och är tydligt markerade.
 
 
       • Fungerar offline — de senaste kurserna sparas på enheten, så appen fortsätter räkna utan uppkoppling. Och är kurserna äldre än ett dygn säger den det rakt ut i stället för att låtsas att de är färska.
@@ -2187,7 +2280,7 @@ locales:
       '
     promotional_text: Fem kurskällor med automatiskt byte, offlinekurser som varnar när de blivit gamla och avrundning som inte förstör små belopp.
     keywords: valuta,omvandlare,växelkurs,kurs,pengar,resa,forex,krypto,ekonomi,euro,fixer,fixe
-    whats_new: 'Smartare valutasökning: efter land, på valfritt språk, efter symbol eller smeknamn — även med stavfel eller fel tangentbordslayout.'
+    whats_new: 'Nytt: officiella centralbankskurser. Välj en av 70+ centralbanker under Inställningar → Kurskälla och se kursen som gäller i dag, exakt som banken publicerar den.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   th:
@@ -2200,6 +2293,9 @@ locales:
 
 
       • ห้าแหล่งอัตราที่สลับให้อัตโนมัติ — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. และ Frankfurter (ECB) อัตราแบบเรียลไทม์ตรงกับอัตราอ้างอิงที่คุณเห็นในการค้นหาเว็บและบนเว็บไซต์สกุลเงินชั้นนำ ถ้าผู้ให้บริการล่ม แอปจะเปลี่ยนไปใช้แหล่งถัดไปโดยอัตโนมัติ และบอกว่าตัวเลขมาจากไหน เครื่องแปลงส่วนใหญ่พึ่ง API เพียงตัวเดียว และเมื่อมันล่มก็ไม่แสดงอะไรเลย อยากใช้แหล่งเดียว? เลือกได้ในการตั้งค่า — แหล่งอื่นยังคงเป็นตัวสำรอง
+
+
+      • อัตราทางการของธนาคารกลาง — เลือกธนาคารกลางหนึ่งในกว่า 70 แห่งในการตั้งค่า แล้วดูอัตราที่มีผลวันนี้พร้อมวันที่ ตรงตามที่ธนาคารประกาศ: สำหรับภาษี ศุลกากร ใบแจ้งหนี้ และค่าปรับ สกุลเงินที่ธนาคารไม่ได้ประกาศจะคำนวณด้วยอัตราตลาดและมีเครื่องหมายชัดเจน
 
 
       • ใช้งานออฟไลน์ได้ — อัตราล่าสุดถูกเก็บไว้ในเครื่อง แอปจึงคำนวณต่อได้แม้ไม่มีสัญญาณ และถ้าอัตราเหล่านั้นเก่ากว่าหนึ่งวัน แอปจะบอกตรง ๆ แทนที่จะทำเป็นว่ายังใหม่อยู่
@@ -2257,7 +2353,7 @@ locales:
       '
     promotional_text: ห้าแหล่งอัตราที่สลับให้อัตโนมัติ อัตราออฟไลน์ที่เตือนเมื่อเก่าเกินไป และการปัดเศษที่ไม่ทำให้จำนวนเล็ก ๆ เพี้ยน
     keywords: สกุลเงิน,แปลงค่า,อัตราแลกเปลี่ยน,เงิน,ท่องเที่ยว,ฟอเร็กซ์,คริปโต,การเงิน,บาท,fixer,fixe
-    whats_new: 'ค้นหาสกุลเงินได้ฉลาดขึ้น: ตามประเทศ ในทุกภาษา ตามสัญลักษณ์หรือชื่อเรียกเล่น — แม้พิมพ์ผิดหรือใช้แป้นพิมพ์ผิดภาษา'
+    whats_new: 'ใหม่: อัตราทางการของธนาคารกลาง เลือกธนาคารกลางหนึ่งในกว่า 70 แห่งที่ การตั้งค่า → แหล่งอัตรา แล้วดูอัตราที่มีผลวันนี้ ตรงตามที่ธนาคารประกาศ'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   tr:
@@ -2270,6 +2366,9 @@ locales:
 
 
       • Otomatik yedekli beş kur kaynağı — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. ve Frankfurter (AMB). Canlı kurlar, web aramasında ve büyük döviz sitelerinde gördüğünüz referans kurlarla örtüşür. Bir sağlayıcı yanıt vermezse uygulama otomatik olarak bir sonrakine geçer ve sayıların nereden geldiğini gösterir. Çoğu çevirici tek bir API''ye bağlıdır ve o çöktüğünde hiçbir şey göstermez. Tek bir kaynağı mı tercih ediyorsunuz? Ayarlar''dan seçin — diğerleri yedek olarak kalır.
+
+
+      • Resmî merkez bankası kurları — ayarlardan 70+ merkez bankasından birini seçin ve bugün geçerli kuru, tarihiyle ve bankanın yayımladığı şekilde görün: vergi, gümrük, fatura ve cezalar için. Bankanın açıklamadığı para birimleri piyasa kuruyla çevrilir ve açıkça işaretlenir.
 
 
       • Çevrimdışı çalışır — son kurlar cihazınızda saklanır, böylece uygulama bağlantı olmadan da hesaplamayı sürdürür. Bu kurlar bir günden eskiyse, güncelmiş gibi davranmak yerine bunu açıkça söyler.
@@ -2327,7 +2426,7 @@ locales:
       '
     promotional_text: Otomatik yedekli beş kur kaynağı, eskidiğinde uyaran çevrimdışı kurlar ve küçük tutarları bozmayan akıllı yuvarlama.
     keywords: döviz,çevirici,kur,para,seyahat,forex,kripto,finans,hesaplama,euro,fixer,fixe
-    whats_new: 'Daha akıllı para birimi araması: ülkeye göre, herhangi bir dilde, sembol veya takma adla — yazım hatasıyla ya da yanlış klavye düzeninde bile.'
+    whats_new: 'Yeni: resmî merkez bankası kurları. Ayarlar → Kur kaynağı bölümünden 70+ merkez bankasından birini seçin ve bugün geçerli kuru, bankanın yayımladığı şekilde görün.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   vi:
@@ -2340,6 +2439,9 @@ locales:
 
 
       • Năm nguồn tỷ giá tự động chuyển đổi — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. và Frankfurter (ECB). Tỷ giá trực tiếp trùng khớp với tỷ giá tham chiếu bạn thấy khi tìm kiếm trên web và trên các trang tiền tệ lớn. Nếu một nhà cung cấp gặp sự cố, ứng dụng tự động chuyển sang nguồn kế tiếp và cho biết các con số đến từ đâu. Phần lớn ứng dụng quy đổi chỉ dựa vào một API duy nhất và chẳng hiển thị gì khi nó hỏng. Muốn dùng một nguồn? Hãy chọn trong phần Cài đặt — các nguồn khác vẫn làm dự phòng.
+
+
+      • Tỷ giá chính thức của ngân hàng trung ương — chọn một trong hơn 70 ngân hàng trung ương trong Cài đặt và xem tỷ giá có hiệu lực hôm nay, kèm ngày, đúng như ngân hàng công bố: cho thuế, hải quan, hóa đơn và tiền phạt. Các đồng tiền ngân hàng không niêm yết được quy đổi theo tỷ giá thị trường và đánh dấu rõ ràng.
 
 
       • Hoạt động ngoại tuyến — tỷ giá mới nhất được giữ trên máy, nên ứng dụng vẫn tính được khi mất kết nối. Và nếu tỷ giá đó đã quá một ngày, ứng dụng nói thẳng thay vì làm như chúng còn mới.
@@ -2397,7 +2499,7 @@ locales:
       '
     promotional_text: Năm nguồn tỷ giá tự động chuyển đổi, tỷ giá ngoại tuyến có cảnh báo khi cũ, và cách làm tròn không phá hỏng số tiền nhỏ.
     keywords: tiền tệ,quy đổi,tỷ giá,ngoại tệ,tiền,du lịch,forex,crypto,tài chính,euro,fixer,fixe
-    whats_new: 'Tìm tiền tệ thông minh hơn: theo quốc gia, bằng mọi ngôn ngữ, theo ký hiệu hoặc tên gọi thân mật — kể cả khi gõ sai hoặc sai bố cục bàn phím.'
+    whats_new: 'Mới: tỷ giá chính thức của ngân hàng trung ương. Chọn một trong hơn 70 ngân hàng trung ương tại Cài đặt → Nguồn tỷ giá và xem tỷ giá có hiệu lực hôm nay, đúng như ngân hàng công bố.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   zh-Hans:
@@ -2410,6 +2512,9 @@ locales:
 
 
       • 五个汇率来源自动接替——Coinbase、FXRatesAPI、ExchangeRate-API、F.A. 和 Frankfurter（欧洲央行）。实时汇率与您在网页搜索和主要汇率网站上看到的参考汇率一致。某个来源出故障时，应用会自动换到下一个，并显示数字出自哪里。多数换算工具只靠一个接口，接口一挂就什么都显示不出来。偏好某个来源？在设置中选定即可——其他来源仍作为备用。
+
+
+      • 央行官方汇率——在设置中从 70 多家中央银行中任选一家，即可按银行公布的原样查看今日生效的汇率及其日期，适用于税务、海关、发票和罚款。银行未公布的货币按市场汇率换算，并有明确标注。
 
 
       • 离线可用——最近一次的汇率保存在设备上，没有网络也能继续换算。如果这些汇率已经超过一天，它会直截了当地说明，而不是装作是最新的。
@@ -2467,6 +2572,6 @@ locales:
       '
     promotional_text: 五个汇率来源自动接替，离线汇率会提示是否过期，智能取整不会把小额算没。
     keywords: 货币,汇率,换算,兑换,外汇,旅行,加密货币,金融,计算器,人民币,fixer,fixe
-    whats_new: 更智能的货币搜索：可按国家、任意语言、符号或俗称查找，即使有错字或键盘布局不对也能找到。
+    whats_new: 新功能：央行官方汇率。在“设置 → 汇率来源”中从 70 多家中央银行中任选一家，即可按银行公布的原样查看今日生效的汇率。
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html

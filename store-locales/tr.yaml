@@ -12,6 +12,9 @@ description: 'FIXXE, canlı piyasa ortalaması kurlarla çalışan hızlı ve sa
   • Otomatik yedekli beş kur kaynağı — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. ve Frankfurter (AMB). Canlı kurlar, web aramasında ve büyük döviz sitelerinde gördüğünüz referans kurlarla örtüşür. Bir sağlayıcı yanıt vermezse uygulama otomatik olarak bir sonrakine geçer ve sayıların nereden geldiğini gösterir. Çoğu çevirici tek bir API''ye bağlıdır ve o çöktüğünde hiçbir şey göstermez. Tek bir kaynağı mı tercih ediyorsunuz? Ayarlar''dan seçin — diğerleri yedek olarak kalır.
 
 
+  • Resmî merkez bankası kurları — ayarlardan 70+ merkez bankasından birini seçin ve bugün geçerli kuru, tarihiyle ve bankanın yayımladığı şekilde görün: vergi, gümrük, fatura ve cezalar için. Bankanın açıklamadığı para birimleri piyasa kuruyla çevrilir ve açıkça işaretlenir.
+
+
   • Çevrimdışı çalışır — son kurlar cihazınızda saklanır, böylece uygulama bağlantı olmadan da hesaplamayı sürdürür. Bu kurlar bir günden eskiyse, güncelmiş gibi davranmak yerine bunu açıkça söyler.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE, canlı piyasa ortalaması kurlarla çalışan hızlı ve sa
   Yedek kur kaynaklarından biri: Rates By Exchange Rate API.
 
   '
-whats_new: "Daha akıllı para birimi araması: ülkeye göre, herhangi bir dilde, sembol veya takma adla — yazım hatasıyla ya da yanlış klavye düzeninde bile."
+whats_new: "Yeni: resmî merkez bankası kurları. Ayarlar → Kur kaynağı bölümünden 70+ merkez bankasından birini seçin ve bugün geçerli kuru, bankanın yayımladığı şekilde görün."
 landing:
   credit_prefix: "Yedek kur kaynaklarından biri:"
   page_title: FIXXE — döviz çevirici

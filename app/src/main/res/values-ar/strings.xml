@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">المدة التي يُحفظ فيها المبلغ المُدخل بعد مغادرة التطبيق. بعدها يعود إلى 1.</string>
     <string name="version_label">الإصدار %1$s</string>
     <string name="copied">تم النسخ</string>
+    <string name="source_cb">سعر البنك المركزي</string>
+    <string name="cb_choose_title">البنك المركزي</string>
+    <string name="cb_search_hint">البلد أو البنك</string>
+    <string name="cb_rate_on">سعر %1$s ليوم %2$s</string>
+    <string name="cb_rate_old">⚠ سعر %1$s ليوم %2$s — تعذّر الحصول على سعر أحدث</string>
+    <string name="cb_not_listed">غير مدرج في نشرة %1$s</string>
+    <string name="cb_market_note">سعر السوق، ليس %1$s</string>
+    <string name="cb_source">المصدر: %1$s</string>
+    <string name="offline_short">غير متصل</string>
+    <string name="cb_variant_mid">متوسط</string>
+    <string name="cb_variant_buying">شراء</string>
+    <string name="cb_info">السعر الرسمي: %1$s، ساري المفعول في %2$s. العملات غير المدرجة في نشرته تُحسب بسعر السوق، ويظهر ذلك في السطر.</string>
 </resources>

@@ -12,6 +12,9 @@ description: 'FIXXE on kiire ja puhas valuutakalkulaator reaalajas keskkurssideg
   • Viis kursiallikat automaatse vahetusega — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. ja Frankfurter (EKP). Reaalajas kursid langevad kokku viitekurssidega, mida näete veebiotsingus ja suurtel valuutasaitidel. Kui üks pakkuja kukub, läheb rakendus automaatselt järgmise juurde ja näitab, kust numbrid pärinevad. Enamik kalkulaatoreid toetub ühele ainsale liidesele ja selle tõrke korral lihtsalt ei näita midagi. Eelistate üht allikat? Valige see seadetes — teised jäävad varuks.
 
 
+  • Keskpankade ametlikud kursid — vali seadetes üks 70+ keskpangast ja näe täna kehtivat kurssi koos kuupäevaga täpselt nii, nagu pank selle avaldab: maksude, tolli, arvete ja trahvide jaoks. Valuutad, mida pank ei noteeri, arvutatakse turukursiga ja on selgelt märgitud.
+
+
   • Töötab võrguta — viimased kursid jäävad seadmesse, nii et rakendus arvutab ka ilma ühenduseta. Ja kui need kursid on üle ööpäeva vanad, ütleb ta seda otse, mitte ei esita neid värsketena.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE on kiire ja puhas valuutakalkulaator reaalajas keskkurssideg
   Üks varukursiallikatest: Rates By Exchange Rate API.
 
   '
-whats_new: "Nutikam valuutaotsing: riigi järgi, mis tahes keeles, sümboli või hüüdnime järgi — isegi trükivea või vale klaviatuuripaigutusega."
+whats_new: "Uus: keskpankade ametlikud kursid. Vali üks 70+ keskpangast menüüs Seaded → Kursiallikas ja näe täna kehtivat kurssi täpselt nii, nagu pank selle avaldab."
 landing:
   credit_prefix: "Üks varukursiallikatest:"
   page_title: FIXXE — valuutakalkulaator

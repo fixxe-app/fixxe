@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Cik ilgi ievadītā summa tiek saglabāta pēc iziešanas no lietotnes. Pēc tam tā atkal ir 1.</string>
     <string name="version_label">Versija %1$s</string>
     <string name="copied">Nokopēts</string>
+    <string name="source_cb">Centrālās bankas kurss</string>
+    <string name="cb_choose_title">Centrālā banka</string>
+    <string name="cb_search_hint">Valsts vai banka</string>
+    <string name="cb_rate_on">%1$s kurss %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s kurss %2$s — jaunāku neizdevās ielādēt</string>
+    <string name="cb_not_listed">Nav %1$s sarakstā</string>
+    <string name="cb_market_note">tirgus, nevis %1$s</string>
+    <string name="cb_source">Avots: %1$s</string>
+    <string name="offline_short">Bezsaistē</string>
+    <string name="cb_variant_mid">vidējais</string>
+    <string name="cb_variant_buying">pirkšanas</string>
+    <string name="cb_info">Oficiālais kurss: %1$s, spēkā %2$s. Valūtas, kuru nav tās sarakstā, pārrēķina pēc tirgus kursa, un tas redzams rindā.</string>
 </resources>

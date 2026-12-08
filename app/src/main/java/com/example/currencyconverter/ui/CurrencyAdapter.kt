@@ -159,6 +159,14 @@ class CurrencyAdapter(
             b.tvAdjustBadge.visibility = if (marked) android.view.View.VISIBLE else android.view.View.GONE
             b.tvRate.contentDescription =
                 if (marked) ctx.getString(R.string.adjusted_short) + ": " + item.rateText else null
+            // Курс центробанка: валюта не из листа банка — курс рыночный и помечен,
+            // а если нет и рыночного — строка без суммы
+            b.etAmount.isEnabled = !item.unlisted
+            if (item.cbNote != null) {
+                b.tvRate.text = if (item.unlisted) ctx.getString(R.string.cb_not_listed, item.cbNote)
+                    else item.rateText + " · " + ctx.getString(R.string.cb_market_note, item.cbNote)
+                b.tvRate.setTextColor(ctx.getColor(R.color.status_stale))
+            }
 
             b.card.strokeWidth = if (isActive) 3 else 0
             // цвет акцента из темы: зашитый светло-синий не менялся в тёмной теме
@@ -170,7 +178,8 @@ class CurrencyAdapter(
             // Исключение — строка с курсором при включённой поправке: пока в ней
             // ничего не набрали, она не база, и её число пересчитывается вместе
             // с остальными (сменили процент, пришли свежие курсы).
-            if (!b.etAmount.hasFocus()) setAmountSilently(fmtAmount(item.amount))
+            if (item.unlisted) setAmountSilently("—")
+            else if (!b.etAmount.hasFocus()) setAmountSilently(fmtAmount(item.amount))
             else if (item.adjusted && setAmountSilently(fmtAmount(item.amount))) b.etAmount.selectAll()
 
             textWatcher?.let { b.etAmount.removeTextChangedListener(it) }

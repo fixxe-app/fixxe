@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">ऐप से बाहर जाने के बाद दर्ज की गई राशि कितनी देर तक रहती है। उसके बाद यह फिर से 1 हो जाती है।</string>
     <string name="version_label">संस्करण %1$s</string>
     <string name="copied">कॉपी हो गया</string>
+    <string name="source_cb">केंद्रीय बैंक दर</string>
+    <string name="cb_choose_title">केंद्रीय बैंक</string>
+    <string name="cb_search_hint">देश या बैंक</string>
+    <string name="cb_rate_on">%2$s के लिए %1$s दर</string>
+    <string name="cb_rate_old">⚠ %2$s के लिए %1$s दर — नई दर लोड नहीं हो सकी</string>
+    <string name="cb_not_listed">%1$s सूची में नहीं</string>
+    <string name="cb_market_note">बाज़ार दर, %1$s नहीं</string>
+    <string name="cb_source">स्रोत: %1$s</string>
+    <string name="offline_short">ऑफ़लाइन</string>
+    <string name="cb_variant_mid">मध्य</string>
+    <string name="cb_variant_buying">ख़रीद</string>
+    <string name="cb_info">आधिकारिक दर: %1$s, %2$s को लागू। जो मुद्राएँ इसकी सूची में नहीं हैं, उन्हें बाज़ार दर से बदला जाता है, और यह पंक्ति में दिखता है।</string>
 </resources>

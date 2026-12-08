@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">כמה זמן נשמר הסכום שהוזן אחרי היציאה מהאפליקציה. אחר כך הוא חוזר ל־1.</string>
     <string name="version_label">גרסה %1$s</string>
     <string name="copied">הועתק</string>
+    <string name="source_cb">שער בנק מרכזי</string>
+    <string name="cb_choose_title">בנק מרכזי</string>
+    <string name="cb_search_hint">מדינה או בנק</string>
+    <string name="cb_rate_on">שער %1$s ליום %2$s</string>
+    <string name="cb_rate_old">⚠ שער %1$s ליום %2$s — לא ניתן לקבל שער עדכני יותר</string>
+    <string name="cb_not_listed">לא בטבלת %1$s</string>
+    <string name="cb_market_note">שער שוק, לא %1$s</string>
+    <string name="cb_source">מקור: %1$s</string>
+    <string name="offline_short">לא מקוון</string>
+    <string name="cb_variant_mid">אמצע</string>
+    <string name="cb_variant_buying">קנייה</string>
+    <string name="cb_info">שער רשמי: %1$s, בתוקף ליום %2$s. מטבעות שאינם בטבלה שלו מחושבים לפי שער השוק, וזה מצוין בשורה.</string>
 </resources>

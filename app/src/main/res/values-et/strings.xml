@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Kui kaua sisestatud summa pärast rakendusest lahkumist alles jääb. Seejärel on see jälle 1.</string>
     <string name="version_label">Versioon %1$s</string>
     <string name="copied">Kopeeritud</string>
+    <string name="source_cb">Keskpanga kurss</string>
+    <string name="cb_choose_title">Keskpank</string>
+    <string name="cb_search_hint">Riik või pank</string>
+    <string name="cb_rate_on">%1$s kurss %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s kurss %2$s — uuemat ei õnnestunud laadida</string>
+    <string name="cb_not_listed">Pole %1$s nimekirjas</string>
+    <string name="cb_market_note">turukurss, mitte %1$s</string>
+    <string name="cb_source">Allikas: %1$s</string>
+    <string name="offline_short">Võrguühenduseta</string>
+    <string name="cb_variant_mid">keskmine</string>
+    <string name="cb_variant_buying">ost</string>
+    <string name="cb_info">Ametlik kurss: %1$s, kehtib %2$s. Valuutad, mida tema nimekirjas pole, arvutatakse turukursiga ja see on real näha.</string>
 </resources>

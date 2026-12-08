@@ -70,7 +70,8 @@ struct ContentView: View {
         .sheet(isPresented: $showInfo) {
             // процент в тексте справки изолирован слева направо (U+2066…U+2069): в арабском
             // и иврите знак «+» иначе уезжает за число
-            SourceInfoView(adjustLabel: vm.adjusted ? "\u{2066}" + RateAdjust.label(vm.adjustPct) + "\u{2069}" : nil) {
+            SourceInfoView(adjustLabel: vm.adjusted ? "\u{2066}" + RateAdjust.label(vm.adjustPct) + "\u{2069}" : nil,
+                           cbText: vm.cb.map { L10n.t("cb_info", $0.name, Self.cbDay($0.date)) }) {
                 showInfo = false
                 // второй лист можно открыть, только когда первый закрылся
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showAdjust = true }
@@ -121,6 +122,16 @@ struct ContentView: View {
         s.replacingOccurrences(of: " · ", with: "\u{00A0}· ")
     }
 
+    /// «8 дек.» — дата курса ЦБ на языке приложения
+    static func cbDay(_ iso: String) -> String {
+        let p = DateFormatter(); p.dateFormat = "yyyy-MM-dd"; p.timeZone = TimeZone(identifier: "UTC")
+        guard let d = p.date(from: iso) else { return iso }
+        let loc = Locale(identifier: L10n.resolved())
+        let f = DateFormatter(); f.locale = loc; f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = DateFormatter.dateFormat(fromTemplate: "dMMM", options: 0, locale: loc) ?? "d MMM"
+        return f.string(from: d)
+    }
+
     /// Значок «i» в конце строки статуса: она нажимается.
     private var infoMark: Text { Text("\u{00A0}") + Text(Image(systemName: "info.circle")) }
 
@@ -165,6 +176,12 @@ struct ContentView: View {
                 Group {
                     if let e = vm.errorText { Text("⚠ \(e)").foregroundColor(.secondary) }
                     else if vm.lastUpdated.isEmpty { Text(L10n.t("loading")).foregroundColor(.secondary) }
+                    else if let cb = vm.cb {
+                        // у курса ЦБ важна дата, с которой он действует, а не время загрузки
+                        (Text(tidy(L10n.t(cb.current ? "cb_rate_on" : "cb_rate_old", cb.short, Self.cbDay(cb.date))
+                                   + (vm.fromCache ? " · " + L10n.t("offline_short") : ""))) + infoMark)
+                            .foregroundColor(!cb.current ? Color.staleRed : vm.fromCache ? Color.staleBrown : .secondary)
+                    }
                     else if vm.stale {
                         // кэшу больше суток — предупреждаем заметно
                         (Text(tidy(noSrc(L10n.t("rates_stale", vm.lastUpdated, statusSource)))) + infoMark)

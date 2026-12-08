@@ -8,6 +8,7 @@
 #     умолчанию, 24 ч, «всегда», «пока приложение открыто».
 #   SearchUITests (UI) — «Добавить валюту» ищет по словарю: страна с подсказкой,
 #     неверная раскладка, названия криптовалют.
+#   CbRateUITests (UI) — курс центробанка: банк и дата в строке статуса, курс как у банка;
 #   FIXXETests (юнит) — переключение строк не сдвигает суммы; поиск валют на
 #     общих проверках tools/search/cases.json. Это ловит баг,
 #     который проявлялся только на Mac: там UI-тесты Apple не запускает,
@@ -47,6 +48,7 @@ xcodebuild test \
   -only-testing:FIXXEUITests/RatesLoadTests \
   -only-testing:FIXXEUITests/AmountMemoryUITests \
   -only-testing:FIXXEUITests/SearchUITests \
+  -only-testing:FIXXEUITests/CbRateUITests \
   -only-testing:FIXXETests \
   > "$LOG" 2>&1
 code=$?

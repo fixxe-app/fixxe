@@ -12,6 +12,9 @@ description: 'FIXXE je brz i pregledan konvertor valuta sa živim srednjim kurse
   • Pet izvora kursa sa automatskom zamjenom — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. i Frankfurter (ECB). Kursevi uživo podudaraju se s referentnim kursevima koje vidite u internet pretrazi i na velikim stranicama za valute. Ako izvor padne, aplikacija automatski prelazi na sljedeći i pokazuje odakle su brojke. Većina konvertora ovisi o jednom jedinom API-ju i, kad on zakaže, jednostavno ne prikazuje ništa. Više volite jedan izvor? Odaberite ga u postavkama — ostali ostaju kao rezerva.
 
 
+  • Zvanični kursevi centralnih banaka — u postavkama odaberite jednu od 70+ centralnih banaka i vidite kurs koji važi danas, s datumom i tačno onako kako ga banka objavljuje: za poreze, carinu, fakture i kazne. Valute kojih nema na kursnoj listi banke preračunavaju se po tržišnom kursu i jasno su označene.
+
+
   • Radi bez interneta — posljednji kursevi ostaju na uređaju, pa aplikacija računa i bez veze. A ako su ti kursevi stariji od jednog dana, to otvoreno kaže umjesto da ih prikazuje kao svježe.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE je brz i pregledan konvertor valuta sa živim srednjim kurse
   Jedan od rezervnih izvora kursa: Rates By Exchange Rate API.
 
   '
-whats_new: "Pametnija pretraga valuta: po državi, na bilo kojem jeziku, po simbolu ili nadimku — čak i sa greškom u kucanju ili pogrešnim rasporedom tastature."
+whats_new: "Novo: zvanični kursevi centralnih banaka. Odaberite jednu od 70+ centralnih banaka u „Postavke → Izvor kurseva“ i vidite kurs koji važi danas, tačno onako kako ga banka objavljuje."
 landing:
   credit_prefix: "Jedan od rezervnih izvora kursa:"
   page_title: FIXXE — konvertor valuta

@@ -173,9 +173,14 @@ class MainActivity : AppCompatActivity() {
                 // у строк «офлайн» и «устарели» источник — последним, после « · »
                 fun noSrc(t: String) = if (src.isEmpty()) t.trimEnd().removeSuffix("·").trimEnd() else t
                 val ready = s.error == null && s.lastUpdated.isNotEmpty()
+                val cb = s.cb
                 val status = when {
                     s.error != null         -> getString(R.string.error_prefix, s.error)
                     s.lastUpdated.isEmpty() -> getString(R.string.loading)
+                    // у курса ЦБ важна дата, с которой он действует, а не время загрузки
+                    cb != null -> getString(if (cb.current) R.string.cb_rate_on else R.string.cb_rate_old,
+                                    cbShort(cb.id, cb.short), cbDay(cb.date)) +
+                                  (if (s.fromCache) " · " + getString(R.string.offline_short) else "")
                     // кэшу больше суток — предупреждаем заметно
                     s.stale                 -> noSrc(getString(R.string.rates_stale, s.lastUpdated, src))
                     s.fromCache             -> noSrc(getString(R.string.rates_offline, s.lastUpdated, src))
@@ -185,6 +190,9 @@ class MainActivity : AppCompatActivity() {
                 }
                 // цвета из ресурсов, у каждой темы свой
                 val statusColor = getColor(when {
+                    cb != null && !cb.current -> R.color.status_stale
+                    cb != null && s.fromCache -> R.color.status_offline
+                    cb != null  -> R.color.text_secondary
                     s.stale     -> R.color.status_stale      // устаревшие курсы
                     s.fromCache -> R.color.status_offline    // офлайн, но свежие
                     s.adjusted && ready -> R.color.adjusted
@@ -315,6 +323,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSourceInfoDialog() {
+        vm.state.value.cb?.let { cb ->
+            AlertDialog.Builder(this).setTitle(getString(R.string.source_info_title))
+                .setMessage(getString(R.string.cb_info, cb.name, cbDay(cb.date)))
+                .setPositiveButton(getString(R.string.ok), null).show()
+            return
+        }
         val b = AlertDialog.Builder(this)
             .setTitle(getString(R.string.source_info_title))
             .setNeutralButton("exchangerate-api.com") { _, _ ->
@@ -448,7 +462,91 @@ class MainActivity : AppCompatActivity() {
     // Названия источников: индекс 0 = Авто (локализуется), дальше — бренды (не переводятся)
 
     private fun sourceOptions(): Array<String> =
-        arrayOf(getString(R.string.source_auto)) + CurrencyRepository.SOURCES.map { it.title }
+        arrayOf(getString(R.string.source_auto)) + CurrencyRepository.SOURCES.map { it.title } + getString(R.string.source_cb)
+
+    /** «TCMB (покупка)» — у Турции два варианта курса */
+    private fun cbShort(id: String, short: String): String {
+        val v = vm.cbBanks.firstOrNull { it.id == id }?.variant ?: return short
+        return "$short (${getString(if (v == "buying") R.string.cb_variant_buying else R.string.cb_variant_mid)})"
+    }
+    /** «8 дек.» — дата курса на языке приложения */
+    private fun cbDay(iso: String): String = try {
+        val loc = resources.configuration.locales[0]
+        val f = java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(loc, "dMMM"), loc)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+        f.format(java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.parse(iso)!!)
+    } catch (_: Exception) { iso }
+
+    /** Выбор центробанка: страна на языке приложения, банк, поиск по обоим */
+    private fun showCbPickerDialog(fromSettings: Boolean) {
+        val loc = resources.configuration.locales[0]
+        fun country(b: com.example.currencyconverter.data.CbRates.Bank): String =
+            java.util.Locale("", b.country).getDisplayCountry(loc).takeIf { it.isNotEmpty() && it != b.country } ?: b.name
+        val collator = java.text.Collator.getInstance(loc)
+        val all = vm.cbBanks.sortedWith(compareBy(collator) { b: com.example.currencyconverter.data.CbRates.Bank -> country(b) }
+            .thenBy { it.variant == "buying" })
+        val sel = vm.cbBank().id
+        val density = resources.displayMetrics.density
+        val search = android.widget.EditText(this).apply {
+            hint = getString(R.string.cb_search_hint)
+            setSingleLine()
+            tag = "cb-search"
+        }
+        val list = android.widget.ListView(this).apply { tag = "cb-list" }
+        var shown = all
+        var dialog: AlertDialog? = null
+        val adapter = object : android.widget.BaseAdapter() {
+            override fun getCount() = shown.size
+            override fun getItem(i: Int) = shown[i]
+            override fun getItemId(i: Int) = i.toLong()
+            override fun getView(i: Int, convert: View?, parent: android.view.ViewGroup): View {
+                val b = shown[i]
+                val v = (convert as? TextView) ?: TextView(this@MainActivity).apply {
+                    setPadding((20 * density).toInt(), (10 * density).toInt(), (16 * density).toInt(), (10 * density).toInt())
+                    textSize = 16f
+                }
+                val head = "${CurrencyViewModel.currencyFlag(b.cur)}  ${country(b)}"
+                val sub = "${cbShort(b.id, b.short)} · ${b.cur}"
+                val t = android.text.SpannableStringBuilder(head + "\n" + sub)
+                t.setSpan(android.text.style.RelativeSizeSpan(0.8f), head.length + 1, t.length, 0)
+                t.setSpan(android.text.style.ForegroundColorSpan(getColor(R.color.text_secondary)), head.length + 1, t.length, 0)
+                if (b.id == sel) t.setSpan(android.text.style.ForegroundColorSpan(getColor(R.color.accent)), 0, head.length, 0)
+                v.text = t
+                v.tag = "cb-" + b.id
+                return v
+            }
+        }
+        list.adapter = adapter
+        list.setOnItemClickListener { _, _, i, _ -> vm.setCbBank(shown[i].id); dialog?.dismiss() }
+        search.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(a: CharSequence?, b: Int, c: Int, d: Int) {}
+            override fun onTextChanged(a: CharSequence?, b: Int, c: Int, d: Int) {}
+            override fun afterTextChanged(e: android.text.Editable?) {
+                val q = e.toString().trim().lowercase(loc)
+                shown = if (q.isEmpty()) all else all.filter { b ->
+                    listOf(country(b), b.short, b.name, b.cur, b.country).any { it.lowercase(loc).contains(q) } }
+                adapter.notifyDataSetChanged()
+            }
+        })
+        val box = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding((20 * density).toInt(), 0, (20 * density).toInt(), 0)
+            addView(search)
+            addView(list, android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                (resources.displayMetrics.heightPixels * 0.5).toInt()))
+        }
+        var backToSource = false
+        dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.cb_choose_title))
+            .setView(box)
+            .setNegativeButton(getString(R.string.back)) { _, _ -> backToSource = true; showSourceDialog(fromSettings) }
+            .show()
+        if (fromSettings) dialog.setOnDismissListener {
+            if (!backToSource && !isFinishing && !isDestroyed && !leavingScreen) showSettingsDialog()
+        }
+        list.setSelection(maxOf(0, all.indexOfFirst { it.id == sel } - 2))   // выбранный банк сразу на виду
+    }
 
     /** Значок «i» в конце строки статуса: она нажимается и открывает пояснение. */
     private fun withInfoIcon(text: String, color: Int): CharSequence {
@@ -470,7 +568,9 @@ class MainActivity : AppCompatActivity() {
         val decimals = vm.getDecimalPlaces()
         val decimalLabel = if (decimals == 0) getString(R.string.precision_value_int)
                            else getString(R.string.precision_value_n, decimals)
-        val srcName = sourceOptions()[vm.getSourceMode().coerceIn(0, CurrencyRepository.SOURCES.size)]
+        val cbOn = vm.getSourceMode() == CurrencyViewModel.CB_MODE
+        val srcName = if (cbOn) getString(R.string.source_cb) + " · " + vm.cbBank().let { cbShort(it.id, it.short) }
+                      else sourceOptions()[vm.getSourceMode().coerceIn(0, CurrencyRepository.SOURCES.size)]
         val groupingLabel = groupingOptions()[vm.getGrouping().coerceIn(0, 2)]
         val themeLabel = themeOptions()[getSharedPreferences("axe_prefs", MODE_PRIVATE)
             .getInt("theme", 0).coerceIn(0, 2)]
@@ -509,6 +609,15 @@ class MainActivity : AppCompatActivity() {
             showAmountMemoryDialog(true)
         }
         row(getString(R.string.source_title), srcName, "set-source") { showSourceDialog(true) }
+        // у курса ЦБ — мелко, чей это курс
+        if (cbOn) box.addView(TextView(this).apply {
+            text = getString(R.string.cb_source, vm.cbBank().name)
+            textSize = 11f
+            setTextColor(getColor(R.color.hint))
+            gravity = android.view.Gravity.END
+            setPadding((24 * density).toInt(), 0, (16 * density).toInt(), (6 * density).toInt())
+            tag = "set-cb-source"
+        })
         row(getString(R.string.language_title), currentLanguageLabel(), "set-language") { showLanguageDialog(true) }
         box.addView(View(this).apply {
             layoutParams = android.widget.LinearLayout.LayoutParams(
@@ -680,13 +789,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSourceDialog(fromSettings: Boolean = false) {
-        val checked = vm.getSourceMode().coerceIn(0, CurrencyRepository.SOURCES.size)
+        val checked = vm.getSourceMode().coerceIn(0, CurrencyViewModel.CB_MODE)
 
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.source_title))
             .setSingleChoiceItems(sourceOptions(), checked) { dialog, which ->
-                vm.setSourceMode(which)
-                dialog.dismiss()
+                if (which == CurrencyViewModel.CB_MODE) {
+                    // дальше — выбор банка, в настройки вернёт уже он
+                    (dialog as AlertDialog).setOnDismissListener(null)
+                    dialog.dismiss()
+                    showCbPickerDialog(fromSettings)
+                } else { dialog.dismiss(); vm.setSourceMode(which) }
             }
             .setNegativeButton(getString(R.string.back), null)
             .show().backToSettings(fromSettings)

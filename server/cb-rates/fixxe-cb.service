@@ -1,0 +1,18 @@
+[Unit]
+Description=FIXXE: central bank rates collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fixxe-cb
+Group=fixxe-cb
+Environment=CB_OUT=/var/www/fixxe-rates CB_STATE=/var/lib/fixxe-cb
+ExecStart=/opt/node/bin/node /opt/fixxe-cb/collect.mjs
+TimeoutStartSec=40min
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/www/fixxe-rates /var/lib/fixxe-cb

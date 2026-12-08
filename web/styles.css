@@ -277,3 +277,14 @@ svg.info{width:1.15em; height:1.15em; vertical-align:-.22em}
 .adjust-modal .keep input{width:20px; height:20px}
 .adjust-modal .hint{padding:0 20px 4px; font-size:12px; color:var(--gray4); flex-shrink:0}
 .adjust-modal .adjust-about{margin:-4px 0 10px; font-size:13px; color:var(--gray3)}
+
+/* Курс центробанка */
+.card.unlisted .amount{opacity:.45}
+.card.unlisted .rate,.card.foreign .rate{color:var(--stale)}
+.cb-pick .search-box{padding:10px 4px; margin-bottom:4px}
+.cb-pick .cb-list{max-height:min(55vh,440px); overflow-y:auto}
+.cb-pick .choice{display:flex; align-items:center; gap:8px; text-align:start}
+.cb-pick .flag{font-size:20px; line-height:1}
+.cb-txt{display:flex; flex-direction:column; min-width:0}
+.cb-txt small{font-size:12px; opacity:.7}
+.set-note{margin:-2px 16px 6px; font-size:11px; color:var(--gray4); text-align:end}

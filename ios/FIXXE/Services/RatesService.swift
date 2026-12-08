@@ -71,14 +71,9 @@ enum RatesService {
         }),
         RateSource(name: "Frankfurter (ECB)", short: "ECB", colorHex: "FB8C00",
                    site: "https://frankfurter.dev",
-                   urls: ["https://api.frankfurter.dev/v1/latest?base=EUR"],
-                   parse: { data in
-            guard let o = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let rates = o["rates"] as? [String: Any] else { throw RatesError.allFailed }
-            var out = rates.compactMapValues { ($0 as? NSNumber)?.doubleValue }
-            out["EUR"] = 1.0
-            return out
-        }),
+                   // v2, курс ЕЦБ: [{date, base, quote, rate}]; v1 у Frankfurter устарел
+                   urls: ["https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR"],
+                   parse: { data in try frankfurterV2(data) }),
         RateSource(name: "Wise", short: "Wise", colorHex: "546E7A",
                    site: "https://wise.com",
                    manualOnly: true,
@@ -126,6 +121,14 @@ enum RatesService {
 
     /// Пробует источники по очереди. codes — валюты на экране (нужны
     /// источникам, которые отдают курсы по одной паре).
+    /// Frankfurter v2: [{"quote":"USD","rate":1.0865,...}] → курсы к EUR, с самой EUR=1
+    static func frankfurterV2(_ data: Data) throws -> [String: Double] {
+        guard let a = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { throw RatesError.allFailed }
+        var out: [String: Double] = ["EUR": 1]
+        for x in a { if let q = x["quote"] as? String, let r = (x["rate"] as? NSNumber)?.doubleValue, r > 0 { out[q.uppercased()] = r } }
+        return out
+    }
+
     static func fetchRates(preferred: Int, codes: [String]) async throws -> (rates: [String: Double], source: String) {
         for src in order(preferred: preferred) {
             if let fetch = src.fetch {
@@ -179,9 +182,8 @@ enum RatesService {
                 out["F.A."] = Set(o.keys.map { $0.uppercased() }); break
             }
         }
-        if let d = try? await loader("https://api.frankfurter.dev/v1/currencies"),
-           let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
-            out["Frankfurter (ECB)"] = Set(o.keys).union(["EUR"])
+        if let d = try? await loader("https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR"), let r = try? frankfurterV2(d) {
+            out["Frankfurter (ECB)"] = Set(r.keys)
         }
         // Coinbase отдаёт 600+ кодов, большей частью мелкие крипто-токены. В
         // списке «Добавить валюту» от живых источников остаётся только то,

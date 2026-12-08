@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Thời gian giữ số tiền đã nhập sau khi rời ứng dụng. Sau đó sẽ trở lại 1.</string>
     <string name="version_label">Phiên bản %1$s</string>
     <string name="copied">Đã sao chép</string>
+    <string name="source_cb">Tỷ giá ngân hàng trung ương</string>
+    <string name="cb_choose_title">Ngân hàng trung ương</string>
+    <string name="cb_search_hint">Quốc gia hoặc ngân hàng</string>
+    <string name="cb_rate_on">Tỷ giá %1$s ngày %2$s</string>
+    <string name="cb_rate_old">⚠ Tỷ giá %1$s ngày %2$s — không tải được tỷ giá mới hơn</string>
+    <string name="cb_not_listed">Không có trong bảng của %1$s</string>
+    <string name="cb_market_note">tỷ giá thị trường, không phải %1$s</string>
+    <string name="cb_source">Nguồn: %1$s</string>
+    <string name="offline_short">Ngoại tuyến</string>
+    <string name="cb_variant_mid">trung bình</string>
+    <string name="cb_variant_buying">mua</string>
+    <string name="cb_info">Tỷ giá chính thức: %1$s, áp dụng ngày %2$s. Các đồng tiền không có trong bảng được quy đổi theo tỷ giá thị trường, và điều này được ghi ở dòng đó.</string>
 </resources>

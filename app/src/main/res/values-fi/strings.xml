@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Kuinka kauan syötetty summa säilyy sovelluksesta poistumisen jälkeen. Sen jälkeen se on taas 1.</string>
     <string name="version_label">Versio %1$s</string>
     <string name="copied">Kopioitu</string>
+    <string name="source_cb">Keskuspankin kurssi</string>
+    <string name="cb_choose_title">Keskuspankki</string>
+    <string name="cb_search_hint">Maa tai pankki</string>
+    <string name="cb_rate_on">%1$s-kurssi %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s-kurssi %2$s — uudempaa ei saatu ladattua</string>
+    <string name="cb_not_listed">Ei %1$s-listalla</string>
+    <string name="cb_market_note">markkinakurssi, ei %1$s</string>
+    <string name="cb_source">Lähde: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">keski</string>
+    <string name="cb_variant_buying">osto</string>
+    <string name="cb_info">Virallinen kurssi: %1$s, voimassa %2$s. Valuutat, joita ei ole sen listalla, lasketaan markkinakurssilla, ja se näkyy rivillä.</string>
 </resources>

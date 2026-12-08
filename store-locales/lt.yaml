@@ -12,6 +12,9 @@ description: 'FIXXE — greitas ir tvarkingas valiutų keitiklis su tikralaikiai
   • Penki kursų šaltiniai su automatiniu perjungimu — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. ir Frankfurter (ECB). Tiesioginiai kursai sutampa su orientaciniais kursais, kuriuos matote interneto paieškoje ir didžiosiose valiutų svetainėse. Jei tiekėjas nustoja veikti, programėlė automatiškai pereina prie kito ir parodo, iš kur paimti skaičiai. Dauguma keitiklių remiasi viena vienintele sąsaja ir, jai sugedus, tiesiog nieko nerodo. Norite vieno šaltinio? Pasirinkite jį nustatymuose — kiti liks atsarginiai.
 
 
+  • Oficialūs centrinių bankų kursai — nustatymuose pasirinkite vieną iš 70+ centrinių bankų ir matykite šiandien galiojantį kursą su data, tiksliai taip, kaip jį skelbia bankas: mokesčiams, muitinei, sąskaitoms ir baudoms. Valiutos, kurių bankas neskelbia, perskaičiuojamos rinkos kursu ir aiškiai pažymimos.
+
+
   • Veikia neprisijungus — paskutiniai kursai lieka įrenginyje, tad programėlė skaičiuoja ir be ryšio. O jei tie kursai senesni nei para, ji tai pasako tiesiai, o ne apsimeta, kad jie švieži.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE — greitas ir tvarkingas valiutų keitiklis su tikralaikiai
   Vienas iš atsarginių kursų šaltinių: Rates By Exchange Rate API.
 
   '
-whats_new: "Išmanesnė valiutų paieška: pagal šalį, bet kuria kalba, pagal simbolį ar pravardę — net su rašybos klaida ar netinkamu klaviatūros išdėstymu."
+whats_new: "Nauja: oficialūs centrinių bankų kursai. Pasirinkite vieną iš 70+ centrinių bankų skiltyje Nustatymai → Kursų šaltinis ir matykite šiandien galiojantį kursą, tiksliai taip, kaip jį skelbia bankas."
 landing:
   credit_prefix: "Vienas iš atsarginių kursų šaltinių:"
   page_title: FIXXE — valiutų keitiklis

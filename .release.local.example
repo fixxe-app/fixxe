@@ -31,3 +31,6 @@ FIXXE_PUBLIC_DENY='myname|me@example\.com|10\.0\.0\.'
 # Contents: Read and write). Лучше не писать прямо, а брать из связки ключей:
 # FIXXE_GITHUB_TOKEN="$(security find-generic-password -s 'my github token' -a 'me' -w)"
 FIXXE_GITHUB_TOKEN=""
+
+# сборщик курсов центробанков: server/cb-rates/deploy.sh
+# FIXXE_CB_HOSTS="user@host1 user@host2"

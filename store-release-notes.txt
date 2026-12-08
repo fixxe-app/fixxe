@@ -1,4 +1,3 @@
-• Smarter currency search: find a currency by country or country code, in any of the app's languages, by symbol ($, €, ₽) or nickname, even with a typo or the wrong keyboard layout.
-• Under a result, a short hint shows why it matched, for example "Serbia → RSD".
-• Crypto and rare currencies now show their names in the list.
-• The Add currency list no longer hides its last rows behind the keyboard.
+• New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, with its date, exactly as the bank publishes it.
+• Currencies the chosen bank does not quote are converted at the market rate and clearly marked.
+• The backup ECB source now uses the newer Frankfurter API.

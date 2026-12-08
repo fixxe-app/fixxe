@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.72';
+const APP_VERSION = '1.73';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -36,6 +36,9 @@ function migrateSource(mode, ver){ return (ver < 2 && mode >= 1 && mode <= 3) ? 
 const SYSTEM_LANG = 'system';
 let lang = store.get('lang', null);
 let allRates = {};
+// Курс центробанка — пункт после всех источников; какой банк — отдельно
+let cbBankId = store.get('cb_bank', null);
+let cbInfo = store.get('rates', null)?.cb || null;   // {id, date, current} показанного курса
 let activeCurrency = displayCurrencies[0] || 'EUR';
 // Стартовая сумма — не 1: единица читается как надпись «курс», а не как поле для ввода
 const START_AMOUNT = 42;
@@ -292,8 +295,9 @@ const SOURCES = [
       'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json',
       'https://latest.currency-api.pages.dev/v1/currencies/eur.json'],
     parse:j => { const o={}; for(const k in j.eur){ const v=+j.eur[k]; if(v>0) o[k.toUpperCase()]=v; } return o; } },
-  { name:'Frankfurter (ECB)', urls:['https://api.frankfurter.dev/v1/latest?base=EUR'],
-    parse:j => { const o=Object.assign({}, j.rates); o.EUR=1; return o; } },
+  // v2, курс ЕЦБ: [{date, base, quote, rate}]; v1 у Frankfurter устарел
+  { name:'Frankfurter (ECB)', urls:['https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR'],
+    parse:j => { const o={EUR:1}; for (const x of j) if (x.rate > 0) o[x.quote]=x.rate; return o; } },
 ];
 
 // Метаданные источников для UI (индекс+1 = sourceMode при принудительном выборе)
@@ -309,6 +313,7 @@ const SOURCE_META = [
 // Подпись внизу — только у ExchangeRate-API: дословная и со ссылкой, это условие
 // их бесплатного тарифа. У остальных источников подписи нет, их имя — вверху.
 function attribution(){
+  if (cbInfo) return null;   // у курса ЦБ источник назван в настройках и в окне ⓘ
   const m = SOURCE_META.find(s => s.name === currentSource);
   return m && m.credit ? { text: t('attribution'), href: m.site } : null;
 }
@@ -331,7 +336,7 @@ async function loadSourceCodes(){
     j('https://open.er-api.com/v6/latest/EUR', d=> d.result==='success'? Object.keys(d.rates):null),
     j('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json', d=> Object.keys(d).map(k=>k.toUpperCase()))
       .then(x=> x || j('https://latest.currency-api.pages.dev/v1/currencies.json', d=> Object.keys(d).map(k=>k.toUpperCase()))),
-    j('https://api.frankfurter.dev/v1/currencies', d=> [...Object.keys(d),'EUR']),
+    j('https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR', d=> [...d.map(x => x.quote),'EUR']),
   ]);
   if (a) sourceCodes['ExchangeRate-API'] = new Set(a);
   if (b) sourceCodes['F.A.'] = new Set(b);
@@ -353,10 +358,93 @@ function sourcesWith(code){
   return out;
 }
 
+/* ---------- Курс центробанка ---------- */
+// Официальный курс, действующий сегодня: два источника запрашивает сам браузер,
+// третий — наш сборщик (server/cb-rates). Рыночными курсами не подменяется.
+const CB_MODE = SOURCES.length + 1;
+const CB_SERVER = 'https://rates.fixxe.app/cb/';
+let cbCatalog = null;
+async function loadCbCatalog(){
+  if (!cbCatalog){ const r = await fetch('cb-banks.json?v=1'); cbCatalog = (await r.json()).banks; }
+  return cbCatalog;
+}
+async function cbFetchText(url, s){
+  const ctrl = new AbortController();
+  const to = setTimeout(()=>ctrl.abort(), 8000);
+  try{
+    const r = await fetch(url, {signal:ctrl.signal, cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return new TextDecoder((s && s.enc) || 'utf-8').decode(await r.arrayBuffer());
+  } finally { clearTimeout(to); }
+}
+// банк по умолчанию — страны из языка браузера, иначе ЕЦБ
+function cbDefault(banks){
+  const regions = (navigator.languages || [navigator.language]).map(l => (l.split('-')[1] || '').toUpperCase());
+  for (const r of regions){ const b = banks.find(x => x.country === r && x.variant !== 'buying'); if (b) return b; }
+  return banks.find(b => b.id === 'ecb');
+}
+// «8 дек.» — дата курса на языке интерфейса
+function cbDay(iso){
+  try { return new Intl.DateTimeFormat(resolveLang(), {day:'numeric', month:'short', timeZone:'UTC'}).format(new Date(iso + 'T12:00:00Z')); }
+  catch(e){ return iso; }
+}
+const cbSelected = () => cbBank(cbBankId) || (cbCatalog && cbDefault(cbCatalog));
+const cbBank = id => (cbCatalog || []).find(b => b.id === id);
+const cbShort = b => b ? b.short + (b.variant ? ` (${t(b.variant === 'buying' ? 'cb_variant_buying' : 'cb_variant_mid')})` : '') : '';
+// Курс ЦБ меняется раз в день: пока запомненный лист действует, источники не
+// трогаем вовсе (иначе каждый пользователь дёргал бы сайт банка раз в полчаса).
+// Новый запрос — когда по расписанию банка пора выйти следующему листу, или
+// запомненному больше 12 часов. После неудачи — растущая пауза.
+const CB_KEEP_MS = 12*3600e3, CB_MIN_MS = 60e3, CB_BACKOFF = [2, 5, 15, 30].map(m => m*60e3);
+let cbFail = { n: 0, at: 0 };
+async function cbList(bank){
+  const now = new Date(), key = 'cb_cache_' + bank.id;
+  const c = store.get(key, null);
+  const age = c ? now - c.at : Infinity;
+  // по расписанию лист ещё действует, или сервер недавно подтвердил, что новее нет (праздник)
+  if (c && age < CB_KEEP_MS && (FxCb.isCurrent(bank, c.list, now) || (c.list.current && age < 3600e3))) return c.list;
+  const wait = cbFail.n ? CB_BACKOFF[Math.min(cbFail.n, CB_BACKOFF.length) - 1] : 0;
+  if (c && now - Math.max(c.at, cbFail.at) < Math.max(wait, CB_MIN_MS)) return c.list;   // не чаще, чем можно
+  try {
+    const list = await FxCb.load(bank, 'web', cbFetchText, async id => JSON.parse(await cbFetchText(CB_SERVER + id + '.json')));
+    cbFail = list.current ? { n: 0, at: 0 } : { n: cbFail.n + 1, at: +now };
+    store.set(key, { list, at: list.current || !c ? +now : c.at });
+    return list;
+  } catch (e) {
+    cbFail = { n: cbFail.n + 1, at: +now };
+    if (c) return c.list;
+    throw e;
+  }
+}
+async function fetchCb(){
+  const banks = await loadCbCatalog();
+  const bank = cbBank(cbBankId) || cbDefault(banks);
+  const list = await cbList(bank);
+  // как у остальных источников: сколько единиц валюты за единицу опорной (тут — местной)
+  const rates = { [bank.cur]: 1 };
+  for (const c of Object.keys(list.rates)) rates[c] = 1 / FxCb.localPerOne(list, bank.cur, c);
+  // Валют, которых нет в листе банка, — по рыночному курсу (обычная цепочка «Авто»),
+  // через местную валюту банка; в строке помечено, что это не курс ЦБ.
+  const market = [];
+  if (displayCurrencies.some(c => rates[c] === undefined)) {
+    try {
+      const m = await fetchMarket(SOURCES);
+      const base = m.rates[bank.cur];
+      if (base) for (const c of Object.keys(m.rates)) if (rates[c] === undefined) { rates[c] = m.rates[c] / base; market.push(c); }
+    } catch (e) { /* без рыночных — такие строки останутся без суммы */ }
+  }
+  // raw — курсы как их публикует банк, для строки «100 JPY = 51.7822 RUB»
+  return { rates, source: 'cb:' + bank.id,
+    cb: { id: bank.id, date: list.date, current: list.current, cur: bank.cur, inv: list.inv, raw: list.rates, market } };
+}
+
 async function fetchRates(){
-  const ordered = (sourceMode>=1 && sourceMode<=SOURCES.length)
+  if (sourceMode === CB_MODE) return fetchCb();
+  return fetchMarket((sourceMode>=1 && sourceMode<=SOURCES.length)
     ? [SOURCES[sourceMode-1], ...SOURCES.filter((_,i)=>i!==sourceMode-1)]
-    : SOURCES;
+    : SOURCES);
+}
+async function fetchMarket(ordered){
   let lastErr;
   for (const src of ordered){
     for (const url of src.urls){
@@ -389,13 +477,13 @@ function fmtTime(d){
 
 // Курсы держим в кэше: без сети приложение всё равно считает,
 // а если кэшу больше суток — интерфейс об этом предупреждает.
-function cacheRates(rates, source){
-  store.set('rates', { rates, source, at: Date.now() });
+function cacheRates(rates, source, cb){
+  store.set('rates', { rates, source, at: Date.now(), cb: cb || null });
 }
 function showCached(){
   const c = store.get('rates', null);
   if (!c || !c.rates || !Object.keys(c.rates).length) return false;
-  allRates = c.rates; currentSource = c.source || '';
+  allRates = c.rates; currentSource = c.source || ''; cbInfo = c.cb || null;
   lastUpdated = fmtTime(new Date(c.at));
   fromCache = true;
   stale = Date.now() - c.at > CACHE_AGE_MS;
@@ -432,11 +520,11 @@ async function refresh(force){
   $('#btnRefresh').classList.add('loading');
   setStatus(t('loading'));
   try{
-    const { rates, source } = await fetchRates();
-    allRates = rates; currentSource = source;
+    const { rates, source, cb } = await fetchRates();
+    allRates = rates; currentSource = source; cbInfo = cb || null;
     lastUpdated = fmtTime(new Date());
     fromCache = false; stale = false;
-    cacheRates(rates, source);
+    cacheRates(rates, source, cb);
     renderKeepingFocus();
   }catch(e){
     // сеть недоступна — считаем по последним известным курсам
@@ -475,7 +563,8 @@ function render(){
   $('#btnAddText').textContent = t('add_currency');
   drawAdjustStrip();
   { const a = attribution(), el = $('#attribution');
-    el.hidden = !a; if (a){ el.textContent = a.text; el.href = a.href; } }
+    el.hidden = !a;
+    if (a){ el.textContent = a.text; if (a.href) el.href = a.href; else el.removeAttribute('href'); } }
   if (lastUpdated){
     // ExchangeRate-API вверху не называем: у него своя подпись внизу
     const src = currentSource === 'ExchangeRate-API' ? '' : shortSource(currentSource);
@@ -483,7 +572,13 @@ function render(){
     const noSrc = x => src ? x : x.replace(/\s*·\s*$/, '');
     const el = $('#status');
     el.classList.toggle('adj', adjusted() && !stale && !fromCache);
-    if (stale){
+    if (cbInfo){
+      // у курса ЦБ важна дата, с которой он действует, а не время загрузки
+      const day = cbDay(cbInfo.date), name = cbShort(cbBank(cbInfo.id)) || cbInfo.id.toUpperCase();
+      const old = !cbInfo.current;
+      setStatus(tidy(t(old ? 'cb_rate_old' : 'cb_rate_on', name, day) + (fromCache ? ' · ' + t('offline_short') : '')));
+      el.style.color = old ? 'var(--stale)' : fromCache ? 'var(--offline)' : '';
+    } else if (stale){
       setStatus(tidy(noSrc(t('rates_stale', lastUpdated, src))));
       el.style.color = 'var(--stale)';      // устаревшие курсы — заметно
     } else if (fromCache){
@@ -503,14 +598,20 @@ function render(){
   const pivot = allRates[baseCurrency] ? baseCurrency : 'EUR';
   const pivotRate = allRates[pivot] || 1;
 
+  // в листе центробанка валюты может не быть: строка остаётся, суммы нет
+  if (cbInfo && allRates[baseCurrency] === undefined){
+    const first = displayCurrencies.find(c => allRates[c] !== undefined);
+    if (first) baseCurrency = activeCurrency = first;
+  }
   displayCurrencies.forEach(code => {
     const rInEur = allRates[code];
+    if (rInEur === undefined && cbInfo){ list.appendChild(unlistedCard(code)); return; }
     if (rInEur === undefined) return;
     const converted = amountIn(code);
     const isActive = code === activeCurrency;
 
     const card = document.createElement('div');
-    card.className = 'card' + (isActive?' active':'');
+    card.className = 'card' + (isActive?' active':'') + (cbInfo && cbInfo.market && cbInfo.market.includes(code) ? ' foreign' : '');
     card.dataset.code = code;
 
     // У активной строки подписи нет: курс валюты к себе самой равен единице
@@ -564,6 +665,22 @@ function render(){
     list.appendChild(card);
     fitAmount(input);   // мерить можно только в документе
   });
+}
+
+// Строка валюты, которой нет в листе центробанка: без суммы, с пояснением
+function unlistedCard(code){
+  const card = document.createElement('div');
+  card.className = 'card unlisted'; card.dataset.code = code;
+  const b = cbBank(cbInfo.id);
+  card.innerHTML =
+    `<div class="row1"><button class="del" data-code="${code}" aria-label="${t('delete')}">${ICON_CLOSE}</button>`+
+    `<span class="flag">${cFlag(code)}</span><span class="code">${code}</span><span class="spacer"></span>`+
+    `<span class="sym">${cSym(code)}</span><input class="amount" value="—" disabled aria-disabled="true">`+
+    `<button class="handle" data-code="${code}" aria-label="${t('reorder')}" title="${t('reorder')}">${ICON_DRAG}</button></div>`+
+    `<div class="row2"><span class="name">${cDisplayName(code)}</span><span class="rate">${t('cb_not_listed', b ? b.short : '')}</span></div>`;
+  card.querySelector('.del').addEventListener('click', e=>{ e.stopPropagation(); confirmDelete(code); });
+  attachDrag(card.querySelector('.handle'), card);
+  return card;
 }
 
 // Длинная сумма («150 000 000») уменьшается, а не обрезается. Пока число
@@ -638,6 +755,17 @@ function amountIn(code){
 }
 // Строка курса под суммой. С поправкой — помечается и для экранного диктора.
 function rateTextFor(code, pivot, pivotRate){
+  // курс ЦБ показываем так, как его публикует банк: к местной валюте, его единицами и знаками
+  if (cbInfo && cbInfo.raw && !adjusted()){
+    const r = cbInfo.raw[code];
+    if (code === cbInfo.cur) return '';
+    if (!r){
+      if (!allRates[code] || !allRates[cbInfo.cur]) return '';
+      const b = cbBank(cbInfo.id);
+      return `1 ${code} = ${fmtRate(allRates[cbInfo.cur] / allRates[code])} ${cbInfo.cur} · ${t('cb_market_note', b ? b.short : '')}`;
+    }
+    return cbInfo.inv ? `1 ${cbInfo.cur} = ${r[0]} ${code}` : `${r[1]} ${code} = ${r[0]} ${cbInfo.cur}`;
+  }
   return (code === pivot) ? '' : `1 ${pivot} = ${fmtRate(allRates[code]/pivotRate*adjustFactor())} ${code}`;
 }
 function markRate(card, rate, code, text){
@@ -843,14 +971,19 @@ function showInfo(){
   modal(`<div class="modal">
     <h3>${t('source_info_title')}</h3>
     ${adj}
-    <div class="msg">${t('source_info_message')}</div>
+    <div class="msg">${cbInfo && cbBank(cbInfo.id) ? t('cb_info', cbBank(cbInfo.id).name, cbDay(cbInfo.date)) : t('source_info_message')}</div>
     <div class="actions"><button data-x>${t('ok')}</button></div>
   </div>`);
   $('#modal-root [data-x]').onclick = closeModal;
   const change = $('#modal-root [data-adj]'); if (change) change.onclick = showAdjust;
 }
 
-function sourceOptions(){ return [t('source_auto'), ...SOURCE_META.map(s => s.name)]; }
+function sourceOptions(){ return [t('source_auto'), ...SOURCE_META.map(s => s.name), t('source_cb')]; }
+// в настройках у пункта ЦБ видно, какой банк выбран
+function sourceLabel(){
+  if (sourceMode === CB_MODE){ const b = cbSelected(); return t('source_cb') + (b ? ' · ' + cbShort(b) : ''); }
+  return sourceOptions()[Math.min(Math.max(sourceMode,0),SOURCES.length)];
+}
 
 const ICON_CHEV = '<svg viewBox="0 0 24 24" class="line chev" aria-hidden="true"><path d="M9.5 6L15.5 12L9.5 18"/></svg>';
 // Настройки — одно окно на всех платформах: название слева, значение справа.
@@ -858,7 +991,7 @@ const ICON_CHEV = '<svg viewBox="0 0 24 24" class="line chev" aria-hidden="true"
 // Внизу мелко — номер версии (нажатие копирует) и APK для Android без Google Play.
 function showSettings(){
   const dec = decimalPlaces===0 ? t('precision_value_int') : t('precision_value_n', decimalPlaces);
-  const src = sourceOptions()[Math.min(Math.max(sourceMode,0),SOURCES.length)];
+  const src = sourceLabel();
   const grp = groupingOptions()[Math.min(Math.max(grouping,0),2)];
   const thm = themeOptions()[Math.min(Math.max(theme,0),2)];
   const langLabel = (lang && lang !== SYSTEM_LANG)
@@ -876,6 +1009,7 @@ function showSettings(){
       ${row('grouping', t('grouping_title'), grp)}
       ${row('memory', t('amount_memory_title'), t(MEMORY_KEYS[amountMemory]))}
       ${row('source', t('source_title'), src)}
+      ${sourceMode === CB_MODE && cbSelected() ? `<p class="set-note">${t('cb_source', cbSelected().name)}</p>` : ''}
       ${row('language', t('language_title'), langLabel)}
       <hr class="set-sep">
       ${row('adjust', t('adjust_title'), adj, 'adj', t('adjust_about'))}
@@ -1024,8 +1158,41 @@ function showMemory(){
 }
 function showSource(){
   choiceList(t('source_title'), sourceOptions(), sourceMode, i=>{
+    if (i === CB_MODE){ showCbPicker(); return; }
     sourceMode = i; store.set('source', sourceMode); closeModal(); refresh(true);
   });
+}
+// Выбор центробанка: страна на языке интерфейса, банк, поиск по обоим
+async function showCbPicker(){
+  const banks = await loadCbCatalog();
+  let names;
+  try { names = new Intl.DisplayNames([resolveLang()], {type:'region'}); } catch(e){ names = null; }
+  const country = b => (names && names.of(b.country)) || b.country;
+  const sorted = banks.slice().sort((a,b)=> country(a).localeCompare(country(b), resolveLang()) || (a.variant==='buying') - (b.variant==='buying'));
+  const sel = (cbBank(cbBankId) || cbDefault(banks)).id;
+  const m = modal(`<div class="modal cb-pick">
+    <h3>${t('cb_choose_title')}</h3>
+    <div class="search-box">🔍<input class="search" placeholder="${t('cb_search_hint')}" autocomplete="off"></div>
+    <div class="list-choice cb-list"></div>
+    <div class="actions"><button data-x>${t('back')}</button></div>
+  </div>`);
+  const listBox = m.querySelector('.cb-list'), inp = m.querySelector('.search');
+  const draw = ()=>{
+    const q = inp.value.trim().toLowerCase();
+    listBox.innerHTML = sorted.filter(b => !q || [country(b), b.short, b.name, b.cur, b.country].some(x => x.toLowerCase().includes(q)))
+      .map(b => `<button class="choice ${b.id===sel?'sel':''}" data-id="${b.id}"><span class="radio">${b.id===sel?'◉':'○'}</span>`+
+        `<span class="flag">${cFlag(b.cur)}</span><span class="cb-txt"><span>${country(b)}</span>`+
+        `<small>${cbShort(b)} · ${b.cur}</small></span></button>`).join('');
+    listBox.querySelectorAll('.choice').forEach(x => x.onclick = ()=>{
+      cbBankId = x.dataset.id; store.set('cb_bank', cbBankId);
+      sourceMode = CB_MODE; store.set('source', sourceMode);
+      closeModal(); refresh(true);
+    });
+  };
+  inp.addEventListener('input', draw);
+  m.querySelector('[data-x]').onclick = showSource;
+  draw();
+  listBox.querySelector('.sel')?.scrollIntoView({block:'center'});   // выбранный банк сразу на виду
 }
 function showLanguage(){
   const items = [t('language_system'), ...LANGUAGES.map(l=>l[1])];
@@ -1055,6 +1222,7 @@ render();
 showCached() && render();   // мгновенный старт с последними известными курсами
 refresh();
 loadSourceCodes();   // подтягиваем списки валют всех источников (для значков в поиске)
+if (sourceMode === CB_MODE || cbInfo) loadCbCatalog().then(render).catch(()=>{});
 setInterval(() => refresh(), 30*60*1000);
 document.addEventListener('visibilitychange', ()=>{
   if (document.hidden){ markUsed(); return; }      // отсюда считаются 4 часа до сброса поправки

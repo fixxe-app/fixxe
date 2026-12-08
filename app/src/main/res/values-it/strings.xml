@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Per quanto tempo l\'importo inserito resta salvato dopo l\'uscita dall\'app. Poi torna a 1.</string>
     <string name="version_label">Versione %1$s</string>
     <string name="copied">Copiato</string>
+    <string name="source_cb">Cambio della banca centrale</string>
+    <string name="cb_choose_title">Banca centrale</string>
+    <string name="cb_search_hint">Paese o banca</string>
+    <string name="cb_rate_on">Cambio %1$s del %2$s</string>
+    <string name="cb_rate_old">⚠ Cambio %1$s del %2$s — impossibile caricarne uno più recente</string>
+    <string name="cb_not_listed">Non nel listino %1$s</string>
+    <string name="cb_market_note">di mercato, non %1$s</string>
+    <string name="cb_source">Fonte: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">medio</string>
+    <string name="cb_variant_buying">acquisto</string>
+    <string name="cb_info">Cambio ufficiale: %1$s, in vigore il %2$s. Le valute assenti dal suo listino sono convertite al cambio di mercato, come indicato nella riga.</string>
 </resources>

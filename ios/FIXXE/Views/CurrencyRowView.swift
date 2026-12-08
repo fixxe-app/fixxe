@@ -118,7 +118,8 @@ struct CurrencyRowView: View {
             if adj { PercentBadge(size: 12) }
             Text(line)
                 .font(adj ? .caption2.weight(.medium) : .caption2)
-                .foregroundColor(adj ? Color.adjusted : Color.textFaint)
+                // курс не банка (рыночный или его нет) — заметно
+                .foregroundColor(adj ? Color.adjusted : vm.cbForeign(code) ? Color.staleRed : Color.textFaint)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(adj ? "\(L10n.t("adjusted_short")): \(line)" : line)
@@ -201,7 +202,7 @@ struct CurrencyRowView: View {
                     }
                 }
         } else {
-            Text(SmartFormat.amount(vm.converted(code), decimals: vm.decimals, grouping: vm.grouping, roundUp: vm.roundUp))
+            Text(vm.cbUnlisted(code) ? "—" : SmartFormat.amount(vm.converted(code), decimals: vm.decimals, grouping: vm.grouping, roundUp: vm.roundUp))
                 .font(.title3.bold().monospacedDigit())
                 .foregroundColor(vm.isAdjusted(code) ? Color.adjusted : .primary)   // пересчитано с поправкой
                 .lineLimit(1).minimumScaleFactor(0.5)   // длинная сумма ужимается, а не обрезается

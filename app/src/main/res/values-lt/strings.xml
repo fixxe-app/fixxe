@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Kiek laiko įvesta suma saugoma išėjus iš programėlės. Po to vėl bus 1.</string>
     <string name="version_label">Versija %1$s</string>
     <string name="copied">Nukopijuota</string>
+    <string name="source_cb">Centrinio banko kursas</string>
+    <string name="cb_choose_title">Centrinis bankas</string>
+    <string name="cb_search_hint">Šalis arba bankas</string>
+    <string name="cb_rate_on">%1$s kursas %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s kursas %2$s — naujesnio gauti nepavyko</string>
+    <string name="cb_not_listed">Nėra %1$s sąraše</string>
+    <string name="cb_market_note">rinkos, ne %1$s</string>
+    <string name="cb_source">Šaltinis: %1$s</string>
+    <string name="offline_short">Neprisijungus</string>
+    <string name="cb_variant_mid">vidutinis</string>
+    <string name="cb_variant_buying">pirkimo</string>
+    <string name="cb_info">Oficialus kursas: %1$s, galioja %2$s. Valiutos, kurių nėra jo sąraše, perskaičiuojamos rinkos kursu, ir tai matyti eilutėje.</string>
 </resources>

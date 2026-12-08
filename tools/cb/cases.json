@@ -1,0 +1,1127 @@
+{
+ "extract": [
+  {
+   "bank": "ecb",
+   "src": "ecb",
+   "file": "ecb.xml",
+   "date": "2026-12-07",
+   "count": 29,
+   "check": {
+    "USD": 0.9203865623561895,
+    "JPY": 0.005736905513166198,
+    "GBP": 1.1951715071112705,
+    "CHF": 1.0800302408467437
+   }
+  },
+  {
+   "bank": "ecb",
+   "src": "bank.lv",
+   "file": "lv.xml",
+   "date": "2026-12-07",
+   "count": 29,
+   "check": {
+    "USD": 0.9203865623561895,
+    "JPY": 0.005736905513166198,
+    "GBP": 1.1951715071112705,
+    "CHF": 1.0800302408467437
+   }
+  },
+  {
+   "bank": "nbs",
+   "src": "nbs",
+   "file": "nbs.xml",
+   "date": "2026-12-08",
+   "count": 35,
+   "check": {
+    "USD": 108.1902,
+    "EUR": 117.646,
+    "JPY": 0.673919,
+    "GBP": 140.5735
+   }
+  },
+  {
+   "bank": "nbs",
+   "src": "kurs.resenje",
+   "file": "resenje.json",
+   "date": "2026-12-08",
+   "count": 35,
+   "check": {
+    "USD": 108.1902,
+    "EUR": 117.646,
+    "JPY": 0.673919,
+    "GBP": 140.5735
+   }
+  },
+  {
+   "bank": "cbr",
+   "src": "cbr",
+   "file": "cbr.xml",
+   "date": "2026-12-08",
+   "count": 54,
+   "check": {
+    "USD": 83.2502,
+    "EUR": 89.9185,
+    "JPY": 0.517822,
+    "GBP": 108.2253
+   }
+  },
+  {
+   "bank": "cbr",
+   "src": "cbr-xml-latest",
+   "file": "cbrj.json",
+   "date": "2026-12-08",
+   "count": 54,
+   "check": {
+    "USD": 83.2502,
+    "EUR": 89.9185,
+    "JPY": 0.517822,
+    "GBP": 108.2253
+   }
+  },
+  {
+   "bank": "nbp",
+   "src": "nbp-api",
+   "file": "nbp.json",
+   "date": "2026-12-08",
+   "count": 32,
+   "check": {
+    "USD": 4.0913,
+    "EUR": 4.4382,
+    "JPY": 0.025478,
+    "GBP": 5.3146
+   }
+  },
+  {
+   "bank": "nbp",
+   "src": "nbp-static",
+   "file": "nbp.xml",
+   "date": "2026-12-08",
+   "count": 32,
+   "check": {
+    "USD": 4.0913,
+    "EUR": 4.4382,
+    "JPY": 0.025478,
+    "GBP": 5.3146
+   }
+  },
+  {
+   "bank": "cnb",
+   "src": "cnb-api",
+   "file": "cnb.json",
+   "date": "2026-12-08",
+   "count": 30,
+   "check": {
+    "USD": 22.577,
+    "EUR": 24.485,
+    "JPY": 0.14055,
+    "GBP": 29.326
+   }
+  },
+  {
+   "bank": "bnr",
+   "src": "bnr",
+   "file": "bnr.xml",
+   "date": "2026-12-08",
+   "count": 37,
+   "check": {
+    "USD": 4.9281,
+    "EUR": 5.3482,
+    "JPY": 0.030692,
+    "GBP": 6.4069
+   }
+  },
+  {
+   "bank": "nbu",
+   "src": "nbu",
+   "file": "nbu.json",
+   "date": "2026-12-08",
+   "count": 45,
+   "check": {
+    "USD": 45.035,
+    "EUR": 48.9118,
+    "JPY": 0.28071,
+    "GBP": 58.5517
+   }
+  },
+  {
+   "bank": "nbu",
+   "src": "nbu-site",
+   "file": "nbu2.json",
+   "date": "2026-12-08",
+   "count": 45,
+   "check": {
+    "USD": 45.035,
+    "EUR": 48.9118,
+    "JPY": 0.28071,
+    "GBP": 58.5517
+   }
+  },
+  {
+   "bank": "nbrb",
+   "src": "nbrb",
+   "file": "nbrb.json",
+   "date": "2026-12-08",
+   "count": 30,
+   "check": {
+    "USD": 3.0338,
+    "EUR": 3.2913,
+    "JPY": 0.018908,
+    "GBP": 3.942
+   }
+  },
+  {
+   "bank": "nbg",
+   "src": "nbg",
+   "file": "nbg.json",
+   "date": "2026-12-08",
+   "count": 42,
+   "check": {
+    "USD": 2.5898,
+    "EUR": 2.8128,
+    "JPY": 0.016148,
+    "GBP": 3.3652
+   }
+  },
+  {
+   "bank": "nbk",
+   "src": "nbk-date",
+   "file": "nbk2.xml",
+   "date": "2026-12-08",
+   "count": 48,
+   "check": {
+    "USD": 458.59,
+    "EUR": 498.35,
+    "JPY": 2.86,
+    "GBP": 596.08
+   }
+  },
+  {
+   "bank": "nbk",
+   "src": "nbk-rss",
+   "file": "nbk.xml",
+   "date": "2026-12-08",
+   "count": 48,
+   "check": {
+    "USD": 458.59,
+    "EUR": 498.35,
+    "JPY": 2.86,
+    "GBP": 596.08
+   }
+  },
+  {
+   "bank": "tcmb",
+   "src": "tcmb",
+   "file": "tcmb.xml",
+   "date": "2026-12-08",
+   "count": 21,
+   "check": {
+    "USD": 51.0009,
+    "EUR": 55.36485,
+    "JPY": 0.317632,
+    "GBP": 66.2697
+   }
+  },
+  {
+   "bank": "tcmb-buy",
+   "src": "tcmb",
+   "file": "tcmb.xml",
+   "date": "2026-12-08",
+   "count": 22,
+   "check": {
+    "USD": 50.955,
+    "EUR": 55.315,
+    "JPY": 0.316584,
+    "GBP": 66.0974
+   }
+  },
+  {
+   "bank": "boi",
+   "src": "boi",
+   "file": "boi.json",
+   "date": "2026-12-08",
+   "count": 14,
+   "check": {
+    "USD": 3.269,
+    "EUR": 3.5473,
+    "JPY": 0.020359,
+    "GBP": 4.2509
+   }
+  },
+  {
+   "bank": "cbu",
+   "src": "cbu-json",
+   "file": "cbu.json",
+   "date": "2026-12-08",
+   "count": 74,
+   "check": {
+    "USD": 12101.96,
+    "EUR": 13153.62,
+    "JPY": 75.46,
+    "GBP": 15732.55
+   }
+  },
+  {
+   "bank": "cbu",
+   "src": "cbu-xml",
+   "file": "cbu.xml",
+   "date": "2026-12-08",
+   "count": 74,
+   "check": {
+    "USD": 12101.96,
+    "EUR": 13153.62,
+    "JPY": 75.46,
+    "GBP": 15732.55
+   }
+  },
+  {
+   "bank": "bnm",
+   "src": "bnm",
+   "file": "bnm.xml",
+   "date": "2026-12-08",
+   "count": 40,
+   "check": {
+    "USD": 18.506,
+    "EUR": 20.1169,
+    "JPY": 0.115396,
+    "GBP": 24.0578
+   }
+  },
+  {
+   "bank": "nbrm",
+   "src": "nbrm",
+   "file": "nbrm.json",
+   "date": "2026-12-08",
+   "count": 31,
+   "check": {
+    "USD": 56.7453,
+    "EUR": 61.6538,
+    "JPY": 0.3537,
+    "GBP": 73.6869
+   }
+  },
+  {
+   "bank": "cbbh",
+   "src": "cbbh-json",
+   "file": "cbbh.json",
+   "date": "2026-12-08",
+   "count": 17,
+   "check": {
+    "USD": 1.80012,
+    "EUR": 1.95583,
+    "JPY": 0.01122041,
+    "GBP": 2.337552
+   }
+  },
+  {
+   "bank": "cbbh",
+   "src": "cbbh-xml",
+   "file": "cbbh.xml",
+   "date": "2026-12-08",
+   "count": 17,
+   "check": {
+    "USD": 1.80012,
+    "EUR": 1.95583,
+    "JPY": 0.01122041,
+    "GBP": 2.337552
+   }
+  },
+  {
+   "bank": "nbt",
+   "src": "nbt",
+   "file": "nbt.xml",
+   "date": "2026-12-08",
+   "count": 65,
+   "check": {
+    "USD": 9.2934,
+    "EUR": 10.1084,
+    "JPY": 0.05796,
+    "GBP": 12.087
+   }
+  },
+  {
+   "bank": "dn",
+   "src": "dn",
+   "file": "dn.xml",
+   "date": "2026-12-07",
+   "count": 30,
+   "check": {
+    "USD": 6.8784,
+    "EUR": 7.473400000000001,
+    "JPY": 0.042873999999999995,
+    "GBP": 8.932
+   }
+  },
+  {
+   "bank": "rb",
+   "src": "riksbank",
+   "file": "rb.json",
+   "date": "2026-12-07",
+   "count": 29,
+   "check": {
+    "USD": 10.32121,
+    "EUR": 11.214,
+    "JPY": 0.06433,
+    "GBP": 13.40265
+   }
+  },
+  {
+   "bank": "mnb",
+   "src": "mnb-soap",
+   "file": "mnb.xml",
+   "date": "2026-12-08",
+   "count": 32,
+   "check": {
+    "USD": 339.79,
+    "EUR": 368.57,
+    "JPY": 2.1158,
+    "GBP": 441.39
+   }
+  },
+  {
+   "bank": "cba",
+   "src": "cba-soap",
+   "file": "cba.xml",
+   "date": "2026-12-08",
+   "count": 30,
+   "check": {
+    "USD": 358.94,
+    "EUR": 389.67,
+    "JPY": 2.2359999999999998,
+    "GBP": 466.91
+   }
+  }
+ ],
+ "dates": [
+  {
+   "bank": "cbr",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbr",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-09"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbs",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "ecb",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-06"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-09"
+  },
+  {
+   "bank": "nbg",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-09"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-06"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-09"
+  },
+  {
+   "bank": "nbt",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-09"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "nbu",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-09"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "boi",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-09",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-04"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "bcb",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-05T12:00:00Z",
+   "today": "2026-12-05",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-06T12:00:00Z",
+   "today": "2026-12-06",
+   "expectedMin": "2026-12-05"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-07T05:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-07T09:00:00Z",
+   "today": "2026-12-07",
+   "expectedMin": "2026-12-07"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-08T06:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-08T08:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-08T14:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-08T16:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-08T20:00:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  },
+  {
+   "bank": "cbbh",
+   "now": "2026-12-08T22:30:00Z",
+   "today": "2026-12-08",
+   "expectedMin": "2026-12-08"
+  }
+ ],
+ "urls": [
+  {
+   "bank": "cbr",
+   "src": "cbr",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=09/12/2026"
+  },
+  {
+   "bank": "cbr",
+   "src": "cbr",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=01/01/2027"
+  },
+  {
+   "bank": "nbu",
+   "src": "nbu",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json&date=20261209"
+  },
+  {
+   "bank": "nbu",
+   "src": "nbu",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json&date=20270101"
+  },
+  {
+   "bank": "cbu",
+   "src": "cbu-json",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://cbu.uz/en/arkhiv-kursov-valyut/json/all/2026-12-09/"
+  },
+  {
+   "bank": "cbu",
+   "src": "cbu-json",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://cbu.uz/en/arkhiv-kursov-valyut/json/all/2027-01-01/"
+  },
+  {
+   "bank": "nbrm",
+   "src": "nbrm",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://www.nbrm.mk/KLServiceNOV/GetExchangeRate?StartDate=08.12.2026&EndDate=08.12.2026&format=json"
+  },
+  {
+   "bank": "nbrm",
+   "src": "nbrm",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://www.nbrm.mk/KLServiceNOV/GetExchangeRate?StartDate=01.01.2027&EndDate=01.01.2027&format=json"
+  },
+  {
+   "bank": "cbbh",
+   "src": "cbbh-json",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://www.cbbh.ba/CurrencyExchange/GetJson?date=12/08/2026%2000:00:00"
+  },
+  {
+   "bank": "cbbh",
+   "src": "cbbh-json",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://www.cbbh.ba/CurrencyExchange/GetJson?date=01/01/2027%2000:00:00"
+  },
+  {
+   "bank": "tcmb",
+   "src": "tcmb-archive",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml"
+  },
+  {
+   "bank": "tcmb",
+   "src": "tcmb-archive",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://www.tcmb.gov.tr/kurlar/202701/01012027.xml"
+  },
+  {
+   "bank": "cnb",
+   "src": "cnb-api",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://api.cnb.cz/cnbapi/exrates/daily?date=2026-12-08&lang=EN"
+  },
+  {
+   "bank": "cnb",
+   "src": "cnb-api",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://api.cnb.cz/cnbapi/exrates/daily?date=2027-01-01&lang=EN"
+  }
+ ],
+ "load": [
+  {
+   "name": "первый источник",
+   "bank": "nbs",
+   "now": "2026-12-08T12:00:00Z",
+   "responses": {
+    "https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/CurrentMiddleRate": "nbs-page.html",
+    "https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/Download?ExchangeRateListID=45d8bbc9-5262-4938-bd17-1852ab743d62&Format=xml": "nbs.xml",
+    "https://kurs.resenje.org/api/v1/rates/today": "resenje.json"
+   },
+   "server": null,
+   "expect": {
+    "date": "2026-12-08",
+    "src": "nbs",
+    "current": true
+   }
+  },
+  {
+   "name": "первый молчит — второй",
+   "bank": "nbs",
+   "now": "2026-12-08T12:00:00Z",
+   "responses": {
+    "https://kurs.resenje.org/api/v1/rates/today": "resenje.json"
+   },
+   "server": null,
+   "expect": {
+    "date": "2026-12-08",
+    "src": "kurs.resenje",
+    "current": true
+   }
+  },
+  {
+   "name": "лист вчерашний — сервер",
+   "bank": "nbs",
+   "now": "2026-12-09T12:00:00Z",
+   "responses": {
+    "https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/CurrentMiddleRate": "nbs-page.html",
+    "https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRate/Download?ExchangeRateListID=45d8bbc9-5262-4938-bd17-1852ab743d62&Format=xml": "nbs.xml"
+   },
+   "server": "server.json",
+   "expect": {
+    "date": "2026-12-08",
+    "src": "nbs",
+    "current": false
+   }
+  },
+  {
+   "name": "оба молчат — сервер подтвердил недавно",
+   "bank": "tcmb-buy",
+   "now": "2026-12-08T15:36:06.701Z",
+   "responses": {},
+   "server": "server.json",
+   "expect": {
+    "date": "2026-12-08",
+    "src": "server",
+    "current": true
+   }
+  },
+  {
+   "name": "всё старое — устаревший",
+   "bank": "tcmb-buy",
+   "now": "2026-12-13T14:36:06.701Z",
+   "responses": {},
+   "server": "server.json",
+   "expect": {
+    "date": "2026-12-08",
+    "src": "server",
+    "current": false
+   }
+  },
+  {
+   "name": "ничего нет",
+   "bank": "tcmb-buy",
+   "now": "2026-12-08T15:36:06.701Z",
+   "responses": {},
+   "server": null,
+   "expect": {
+    "error": true
+   }
+  },
+  {
+   "name": "праздник — сервер подтвердил",
+   "bank": "tcmb-buy",
+   "now": "2026-12-09T14:00:00Z",
+   "responses": {},
+   "server": "server-holiday.json",
+   "expect": {
+    "date": "2026-12-08",
+    "src": "server",
+    "current": true
+   }
+  },
+  {
+   "name": "праздник, но сервер давно не проверял",
+   "bank": "tcmb-buy",
+   "now": "2026-12-09T18:00:00Z",
+   "responses": {},
+   "server": "server-holiday.json",
+   "expect": {
+    "date": "2026-12-08",
+    "src": "server",
+    "current": false
+   }
+  }
+ ]
+}

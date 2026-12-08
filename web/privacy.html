@@ -55,7 +55,7 @@ browser localStorage). The same applies to:</p>
   <li>your own rate adjustment, if you set one, and when it was last used, so it can be
       cleared automatically.</li>
 </ul>
-<p>None of this leaves your device or is sent to us or anyone else. Removing the app (or
+<p>None of this leaves your device or is sent to us or anyone else (the only request to our own server is described below). Removing the app (or
 clearing the site’s data in your browser) deletes it.</p>
 
 <h2>Network requests</h2>
@@ -70,6 +70,12 @@ Only a standard rate request is made; no personal data is included:</p>
   <li>Wise — <a href="https://wise.com">wise.com</a>, Android and iOS only, and only if you choose
       it as the rate source in the settings. Its rates are requested per currency pair, so the
       request names the currencies on your list — but never an amount.</li>
+  <li>Central banks — only if you choose “Central bank rate” in the settings. The app then
+      requests the official rates of the bank you picked from that bank’s own website or from
+      public mirrors of its rates (such as kurs.resenje.org, cbr-xml-daily.ru and
+      frankfurter.dev). If none of them answers, it asks FIXXE’s own server,
+      rates.fixxe.app, which collects the same official rates. That request names only the
+      chosen bank; the server keeps no access logs and runs behind Cloudflare.</li>
 </ul>
 <p>The amounts you enter are never sent anywhere: all conversion happens on your device.
 These providers may log standard technical request information (such as IP address) under

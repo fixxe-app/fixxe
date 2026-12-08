@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Сколько хранится введённая сумма после выхода из приложения. Потом снова 1.</string>
     <string name="version_label">Версия %1$s</string>
     <string name="copied">Скопировано</string>
+    <string name="source_cb">Курс центробанка</string>
+    <string name="cb_choose_title">Центробанк</string>
+    <string name="cb_search_hint">Страна или банк</string>
+    <string name="cb_rate_on">Курс %1$s на %2$s</string>
+    <string name="cb_rate_old">⚠ Курс %1$s на %2$s — более свежий получить не удалось</string>
+    <string name="cb_not_listed">Нет в курсе %1$s</string>
+    <string name="cb_market_note">рыночный, не %1$s</string>
+    <string name="cb_source">Источник: %1$s</string>
+    <string name="offline_short">Офлайн</string>
+    <string name="cb_variant_mid">средний</string>
+    <string name="cb_variant_buying">покупка</string>
+    <string name="cb_info">Официальный курс: %1$s, действует на %2$s. Валюты, которых нет в его курсе, пересчитываются по рыночному курсу, и это видно в строке.</string>
 </resources>

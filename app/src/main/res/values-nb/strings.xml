@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Hvor lenge beløpet du skrev inn beholdes etter at du forlater appen. Deretter er det 1 igjen.</string>
     <string name="version_label">Versjon %1$s</string>
     <string name="copied">Kopiert</string>
+    <string name="source_cb">Sentralbankkurs</string>
+    <string name="cb_choose_title">Sentralbank</string>
+    <string name="cb_search_hint">Land eller bank</string>
+    <string name="cb_rate_on">%1$s-kurs for %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s-kurs for %2$s — en nyere kunne ikke hentes</string>
+    <string name="cb_not_listed">Ikke på %1$s-listen</string>
+    <string name="cb_market_note">markedskurs, ikke %1$s</string>
+    <string name="cb_source">Kilde: %1$s</string>
+    <string name="offline_short">Frakoblet</string>
+    <string name="cb_variant_mid">middel</string>
+    <string name="cb_variant_buying">kjøp</string>
+    <string name="cb_info">Offisiell kurs: %1$s, gjeldende %2$s. Valutaer som ikke er på listen, regnes om til markedskurs, og det står på linjen.</string>
 </resources>

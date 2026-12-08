@@ -1,0 +1,10 @@
+[Unit]
+Description=FIXXE: central bank rates every 30 minutes
+
+[Timer]
+OnCalendar=*:05,35
+RandomizedDelaySec=120
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -92,6 +92,17 @@ class CurrencyRepository(
             return map
         }
 
+        /** Frankfurter v2: [{"quote":"USD","rate":1.0865,...}] → курсы к EUR, с самой EUR=1 */
+        fun frankfurterV2(body: String): Map<String, Double> {
+            val out = HashMap<String, Double>(); out["EUR"] = 1.0
+            for (e in Gson().fromJson(body, com.google.gson.JsonArray::class.java)) {
+                val o = e.asJsonObject
+                val r = o["rate"]?.asDouble ?: continue
+                if (r > 0 && !r.isInfinite()) out[o["quote"].asString.uppercase()] = r
+            }
+            return out
+        }
+
         /** Ответ Wise на одну пару: {"value": 117.6, ...} */
         fun wiseValue(body: String): Double? = try {
             Gson().fromJson(body, JsonObject::class.java).get("value").asDouble
@@ -151,10 +162,8 @@ class CurrencyRepository(
                 "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json",
                 "https://latest.currency-api.pages.dev/v1/currencies/eur.json"
             ), { body -> numRates(obj(body).getAsJsonObject("eur")) }),
-        "Frankfurter (ECB)" to Source(listOf("https://api.frankfurter.dev/v1/latest?base=EUR"), { body ->
-            // Frankfurter не включает саму базу EUR — добавляем EUR=1
-            numRates(obj(body).getAsJsonObject("rates")).toMutableMap().apply { put("EUR", 1.0) }
-        }),
+        // v2, курс ЕЦБ: [{date, base, quote, rate}] без самой базы EUR; v1 у Frankfurter устарел
+        "Frankfurter (ECB)" to Source(listOf("https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR"), { body -> frankfurterV2(body) }),
         "Wise" to Source(fetch = { codes -> wiseRates(codes) }),
     )
 
@@ -217,9 +226,8 @@ class CurrencyRepository(
             o.keySet().map { it.uppercase() }.toSet()
         })?.let { res["F.A."] = it }
 
-        fetchCodes("https://api.frankfurter.dev/v1/currencies") { o ->
-            o.keySet().toMutableSet().apply { add("EUR") }
-        }?.let { res["Frankfurter (ECB)"] = it }
+        try { frankfurterV2(load("https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR")).keys.toSet() } catch (_: Exception) { null }
+            ?.let { res["Frankfurter (ECB)"] = it }
 
         // Coinbase отдаёт 600+ кодов, большей частью мелкие крипто-токены. В
         // списке «Добавить валюту» от живых источников остаётся только то,

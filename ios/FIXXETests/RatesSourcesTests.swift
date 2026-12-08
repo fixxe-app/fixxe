@@ -18,6 +18,11 @@ final class RatesSourcesTests: XCTestCase {
     private func json(_ s: String) -> Data { Data(s.utf8) }
     private var wise: Int { RatesService.sources.firstIndex { $0.name == "Wise" }! + 1 }
 
+    func testFrankfurterV2IsParsed() throws {
+        let json = #"[{"date":"2026-12-07","base":"EUR","quote":"USD","rate":1.0865},{"date":"2026-12-07","base":"EUR","quote":"JPY","rate":174.2}]"#
+        XCTAssertEqual(try RatesService.frankfurterV2(Data(json.utf8)), ["EUR": 1, "USD": 1.0865, "JPY": 174.2])
+    }
+
     func testLiveSourcesParseStringRates() throws {
         XCTAssertEqual(RatesService.numRates(["EUR": "1", "rsd": "117.6", "BAD": "x", "ZERO": "0",
                                               "NEG": "-2", "INF": "inf", "NUM": 3.5]),

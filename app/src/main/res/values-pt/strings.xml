@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Durante quanto tempo o valor introduzido é guardado depois de sair da app. Depois volta a 1.</string>
     <string name="version_label">Versão %1$s</string>
     <string name="copied">Copiado</string>
+    <string name="source_cb">Câmbio do banco central</string>
+    <string name="cb_choose_title">Banco central</string>
+    <string name="cb_search_hint">País ou banco</string>
+    <string name="cb_rate_on">Câmbio %1$s de %2$s</string>
+    <string name="cb_rate_old">⚠ Câmbio %1$s de %2$s — não foi possível obter um mais recente</string>
+    <string name="cb_not_listed">Não consta da lista do %1$s</string>
+    <string name="cb_market_note">de mercado, não do %1$s</string>
+    <string name="cb_source">Fonte: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">médio</string>
+    <string name="cb_variant_buying">compra</string>
+    <string name="cb_info">Câmbio oficial: %1$s, em vigor em %2$s. As moedas que não constam da sua lista são convertidas ao câmbio de mercado, e isso aparece na linha.</string>
 </resources>

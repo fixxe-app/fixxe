@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Колку долго се чува внесената сума по излегувањето од апликацијата. Потоа повторно е 1.</string>
     <string name="version_label">Верзија %1$s</string>
     <string name="copied">Копирано</string>
+    <string name="source_cb">Курс на централната банка</string>
+    <string name="cb_choose_title">Централна банка</string>
+    <string name="cb_search_hint">Држава или банка</string>
+    <string name="cb_rate_on">Курс на %1$s за %2$s</string>
+    <string name="cb_rate_old">⚠ Курс на %1$s за %2$s — понов не може да се вчита</string>
+    <string name="cb_not_listed">Не е на курсната листа на %1$s</string>
+    <string name="cb_market_note">пазарен, не на %1$s</string>
+    <string name="cb_source">Извор: %1$s</string>
+    <string name="offline_short">Офлајн</string>
+    <string name="cb_variant_mid">среден</string>
+    <string name="cb_variant_buying">куповен</string>
+    <string name="cb_info">Официјален курс: %1$s, важи на %2$s. Валутите што ги нема на неговата листа се пресметуваат по пазарен курс и тоа се гледа во редот.</string>
 </resources>

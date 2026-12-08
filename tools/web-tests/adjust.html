@@ -54,8 +54,11 @@ frame.addEventListener('load', async () => {
                                    inp(c).dispatchEvent(new Event('input', {bubbles: true})); await wait(200); };
     const diff = (a, b) => Object.keys(a).filter(k => a[k] !== b[k]).map(k => `${k}: ${a[k]} → ${b[k]}`);
     const num = c => w.parseAmount(inp(c).value);
-    // сравниваем в том виде, что на экране: суммы округляются до нужной точности
+    // сравниваем в том виде, что на экране: показанный текст — с точным значением,
+    // округлённым так же. Округлять ещё раз уже округлённое нельзя: у границы
+    // правила «+знак, если искажение больше 2%» 45.08 даёт «45.1», а 45.1 — «46»
     const near = (a, b) => w.fmtAmount(a) === w.fmtAmount(b);
+    const nearShown = (c, b) => inp(c).value === w.fmtAmount(b);
     const shown = el => !el.hidden && w.getComputedStyle(el).display !== 'none';
     const marked = () => [...d.querySelectorAll('.card.adj')].map(c => c.dataset.code);
     const rates = w.eval('allRates');
@@ -74,7 +77,7 @@ frame.addEventListener('load', async () => {
     check(marked().length === 0, 'без поправки строки помечены: ' + marked());
     check(!info.classList.contains('adj'), 'без поправки строка статуса помечена');
     check(info.textContent.startsWith(w.t('market_rate')), 'без поправки строка статуса не «' + w.t('market_rate') + '»: ' + info.textContent);
-    check(near(num(B), 100 * cross(A, B)), `без поправки ${B} = ${num(B)}, ожидалось ${100 * cross(A, B)}`);
+    check(nearShown(B, 100 * cross(A, B)), `без поправки ${B} = ${num(B)}, ожидалось ${100 * cross(A, B)}`);
     const plainInfo = info.textContent;
 
     // 2. с поправкой
@@ -86,7 +89,7 @@ frame.addEventListener('load', async () => {
     check(rate(A).textContent === '', `у базовой ${A} есть строка курса`);
     for (const c of codes().filter(c => c !== A)) {
       check(card(c).classList.contains('adj'), `${c} не помечена`);
-      check(near(num(c), 100 * cross(A, c) * 1.015), `${c} = ${num(c)}, ожидалось ${100 * cross(A, c) * 1.015}`);
+      check(nearShown(c, 100 * cross(A, c) * 1.015), `${c} = ${num(c)}, ожидалось ${100 * cross(A, c) * 1.015}`);
       check(rate(c).textContent === `1 ${A} = ${w.eval('fmtRate')(cross(A, c) * 1.015)} ${c}`, `строка курса ${c}: ${rate(c).textContent}`);
       check((rate(c).getAttribute('aria-label') || '').startsWith(w.t('adjusted_short')), `строка курса ${c} без подписи для диктора`);
       check(w.getComputedStyle(rate(c), '::before').content === '"%"', `перед курсом ${c} нет метки %`);
@@ -112,12 +115,12 @@ frame.addEventListener('load', async () => {
     await type(B, '50');
     check(w.eval('baseCurrency') === B && w.eval('activeAmount') === 50, 'ввод не сделал строку базой');
     check(!card(B).classList.contains('adj') && card(A).classList.contains('adj'), 'метки после ввода: ' + marked());
-    check(near(num(A), 50 * cross(B, A) * 1.015), `${A} = ${num(A)}, ожидалось ${50 * cross(B, A) * 1.015}`);
+    check(nearShown(A, 50 * cross(B, A) * 1.015), `${A} = ${num(A)}, ожидалось ${50 * cross(B, A) * 1.015}`);
     check(rate(B).textContent === '' && rate(A).textContent.startsWith(`1 ${B} = `), 'строки курса после ввода не от новой базы');
 
     // 5. отрицательная
     w.eval('setAdjust(-2)'); await wait(150);
-    check(near(num(A), 50 * cross(B, A) * 0.98), `−2%: ${A} = ${num(A)}, ожидалось ${50 * cross(B, A) * 0.98}`);
+    check(nearShown(A, 50 * cross(B, A) * 0.98), `−2%: ${A} = ${num(A)}, ожидалось ${50 * cross(B, A) * 0.98}`);
     check(inp(B).value === w.eval('fmtAmount(50)'), `−2%: базовая ${B} изменилась`);
     check(shown(banner), '−2%: полосы нет');
 
@@ -147,10 +150,10 @@ frame.addEventListener('load', async () => {
     await type(X, '200'); await focus(Y);
     w.eval('setAdjust(3)'); await wait(150);
     check(w.eval('activeCurrency') === X, 'смена процента не вернула курсор на базовую строку');
-    check(inp(X).value === w.eval('fmtAmount(200)') && near(num(Y), 200 * cross(X, Y) * 1.03), 'смена процента: суммы не от базы');
+    check(inp(X).value === w.eval('fmtAmount(200)') && nearShown(Y, 200 * cross(X, Y) * 1.03), 'смена процента: суммы не от базы');
     w.eval('setAdjust(0)'); await wait(150);
     check(!shown(banner) && !marked().length && info.textContent === plainInfo, 'выключение поправки оставило следы');
-    check(near(num(Y), 200 * cross(X, Y)), 'после выключения сумма не рыночная');
+    check(nearShown(Y, 200 * cross(X, Y)), 'после выключения сумма не рыночная');
 
     // 8. сброс
     const H = 3600e3, now = Date.now();
@@ -169,7 +172,7 @@ frame.addEventListener('load', async () => {
     check(w.localStorage.getItem('fixe.adjust_pct') === '0', 'сброс не сохранён');
     w.eval('noticeAdjustReset()'); await wait(150);
     check(!shown(banner) && shown(notice) && notice.textContent.includes(w.t('adjust_reset_notice')), 'нет сообщения о сбросе');
-    check(!marked().length && near(num(Y), 200 * cross(X, Y)), 'после сброса суммы не рыночные');
+    check(!marked().length && nearShown(Y, 200 * cross(X, Y)), 'после сброса суммы не рыночные');
     d.getElementById('adjustUndo').click(); await wait(150);
     check(w.eval('adjustPct') === 1.5 && shown(banner) && !shown(notice), '«Вернуть» не вернуло поправку');
     w.eval('resetAdjustIfExpired(Date.now() + 5*3600e3); noticeAdjustReset()'); await wait(300);

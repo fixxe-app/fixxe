@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Berapa lama jumlah yang dimasukkan disimpan setelah keluar dari aplikasi. Setelah itu kembali ke 1.</string>
     <string name="version_label">Versi %1$s</string>
     <string name="copied">Disalin</string>
+    <string name="source_cb">Kurs bank sentral</string>
+    <string name="cb_choose_title">Bank sentral</string>
+    <string name="cb_search_hint">Negara atau bank</string>
+    <string name="cb_rate_on">Kurs %1$s untuk %2$s</string>
+    <string name="cb_rate_old">⚠ Kurs %1$s untuk %2$s — kurs yang lebih baru tidak dapat dimuat</string>
+    <string name="cb_not_listed">Tidak ada di daftar %1$s</string>
+    <string name="cb_market_note">kurs pasar, bukan %1$s</string>
+    <string name="cb_source">Sumber: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">tengah</string>
+    <string name="cb_variant_buying">beli</string>
+    <string name="cb_info">Kurs resmi: %1$s, berlaku pada %2$s. Mata uang yang tidak ada di daftarnya dihitung dengan kurs pasar, dan ini ditandai di barisnya.</string>
 </resources>

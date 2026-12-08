@@ -12,6 +12,9 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   • Cinco fuentes de tipos con relevo automático: Coinbase, FXRatesAPI, ExchangeRate-API, F.A. y Frankfurter (BCE). Los tipos en vivo coinciden con los tipos de referencia que ves en los buscadores y en los grandes sitios de divisas. Si un proveedor se cae, la aplicación pasa automáticamente al siguiente y muestra de dónde salen las cifras. La mayoría de los conversores dependen de una sola API y, cuando falla, simplemente no muestran nada. ¿Prefieres una sola fuente? Elígela en Ajustes — las demás quedan de reserva.
 
 
+  • Tipos oficiales de los bancos centrales: elija en Ajustes uno de los 70+ bancos centrales y vea el tipo vigente hoy, con su fecha y tal como lo publica el banco: para impuestos, aduanas, facturas y multas. Las monedas que el banco no cotiza se convierten al tipo de mercado y se marcan claramente.
+
+
   • Funciona sin conexión: los últimos tipos se guardan en el dispositivo, así que la aplicación sigue calculando sin red. Y si esos tipos tienen más de un día, lo dice claramente en vez de hacerlos pasar por actuales.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   Una de las fuentes de tipos de respaldo: Rates By Exchange Rate API.
 
   '
-whats_new: "Búsqueda de divisas más inteligente: por país, en cualquier idioma, por símbolo o apodo, incluso con una errata o la distribución de teclado equivocada."
+whats_new: "Novedad: tipos oficiales de los bancos centrales. Elija uno de los 70+ bancos centrales en Ajustes → Fuente de tipos y vea el tipo vigente hoy, tal como lo publica el banco."
 landing:
   credit_prefix: "Una de las fuentes de tipos de respaldo:"
   page_title: FIXXE — conversor de divisas

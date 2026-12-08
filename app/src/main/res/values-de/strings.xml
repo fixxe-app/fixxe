@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Wie lange der eingegebene Betrag nach dem Verlassen der App erhalten bleibt. Danach ist er wieder 1.</string>
     <string name="version_label">Version %1$s</string>
     <string name="copied">Kopiert</string>
+    <string name="source_cb">Zentralbankkurs</string>
+    <string name="cb_choose_title">Zentralbank</string>
+    <string name="cb_search_hint">Land oder Bank</string>
+    <string name="cb_rate_on">%1$s-Kurs für %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s-Kurs für %2$s — ein neuerer konnte nicht geladen werden</string>
+    <string name="cb_not_listed">Nicht in der %1$s-Liste</string>
+    <string name="cb_market_note">Marktkurs, nicht %1$s</string>
+    <string name="cb_source">Quelle: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">Mittelkurs</string>
+    <string name="cb_variant_buying">Ankauf</string>
+    <string name="cb_info">Amtlicher Kurs: %1$s, gültig am %2$s. Währungen, die nicht in ihrer Liste stehen, werden zum Marktkurs umgerechnet; das ist in der Zeile vermerkt.</string>
 </resources>

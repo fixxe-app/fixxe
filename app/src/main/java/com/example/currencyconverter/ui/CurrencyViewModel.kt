@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.currencyconverter.data.CbRates
 import com.example.currencyconverter.data.CurrencyRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -35,7 +36,16 @@ data class UiState(
     /** включена поправка к курсу: суммы и курсы на экране не рыночные */
     val adjusted: Boolean = false,
     /** поправку только что сбросили по сроку: прежний процент — для «Вернуть» */
-    val adjustResetFrom: Double? = null
+    val adjustResetFrom: Double? = null,
+    /** показан курс центробанка */
+    val cb: CbUi? = null
+)
+
+/** Курс центробанка на экране: какой банк, на какую дату, действует ли сейчас.
+ *  raw — курсы как их публикует банк; market — валюты, взятые по рыночному курсу. */
+data class CbUi(
+    val id: String, val short: String, val name: String, val date: String, val current: Boolean,
+    val cur: String, val inv: Boolean, val raw: Map<String, DoubleArray>, val market: Set<String>
 )
 
 class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
@@ -124,6 +134,21 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         refresh(force = true)  // сразу перезапрашиваем с новым источником
     }
 
+    // --- Курс центробанка: пункт после всех источников ---
+    val cbBanks: List<CbRates.Bank> by lazy {
+        CbRates.catalog(getApplication<Application>().assets.open("cb-banks.json").bufferedReader().readText())
+    }
+    /** Выбранный банк; не выбран — страны устройства, иначе ЕЦБ */
+    fun cbBank(): CbRates.Bank {
+        prefs.getString("cb_bank", null)?.let { id -> cbBanks.firstOrNull { it.id == id }?.let { return it } }
+        val region = Locale.getDefault().country.uppercase()
+        return cbBanks.firstOrNull { it.country == region && it.variant != "buying" } ?: cbBanks.first { it.id == "ecb" }
+    }
+    fun setCbBank(id: String) {
+        prefs.edit().putString("cb_bank", id).putInt("rate_source", CB_MODE).apply()
+        refresh(force = true)
+    }
+
     // --- Поправка к курсу ---
     fun getAdjustPct(): Double = calc.adjustPct
 
@@ -208,11 +233,12 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Курсы держим в кэше: без сети приложение всё равно считает,
      *  а если кэшу больше суток — интерфейс об этом предупреждает. */
-    private fun cacheRates(rates: Map<String, Double>, source: String) {
+    private fun cacheRates(rates: Map<String, Double>, source: String, cb: CbUi? = null) {
         val payload = rates.entries.joinToString(",") { "${it.key}=${it.value}" }
         prefs.edit()
             .putString("cached_rates", payload)
             .putString("cached_source", source)
+            .putString("cached_cb", cb?.let { com.google.gson.Gson().toJson(it) })
             .putLong("cached_at", System.currentTimeMillis())
             .apply()
     }
@@ -250,6 +276,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         val cached = loadCachedRates() ?: return
         val (rates, source, at) = cached
         allRates = rates
+        _state.value = _state.value.copy(cb = cachedCb(source))   // до buildItems: строки зависят от него
         _state.value = _state.value.copy(
             lastUpdated = formatTime(at),
             source = source,
@@ -290,10 +317,15 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
             android.util.Log.d(FETCH_TAG, "rates fetch")
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
-            repository.getRates(getSourceMode(), displayCurrencies.toList()).fold(
+            val cbMode = getSourceMode() == CB_MODE
+            var cb: CbUi? = null
+            val result = if (cbMode) runCatching { cbRates().also { cb = it.second }.first }
+                         else repository.getRates(getSourceMode(), displayCurrencies.toList())
+            result.fold(
                 onSuccess = { snap ->
                     allRates = snap.rates
-                    cacheRates(snap.rates, snap.source)
+                    cacheRates(snap.rates, snap.source, cb)
+                    _state.value = _state.value.copy(cb = cb)
                     // Показываем ВРЕМЯ НАШЕГО запроса — чтобы refresh был виден
                     val fetchTime = formatTime(System.currentTimeMillis())
                     _state.value = _state.value.copy(
@@ -312,6 +344,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
                         // сеть недоступна — считаем по последним известным курсам
                         val (rates, source, at) = cached
                         allRates = rates
+                        _state.value = _state.value.copy(cb = cachedCb(source))
                         _state.value = _state.value.copy(
                             isLoading = false,
                             error = null,
@@ -336,6 +369,70 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
                 if (pendingForce) { pendingForce = false; refresh(force = true) }
             }
         }
+    }
+
+    private fun cachedCb(source: String): CbUi? =
+        if (!source.startsWith("cb:")) null
+        else try { com.google.gson.Gson().fromJson(prefs.getString("cached_cb", null), CbUi::class.java) } catch (_: Exception) { null }
+
+    private val cbHttp by lazy {
+        okhttp3.OkHttpClient.Builder().connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS).callTimeout(12, java.util.concurrent.TimeUnit.SECONDS).build()
+    }
+    private fun cbGet(url: String, enc: String?): String {
+        // кэш HTTP не нужен: что запомнить, решает cbList
+        val req = okhttp3.Request.Builder().url(url).header("Cache-Control", "no-cache").build()
+        cbHttp.newCall(req).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            return String(r.body!!.bytes(), java.nio.charset.Charset.forName(enc ?: "UTF-8"))
+        }
+    }
+
+    /** Курс ЦБ меняется раз в день: пока запомненный лист действует, источники
+     *  не трогаем вовсе. Новый запрос — когда по расписанию банка пора выйти
+     *  следующему листу, или запомненному больше 12 часов; после неудачи — пауза. */
+    private var cbFailN = 0
+    private var cbFailAt = 0L
+    private fun cbList(bank: CbRates.Bank): CbRates.CbList {
+        val now = java.util.Date()
+        val key = "cb_cache_" + bank.id
+        val c = try { prefs.getString(key, null)?.let { com.google.gson.Gson().fromJson(it, CbCache::class.java) } } catch (_: Exception) { null }
+        val age = c?.let { now.time - it.at } ?: Long.MAX_VALUE
+        if (c != null && age < 12 * 3600_000L &&
+            (CbRates.isCurrent(bank, c.list, now) || (c.list.current && age < 3600_000L))) return c.list
+        val wait = if (cbFailN == 0) 0L else CB_BACKOFF_MIN[minOf(cbFailN, CB_BACKOFF_MIN.size) - 1] * 60_000L
+        if (c != null && now.time - maxOf(c.at, cbFailAt) < maxOf(wait, 60_000L)) return c.list
+        return try {
+            val list = CbRates.load(bank, { url, s -> cbGet(url, s["enc"]?.asString) },
+                { id -> cbGet("https://rates.fixxe.app/cb/$id.json", null) }, now)
+            if (list.current) cbFailN = 0 else { cbFailN++; cbFailAt = now.time }
+            prefs.edit().putString(key, com.google.gson.Gson().toJson(
+                CbCache(list, if (list.current || c == null) now.time else c.at))).apply()
+            list
+        } catch (e: Exception) {
+            cbFailN++; cbFailAt = now.time
+            c?.list ?: throw e
+        }
+    }
+    private class CbCache(val list: CbRates.CbList, val at: Long)
+
+    /** Курсы ЦБ как у остальных источников (единиц валюты за единицу местной);
+     *  валют не из листа — по рыночному курсу (цепочка «Авто»), с пометкой. */
+    private suspend fun cbRates(): Pair<com.example.currencyconverter.data.RatesSnapshot, CbUi> {
+        val bank = cbBank()
+        val list = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { cbList(bank) }
+        val rates = HashMap<String, Double>()
+        rates[bank.cur] = 1.0
+        for (c in list.rates.keys) CbRates.localPerOne(list, bank.cur, c)?.let { rates[c] = 1 / it }
+        val market = HashSet<String>()
+        if (displayCurrencies.any { it !in rates }) {
+            repository.getRates(0, displayCurrencies.toList()).getOrNull()?.let { m ->
+                val base = m.rates[bank.cur]
+                if (base != null && base > 0) for ((c, v) in m.rates) if (c !in rates) { rates[c] = v / base; market.add(c) }
+            }
+        }
+        return com.example.currencyconverter.data.RatesSnapshot(rates, "cb:" + bank.id) to
+            CbUi(bank.id, bank.short, bank.name, list.date, list.current, bank.cur, list.inv, list.rates, market)
     }
 
     /** Курсор встал в строку, но ничего ещё не введено. Без поправки строка
@@ -472,14 +569,27 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         // Если её нет в таблице — показываем от EUR.
         val pivot = calc.pivot(allRates)
 
+        val cb = _state.value.cb
         return displayCurrencies.mapNotNull { code ->
+            // курс ЦБ: валюты нет ни в листе банка, ни на рынке — строка без суммы
+            if (cb != null && !allRates.containsKey(code)) return@mapNotNull CurrencyItem(code, currencyDisplayName(code),
+                currencyFlag(code), currencySymbol(code), Double.NaN, "", cbNote = cb.short, unlisted = true)
             // валюты нет у текущего источника — строки нет, даже если она базовая
             if (!allRates.containsKey(code)) return@mapNotNull null
             val converted = calc.converted(code, allRates) ?: return@mapNotNull null
             // Кросс-курс относительно базовой валюты: rate[code] / rate[pivot],
             // с поправкой, если она включена. У самой базовой строки подписи
             // нет: курс валюты к себе самой равен единице и ничего не сообщает.
-            val rateText = calc.rate(code, allRates)?.let { "1 $pivot = ${fmtRate(it)} $code" } ?: ""
+            var rateText = calc.rate(code, allRates)?.let { "1 $pivot = ${fmtRate(it)} $code" } ?: ""
+            // курс ЦБ показываем так, как его публикует банк: к местной валюте, его единицами и знаками
+            if (cb != null && !calc.adjusted) {
+                val r = cb.raw[code]
+                rateText = when {
+                    code == cb.cur -> ""
+                    r != null -> if (cb.inv) "1 ${cb.cur} = ${plain(r[0])} $code" else "${plain(r[1])} $code = ${plain(r[0])} ${cb.cur}"
+                    else -> allRates[cb.cur]?.let { "1 $code = ${fmtRate(it / allRates.getValue(code))} ${cb.cur}" } ?: ""
+                }
+            }
             CurrencyItem(
                 code = code,
                 name = currencyDisplayName(code),
@@ -487,10 +597,14 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
                 symbol = currencySymbol(code),
                 amount = converted,
                 rateText = rateText,
-                adjusted = calc.isAdjusted(code)
+                adjusted = calc.isAdjusted(code),
+                cbNote = if (cb != null && code in cb.market) cb.short else null
             )
         }
     }
+
+    /** Число как его публикует банк: 117.646, 1, 51.7822 — без лишних нулей и экспоненты */
+    private fun plain(v: Double): String = java.math.BigDecimal(v.toString()).stripTrailingZeros().toPlainString()
 
     private fun fmtRate(rate: Double): String = when {
         rate >= 10000 -> String.format(Locale.ROOT, "%.0f", rate)
@@ -537,6 +651,9 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        /** «Курс центробанка» — пункт после всех источников */
+        val CB_MODE = CurrencyRepository.SOURCES.size + 1
+        private val CB_BACKOFF_MIN = longArrayOf(2, 5, 15, 30)
         /** Курсы обновляются раз в сутки, чаще раза в 10 секунд дёргать API незачем. */
         private const val MIN_FETCH_INTERVAL_MS = 10_000L
         /** Сколько висит сообщение «поправка сброшена». */

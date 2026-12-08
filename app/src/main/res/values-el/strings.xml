@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Πόσο διατηρείται το ποσό που εισαγάγατε αφού βγείτε από την εφαρμογή. Μετά γίνεται ξανά 1.</string>
     <string name="version_label">Έκδοση %1$s</string>
     <string name="copied">Αντιγράφηκε</string>
+    <string name="source_cb">Ισοτιμία κεντρικής τράπεζας</string>
+    <string name="cb_choose_title">Κεντρική τράπεζα</string>
+    <string name="cb_search_hint">Χώρα ή τράπεζα</string>
+    <string name="cb_rate_on">Ισοτιμία %1$s για %2$s</string>
+    <string name="cb_rate_old">⚠ Ισοτιμία %1$s για %2$s — δεν ήταν δυνατή η λήψη νεότερης</string>
+    <string name="cb_not_listed">Δεν υπάρχει στη λίστα της %1$s</string>
+    <string name="cb_market_note">ισοτιμία αγοράς, όχι %1$s</string>
+    <string name="cb_source">Πηγή: %1$s</string>
+    <string name="offline_short">Εκτός σύνδεσης</string>
+    <string name="cb_variant_mid">μέση</string>
+    <string name="cb_variant_buying">αγορά</string>
+    <string name="cb_info">Επίσημη ισοτιμία: %1$s, ισχύει στις %2$s. Τα νομίσματα που δεν είναι στη λίστα της μετατρέπονται με την ισοτιμία αγοράς, και αυτό φαίνεται στη γραμμή.</string>
 </resources>

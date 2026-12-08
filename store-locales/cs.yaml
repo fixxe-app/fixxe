@@ -12,6 +12,9 @@ description: 'FIXXE je rychlý a přehledný převodník měn s aktuálními st�
   • Pět zdrojů kurzů s automatickým přepnutím — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. a Frankfurter (ECB). Živé kurzy se shodují s referenčními kurzy, které vidíte ve webovém vyhledávání a na velkých měnových webech. Když poskytovatel neodpovídá, aplikace automaticky přejde na další a ukáže, odkud čísla pocházejí. Většina převodníků závisí na jediném API a při jeho výpadku prostě neukáže nic. Dáváte přednost jednomu zdroji? Zvolte ho v Nastavení — ostatní zůstanou jako záloha.
 
 
+  • Oficiální kurzy centrálních bank — v nastavení zvolte jednu ze 70+ centrálních bank a uvidíte kurz platný dnes, s datem a přesně tak, jak ho banka zveřejňuje: pro daně, clo, faktury a pokuty. Měny, které banka nevyhlašuje, se přepočítají tržním kurzem a jsou zřetelně označené.
+
+
   • Funguje offline — poslední kurzy zůstávají v zařízení, takže aplikace počítá i bez připojení. A jsou-li ty kurzy starší než den, řekne to na rovinu, místo aby je vydávala za aktuální.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE je rychlý a přehledný převodník měn s aktuálními st�
   Jeden ze záložních zdrojů kurzů: Rates By Exchange Rate API.
 
   '
-whats_new: "Chytřejší hledání měn: podle země, v libovolném jazyce, podle symbolu nebo přezdívky — i s překlepem nebo ve špatném rozložení klávesnice."
+whats_new: "Novinka: oficiální kurzy centrálních bank. Zvolte jednu ze 70+ centrálních bank v Nastavení → Zdroj kurzů a uvidíte kurz platný dnes, přesně tak, jak ho banka zveřejňuje."
 landing:
   credit_prefix: "Jeden ze záložních zdrojů kurzů:"
   page_title: FIXXE — převodník měn

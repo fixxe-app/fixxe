@@ -84,6 +84,19 @@
     <string name="adjust_undo">Restore</string>
     <!-- главный экран и настройки, ноябрь 2026 -->
     <string name="market_rate">Market rate</string>
+    <!-- Курс центробанка: отдельный источник, официальный курс, действующий сегодня -->
+    <string name="source_cb">Central bank rate</string>
+    <string name="cb_choose_title">Central bank</string>
+    <string name="cb_search_hint">Country or bank</string>
+    <string name="cb_rate_on">%1$s rate for %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s rate for %2$s — a newer one could not be loaded</string>
+    <string name="cb_not_listed">Not in the %1$s list</string>
+    <string name="cb_market_note">market rate, not %1$s</string>
+    <string name="cb_source">Source: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">middle rate</string>
+    <string name="cb_variant_buying">buying rate</string>
+    <string name="cb_info">Official exchange rate of the %1$s in force on %2$s. Currencies that are not in its list are converted at the market rate and marked so.</string>
     <string name="rounding_title">Rounding</string>
     <string name="rounding_up">Up</string>
     <string name="rounding_nearest">To nearest</string>

@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">რამდენ ხანს ინახება შეყვანილი თანხა აპიდან გასვლის შემდეგ. შემდეგ ისევ 1 ხდება.</string>
     <string name="version_label">ვერსია %1$s</string>
     <string name="copied">დაკოპირდა</string>
+    <string name="source_cb">ცენტრალური ბანკის კურსი</string>
+    <string name="cb_choose_title">ცენტრალური ბანკი</string>
+    <string name="cb_search_hint">ქვეყანა ან ბანკი</string>
+    <string name="cb_rate_on">%1$s-ის კურსი, %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s-ის კურსი, %2$s — უფრო ახალი ვერ ჩაიტვირთა</string>
+    <string name="cb_not_listed">%1$s-ის სიაში არ არის</string>
+    <string name="cb_market_note">საბაზრო, არა %1$s</string>
+    <string name="cb_source">წყარო: %1$s</string>
+    <string name="offline_short">ოფლაინ</string>
+    <string name="cb_variant_mid">საშუალო</string>
+    <string name="cb_variant_buying">ყიდვა</string>
+    <string name="cb_info">ოფიციალური კურსი: %1$s, მოქმედებს %2$s. ვალუტები, რომლებიც მის სიაში არ არის, საბაზრო კურსით გადაითვლება და ეს ხაზში ჩანს.</string>
 </resources>

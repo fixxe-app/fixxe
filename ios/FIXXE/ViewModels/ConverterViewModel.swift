@@ -41,6 +41,13 @@ final class ConverterViewModel: ObservableObject {
     @Published var fromCache = false
     /// кэшу больше суток — курсы могли устареть
     @Published var stale = false
+    /// Показан курс центробанка: какой банк, на какую дату, действует ли сейчас.
+    /// raw — курсы как их публикует банк; market — валюты, взятые по рыночному курсу.
+    struct CbUi: Codable, Equatable {
+        var id: String, short: String, name: String, date: String, current: Bool
+        var cur: String, inv: Bool, raw: [String: [Double]], market: [String]
+    }
+    @Published var cb: CbUi?
 
     // Активная валюта и ввод
     @Published var activeCode: String
@@ -116,6 +123,7 @@ final class ConverterViewModel: ObservableObject {
         let d = UserDefaults.standard
         d.set(rates, forKey: "cached_rates")
         d.set(source, forKey: "cached_source")
+        d.set(cb.flatMap { try? JSONEncoder().encode($0) }, forKey: "cached_cb")
         d.set(Date().timeIntervalSince1970, forKey: "cached_at")
     }
 
@@ -127,6 +135,7 @@ final class ConverterViewModel: ObservableObject {
         guard at > 0 else { return }
         rates = cached
         currentSource = d.string(forKey: "cached_source") ?? ""
+        cb = currentSource.hasPrefix("cb:") ? d.data(forKey: "cached_cb").flatMap { try? JSONDecoder().decode(CbUi.self, from: $0) } : nil
         lastUpdated = Self.format(Date(timeIntervalSince1970: at))
         fromCache = true
         stale = Date().timeIntervalSince1970 - at > Self.cacheAge
@@ -171,7 +180,9 @@ final class ConverterViewModel: ObservableObject {
             if pendingForce { pendingForce = false; Task { await refresh(force: true) } }
         }
         do {
-            let r = try await RatesService.fetchRates(preferred: sourceMode, codes: currencies)
+            let r: (rates: [String: Double], source: String)
+            if sourceMode == Self.cbMode { let x = try await cbRates(); r = (x.0, x.1); cb = x.2 }
+            else { r = try await RatesService.fetchRates(preferred: sourceMode, codes: currencies); cb = nil }
             rates = r.rates; currentSource = r.source
             lastUpdated = Self.format(Date())
             fromCache = false; stale = false
@@ -181,6 +192,94 @@ final class ConverterViewModel: ObservableObject {
             showCached()
             if rates.isEmpty { errorText = L10n.t("network_error") }
         }
+    }
+
+    // MARK: курс центробанка — пункт после всех источников
+
+    static var cbMode: Int { RatesService.sources.count + 1 }
+    static let cbBanks: [CbRates.Bank] = {
+        guard let u = Bundle.main.url(forResource: "cb-banks", withExtension: "json"), let d = try? Data(contentsOf: u) else { return [] }
+        return CbRates.catalog(d)
+    }()
+    /// Выбранный банк; не выбран — страны устройства, иначе ЕЦБ
+    var cbBank: CbRates.Bank? {
+        if let id = UserDefaults.standard.string(forKey: "cb_bank"), let b = Self.cbBanks.first(where: { $0.id == id }) { return b }
+        let region = Locale.current.regionCode?.uppercased() ?? ""
+        return Self.cbBanks.first { $0.country == region && $0.variant != "buying" } ?? Self.cbBanks.first { $0.id == "ecb" }
+    }
+    func selectCbBank(_ id: String) {
+        UserDefaults.standard.set(id, forKey: "cb_bank")
+        sourceMode = Self.cbMode
+        Task { await refresh(force: true) }
+    }
+    /// «TCMB (покупка)» — у Турции два варианта курса
+    static func cbShort(_ b: CbRates.Bank) -> String {
+        guard let v = b.variant else { return b.short }
+        return "\(b.short) (\(L10n.t(v == "buying" ? "cb_variant_buying" : "cb_variant_mid")))"
+    }
+
+    private func cbGet(_ url: String, _ enc: String?) async throws -> String {
+        guard let u = URL(string: url) else { throw CbRates.Bad(what: "url") }
+        var req = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw CbRates.Bad(what: "http") }
+        return CbRates.decode(data, enc)
+    }
+
+    /// Курс ЦБ меняется раз в день: пока запомненный лист действует, источники
+    /// не трогаем вовсе. Новый запрос — когда по расписанию банка пора выйти
+    /// следующему листу, или запомненному больше 12 часов; после неудачи — пауза.
+    private struct CbCache: Codable { var list: CbRates.CbList; var at: Double }
+    private var cbFailN = 0, cbFailAt = 0.0
+    private static let cbBackoffMin: [Double] = [2, 5, 15, 30]
+    private func cbList(_ bank: CbRates.Bank) async throws -> CbRates.CbList {
+        let now = Date(), key = "cb_cache_" + bank.id
+        let c = UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(CbCache.self, from: $0) }
+        let age = c.map { now.timeIntervalSince1970 - $0.at } ?? .infinity
+        if let c = c, age < 12 * 3600, CbRates.isCurrent(bank, c.list, now) || (c.list.current && age < 3600) { return c.list }
+        let wait = cbFailN == 0 ? 0 : Self.cbBackoffMin[min(cbFailN, Self.cbBackoffMin.count) - 1] * 60
+        if let c = c, now.timeIntervalSince1970 - max(c.at, cbFailAt) < max(wait, 60) { return c.list }
+        do {
+            let list = try await CbRates.load(bank, fetch: { url, s in try await self.cbGet(url, s["enc"] as? String) },
+                                              server: { id in try await self.cbGet("https://rates.fixxe.app/cb/\(id).json", nil) }, now: now)
+            if list.current { cbFailN = 0 } else { cbFailN += 1; cbFailAt = now.timeIntervalSince1970 }
+            let at = (list.current || c == nil) ? now.timeIntervalSince1970 : c!.at
+            UserDefaults.standard.set(try? JSONEncoder().encode(CbCache(list: list, at: at)), forKey: key)
+            return list
+        } catch {
+            cbFailN += 1; cbFailAt = now.timeIntervalSince1970
+            if let c = c { return c.list }
+            throw error
+        }
+    }
+
+    /// Курсы ЦБ как у остальных источников (единиц валюты за единицу местной);
+    /// валют не из листа — по рыночному курсу (цепочка «Авто»), с пометкой.
+    private func cbRates() async throws -> ([String: Double], String, CbUi) {
+        guard let bank = cbBank else { throw CbRates.Bad(what: "no bank") }
+        let list = try await cbList(bank)
+        var r: [String: Double] = [bank.cur: 1]
+        for c in list.rates.keys { if let v = CbRates.localPerOne(list, bank.cur, c) { r[c] = 1 / v } }
+        var market: [String] = []
+        if currencies.contains(where: { r[$0] == nil }),
+           let m = try? await RatesService.fetchRates(preferred: 0, codes: currencies), let base = m.rates[bank.cur], base > 0 {
+            for (c, v) in m.rates where r[c] == nil { r[c] = v / base; market.append(c) }
+        }
+        return (r, "cb:" + bank.id, CbUi(id: bank.id, short: Self.cbShort(bank), name: bank.name, date: list.date,
+                                         current: list.current, cur: bank.cur, inv: list.inv, raw: list.rates, market: market.sorted()))
+    }
+
+    /// Курс ЦБ: валюты нет ни в листе банка, ни на рынке — строка без суммы
+    func cbUnlisted(_ code: String) -> Bool { cb != nil && rates[code] == nil }
+    /// Курс в строке не банка — помечается
+    func cbForeign(_ code: String) -> Bool { cb.map { $0.market.contains(code) || rates[code] == nil } ?? false }
+
+    /// Число как его публикует банк: 117.646, 1, 51.7822
+    private static func plain(_ v: Double) -> String {
+        var s = String(format: "%.10f", v)
+        while s.contains(".") && (s.hasSuffix("0") || s.hasSuffix(".")) { s.removeLast() }
+        return s
     }
 
     func loadSourceCodes() async {
@@ -204,6 +303,15 @@ final class ConverterViewModel: ObservableObject {
     var pivot: String { rates[baseCode] != nil ? baseCode : "EUR" }
 
     func rateLine(_ code: String) -> String {
+        // курс ЦБ показываем так, как его публикует банк: к местной валюте, его единицами и знаками
+        if let cb = cb, !adjusted {
+            if code == cb.cur { return "" }
+            if let r = cb.raw[code] {
+                return cb.inv ? "1 \(cb.cur) = \(Self.plain(r[0])) \(code)" : "\(Self.plain(r[1])) \(code) = \(Self.plain(r[0])) \(cb.cur)"
+            }
+            guard let x = rates[code], let l = rates[cb.cur], x > 0 else { return L10n.t("cb_not_listed", cb.short) }
+            return "1 \(code) = \(SmartFormat.rate(l / x)) \(cb.cur) · " + L10n.t("cb_market_note", cb.short)
+        }
         // У активной строки подписи нет: курс валюты к себе самой равен
         // единице и ничего не сообщает, а что в ней вводят — видно по рамке.
         if code == pivot { return "" }
@@ -214,7 +322,7 @@ final class ConverterViewModel: ObservableObject {
     // MARK: действия
 
     func setActive(_ code: String) {
-        guard code != activeCode else { return }
+        guard code != activeCode, !cbUnlisted(code) else { return }
         let shown = converted(code)
         activeCode = code
         // Без поправки строка с курсором сразу становится базой — как было

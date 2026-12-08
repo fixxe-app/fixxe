@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ValCurs Date="2026-12-08" name="Foreign Currency Market">
+<Valute ID="36">
+   <CharCode>AUD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Australian Dollar</Name>
+   <Value>6.1383</Value>
+</Valute>
+<Valute ID="12">
+   <CharCode>DZD</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Algerian Dinar</Name>
+   <Value>0.6699</Value>
+</Valute>
+<Valute ID="784">
+   <CharCode>AED</CharCode>
+   <Nominal>1</Nominal>
+   <Name>UAE Dirham</Name>
+   <Value>2.5303</Value>
+</Valute>
+<Valute ID="682">
+   <CharCode>SAR</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Saudi Arabian Riyal</Name>
+   <Value>2.4756</Value>
+</Valute>
+<Valute ID="32">
+   <CharCode>ARS</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Argentine Peso</Name>
+   <Value>0.0057</Value>
+</Valute>
+<Valute ID="51">
+   <CharCode>AMD</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Armenian Dram</Name>
+   <Value>2.5797</Value>
+</Valute>
+<Valute ID="971">
+   <CharCode>AFN</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Afghanian Afghani</Name>
+   <Value>1.3894</Value>
+</Valute>
+<Valute ID="933">
+   <CharCode>BYN</CharCode>
+   <Nominal>1</Nominal>
+   <Name>New Belarusian Ruble</Name>
+   <Value>3.0545</Value>
+</Valute>
+<Valute ID="975">
+   <CharCode>BGN</CharCode>
+   <Nominal>1</Nominal>
+   <Name> Bulgarian Lev</Name>
+   <Value>5.5810</Value>
+</Valute>
+<Valute ID="704">
+   <CharCode>VND</CharCode>
+   <Nominal>1000</Nominal>
+   <Name>Vietnamese Dong</Name>
+   <Value>0.3563</Value>
+</Valute>
+<Valute ID="981">
+   <CharCode>GEL</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Georgian Lari</Name>
+   <Value>3.5485</Value>
+</Valute>
+<Valute ID="208">
+   <CharCode>DKK</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Danish Krone</Name>
+   <Value>1.3523</Value>
+</Valute>
+<Valute ID="554">
+   <CharCode>NZD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>New Zealand Dollar</Name>
+   <Value>5.0259</Value>
+</Valute>
+<Valute ID="840">
+   <CharCode>USD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>US Dollar</Name>
+   <Value>9.2934</Value>
+</Valute>
+<Valute ID="826">
+   <CharCode>GBP</CharCode>
+   <Nominal>1</Nominal>
+   <Name>British Pound Sterling</Name>
+   <Value>12.0870</Value>
+</Valute>
+<Valute ID="360">
+   <CharCode>IDR</CharCode>
+   <Nominal>1000</Nominal>
+   <Name>Indonesian Rupiah</Name>
+   <Value>0.5054</Value>
+</Valute>
+<Valute ID="368">
+   <CharCode>IQD</CharCode>
+   <Nominal>1000</Nominal>
+   <Name>Iraqi Dinar</Name>
+   <Value>6.1101</Value>
+</Valute>
+<Valute ID="352">
+   <CharCode>ISK</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Iceland Krona</Name>
+   <Value>0.7380</Value>
+</Valute>
+<Valute ID="376">
+   <CharCode>ILS</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Israeli New Shekel</Name>
+   <Value>2.8230</Value>
+</Valute>
+<Valute ID="978">
+   <CharCode>EUR</CharCode>
+   <Nominal>1</Nominal>
+   <Name>EURO</Name>
+   <Value>10.1084</Value>
+</Valute>
+<Valute ID="124">
+   <CharCode>CAD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Canadian Dollar</Name>
+   <Value>6.5396</Value>
+</Valute>
+<Valute ID="170">
+   <CharCode>COP</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Colombian Peso</Name>
+   <Value>0.2657</Value>
+</Valute>
+<Valute ID="410">
+   <CharCode>KRW</CharCode>
+   <Nominal>100</Nominal>
+   <Name>South Korean won</Name>
+   <Value>0.7081</Value>
+</Valute>
+<Valute ID="414">
+   <CharCode>KWD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Kuwaiti Dinar</Name>
+   <Value>30.0223</Value>
+</Valute>
+<Valute ID="398">
+   <CharCode>KZT</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Kazakhstan Tenge</Name>
+   <Value>0.2024</Value>
+</Valute>
+<Valute ID="634">
+   <CharCode>QAR</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Qatari Riyal</Name>
+   <Value>2.5475</Value>
+</Valute>
+<Valute ID="417">
+   <CharCode>KGS</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Kyrgyzstan Som</Name>
+   <Value>1.0621</Value>
+</Valute>
+<Valute ID="985">
+   <CharCode>PLN</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Poland Zloty</Name>
+   <Value>2.2785</Value>
+</Valute>
+<Valute ID="422">
+   <CharCode>LBP</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Lebanese Pound</Name>
+   <Value>0.0104</Value>
+</Valute>
+<Valute ID="458">
+   <CharCode>MYR</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Malaysian Ringgit</Name>
+   <Value>2.2305</Value>
+</Valute>
+<Valute ID="348">
+   <CharCode>HUF</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Hungarian Forint</Name>
+   <Value>2.7342</Value>
+</Valute>
+<Valute ID="484">
+   <CharCode>MXN</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Mexican Peso</Name>
+   <Value>0.4693</Value>
+</Valute>
+<Valute ID="818">
+   <CharCode>EGP</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Egyptian Pound</Name>
+   <Value>0.1718</Value>
+</Valute>
+<Valute ID="498">
+   <CharCode>MDL</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Moldovan Leu</Name>
+   <Value>0.4951</Value>
+</Valute>
+<Valute ID="496">
+   <CharCode>MNT</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Mongolian Tugrik</Name>
+   <Value>0.2568</Value>
+</Valute>
+<Valute ID="524">
+   <CharCode>NPR</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Nepalese Rupee</Name>
+   <Value>0.6263</Value>
+</Valute>
+<Valute ID="566">
+   <CharCode>NGN</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Nigerian Naira</Name>
+   <Value>0.0678</Value>
+</Valute>
+<Valute ID="578">
+   <CharCode>NOK</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Norwegian Krone</Name>
+   <Value>0.9426</Value>
+</Valute>
+<Valute ID="944">
+   <CharCode>AZN</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Azeri Manat</Name>
+   <Value>5.4507</Value>
+</Valute>
+<Valute ID="586">
+   <CharCode>PKR</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Pakistan Rupee</Name>
+   <Value>0.3363</Value>
+</Valute>
+<Valute ID="946">
+   <CharCode>RON</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Romanian Leu</Name>
+   <Value>1.8891</Value>
+</Valute>
+<Valute ID="643">
+   <CharCode>RUB</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Russian Rouble</Name>
+   <Value>0.1118</Value>
+</Valute>
+<Valute ID="941">
+   <CharCode>RSD</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Serbian Dinar</Name>
+   <Value>0.8583</Value>
+</Valute>
+<Valute ID="702">
+   <CharCode>SGD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Singapore Dollar</Name>
+   <Value>7.1897</Value>
+</Valute>
+<Valute ID="760">
+   <CharCode>SYP</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Syrian Pound</Name>
+   <Value>7.5852</Value>
+</Valute>
+<Valute ID="764">
+   <CharCode>THB</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Thai Baht</Name>
+   <Value>0.2746</Value>
+</Valute>
+<Valute ID="901">
+   <CharCode>TWD</CharCode>
+   <Nominal>10</Nominal>
+   <Name>New Taiwan Dollar</Name>
+   <Value>2.8170</Value>
+</Valute>
+<Valute ID="788">
+   <CharCode>TND</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Tunisian Dinar</Name>
+   <Value>2.9996</Value>
+</Valute>
+<Valute ID="949">
+   <CharCode>TRY</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Turkish Lira</Name>
+   <Value>0.1822</Value>
+</Valute>
+<Valute ID="934">
+   <CharCode>TMT</CharCode>
+   <Nominal>1</Nominal>
+   <Name>New Turkmenistan Manat</Name>
+   <Value>2.6515</Value>
+</Valute>
+<Valute ID="860">
+   <CharCode>UZS</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Uzbekistan Sum</Name>
+   <Value>0.0766</Value>
+</Valute>
+<Valute ID="980">
+   <CharCode>UAH</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Ukrainian Grivna</Name>
+   <Value>0.2063</Value>
+</Valute>
+<Valute ID="512">
+   <CharCode>OMR</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Omani Rial</Name>
+   <Value>24.1368</Value>
+</Valute>
+<Valute ID="400">
+   <CharCode>JOD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Jordanian Dinar</Name>
+   <Value>13.0893</Value>
+</Valute>
+<Valute ID="608">
+   <CharCode>PHP</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Philippine Peso</Name>
+   <Value>1.4464</Value>
+</Valute>
+<Valute ID="356">
+   <CharCode>INR</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Indian Rupee</Name>
+   <Value>1.0021</Value>
+</Valute>
+<Valute ID="344">
+   <CharCode>HKD</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Hong Kong Dollar</Name>
+   <Value>1.1863</Value>
+</Valute>
+<Valute ID="203">
+   <CharCode>CZK</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Czech Koruna</Name>
+   <Value>4.1411</Value>
+</Valute>
+<Valute ID="152">
+   <CharCode>CLP</CharCode>
+   <Nominal>100</Nominal>
+   <Name>Chilean Peso</Name>
+   <Value>0.9023</Value>
+</Valute>
+<Valute ID="156">
+   <CharCode>CNY</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Chinese Yuan</Name>
+   <Value>1.3943</Value>
+</Valute>
+<Valute ID="392">
+   <CharCode>JPY</CharCode>
+   <Nominal>10</Nominal>
+   <Name>Japanese Yen</Name>
+   <Value>0.5796</Value>
+</Valute>
+<Valute ID="710">
+   <CharCode>ZAR</CharCode>
+   <Nominal>1</Nominal>
+   <Name>South African Rand</Name>
+   <Value>0.5351</Value>
+</Valute>
+<Valute ID="756">
+   <CharCode>CHF</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Swiss Frank</Name>
+   <Value>10.9167</Value>
+</Valute>
+<Valute ID="752">
+   <CharCode>SEK</CharCode>
+   <Nominal>1</Nominal>
+   <Name>Swedish Krona</Name>
+   <Value>0.9015</Value>
+</Valute>
+<Valute ID="364">
+   <CharCode>IRR</CharCode>
+   <Nominal>1000</Nominal>
+   <Name>Iranian Rial</Name>
+   <Value>0.0047</Value>
+</Valute>
+</ValCurs>

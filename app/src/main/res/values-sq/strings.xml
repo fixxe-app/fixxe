@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Sa kohë ruhet shuma e futur pasi del nga aplikacioni. Pastaj bëhet sërish 1.</string>
     <string name="version_label">Versioni %1$s</string>
     <string name="copied">U kopjua</string>
+    <string name="source_cb">Kursi i bankës qendrore</string>
+    <string name="cb_choose_title">Banka qendrore</string>
+    <string name="cb_search_hint">Shteti ose banka</string>
+    <string name="cb_rate_on">Kursi %1$s për %2$s</string>
+    <string name="cb_rate_old">⚠ Kursi %1$s për %2$s — nuk u arrit të merret një më i ri</string>
+    <string name="cb_not_listed">Nuk është në listën e %1$s</string>
+    <string name="cb_market_note">i tregut, jo %1$s</string>
+    <string name="cb_source">Burimi: %1$s</string>
+    <string name="offline_short">Jashtë linje</string>
+    <string name="cb_variant_mid">mesatar</string>
+    <string name="cb_variant_buying">blerje</string>
+    <string name="cb_info">Kursi zyrtar: %1$s, në fuqi më %2$s. Monedhat që nuk janë në listën e saj konvertohen me kursin e tregut, dhe kjo shihet në rresht.</string>
 </resources>

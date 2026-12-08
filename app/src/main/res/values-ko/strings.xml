@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">앱을 나간 후 입력한 금액을 유지하는 기간입니다. 그 후에는 다시 1이 됩니다.</string>
     <string name="version_label">버전 %1$s</string>
     <string name="copied">복사됨</string>
+    <string name="source_cb">중앙은행 환율</string>
+    <string name="cb_choose_title">중앙은행</string>
+    <string name="cb_search_hint">국가 또는 은행</string>
+    <string name="cb_rate_on">%1$s 환율(%2$s)</string>
+    <string name="cb_rate_old">⚠ %1$s 환율(%2$s) — 최신 환율을 불러오지 못했습니다</string>
+    <string name="cb_not_listed">%1$s 목록에 없음</string>
+    <string name="cb_market_note">시장 환율, %1$s 아님</string>
+    <string name="cb_source">출처: %1$s</string>
+    <string name="offline_short">오프라인</string>
+    <string name="cb_variant_mid">중간</string>
+    <string name="cb_variant_buying">매입</string>
+    <string name="cb_info">공식 환율: %1$s, %2$s 적용. 목록에 없는 통화는 시장 환율로 환산되며 해당 줄에 표시됩니다.</string>
 </resources>

@@ -12,6 +12,9 @@ description: 'FIXXE adalah konverter mata uang yang cepat dan rapi dengan kurs t
   • Lima sumber kurs dengan pergantian otomatis — Coinbase, FXRatesAPI, ExchangeRate-API, F.A., dan Frankfurter (ECB). Kurs langsung sama dengan kurs referensi yang Anda lihat di penelusuran web dan di situs mata uang besar. Jika satu penyedia tumbang, aplikasi otomatis beralih ke berikutnya dan menunjukkan dari mana angkanya berasal. Kebanyakan konverter bergantung pada satu API saja dan tidak menampilkan apa pun begitu API itu mati. Lebih suka satu sumber? Pilih di Pengaturan — sumber lain tetap menjadi cadangan.
 
 
+  • Kurs resmi bank sentral — pilih salah satu dari 70+ bank sentral di Pengaturan dan lihat kurs yang berlaku hari ini, lengkap dengan tanggalnya, persis seperti yang diumumkan bank: untuk pajak, bea cukai, faktur, dan denda. Mata uang yang tidak dikurskan bank dikonversi dengan kurs pasar dan ditandai dengan jelas.
+
+
   • Jalan tanpa koneksi — kurs terakhir tersimpan di perangkat, jadi aplikasi tetap menghitung tanpa jaringan. Dan kalau kurs itu sudah lebih dari sehari, aplikasi mengatakannya terus terang alih-alih berpura-pura masih baru.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE adalah konverter mata uang yang cepat dan rapi dengan kurs t
   Salah satu sumber kurs cadangan: Rates By Exchange Rate API.
 
   '
-whats_new: "Pencarian mata uang yang lebih cerdas: berdasarkan negara, dalam bahasa apa pun, berdasarkan simbol atau julukan — bahkan dengan salah ketik atau tata letak keyboard yang keliru."
+whats_new: "Baru: kurs resmi bank sentral. Pilih salah satu dari 70+ bank sentral di Pengaturan → Sumber kurs dan lihat kurs yang berlaku hari ini, persis seperti yang diumumkan bank."
 landing:
   credit_prefix: "Salah satu sumber kurs cadangan:"
   page_title: FIXXE — konverter mata uang

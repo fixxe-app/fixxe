@@ -1,0 +1,816 @@
+<?xml version="1.0" encoding="UTF-8"?><CBU_Curr name="CBU Currency XML by ISO 4217"> 
+			<CcyNtry ID="784">
+			<Ccy>AED</Ccy>
+            <CcyNm_RU>Дирхам ОАЭ</CcyNm_RU>
+            <CcyNm_UZ>BAA dirhami</CcyNm_UZ>
+            <CcyNm_UZC>БАА дирҳами</CcyNm_UZC>
+            <CcyNm_EN>UAE Dirham</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3295.02</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="971">
+			<Ccy>AFN</Ccy>
+            <CcyNm_RU>Афгани</CcyNm_RU>
+            <CcyNm_UZ>Afg‘oniston afg‘onisi</CcyNm_UZ>
+            <CcyNm_UZC>Афғонистон афғониси</CcyNm_UZC>
+            <CcyNm_EN>AF Afghani</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>181.19</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="051">
+			<Ccy>AMD</Ccy>
+            <CcyNm_RU>Армянский драм</CcyNm_RU>
+            <CcyNm_UZ>Armaniston drami</CcyNm_UZ>
+            <CcyNm_UZC>Арманистон драми</CcyNm_UZC>
+            <CcyNm_EN>Armenian Dram</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>33.70</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="032">
+			<Ccy>ARS</Ccy>
+            <CcyNm_RU>Аргентинское песо</CcyNm_RU>
+            <CcyNm_UZ>Argentina pesosi</CcyNm_UZ>
+            <CcyNm_UZC>Аргентина песоси</CcyNm_UZC>
+            <CcyNm_EN>Argentine Peso</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>7.46</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="036">
+			<Ccy>AUD</Ccy>
+            <CcyNm_RU>Австралийский доллар</CcyNm_RU>
+            <CcyNm_UZ>Avstraliya dollari</CcyNm_UZ>
+            <CcyNm_UZC>Австралия доллари</CcyNm_UZC>
+            <CcyNm_EN>Australian Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>7990.92</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="944">
+			<Ccy>AZN</Ccy>
+            <CcyNm_RU>Азербайджанский манат</CcyNm_RU>
+            <CcyNm_UZ>Ozarbayjon manati</CcyNm_UZ>
+            <CcyNm_UZC>Озарбайжон манати</CcyNm_UZC>
+            <CcyNm_EN>Azerbaijan Manat</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>7118.80</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="050">
+			<Ccy>BDT</Ccy>
+            <CcyNm_RU>Бангладешская така</CcyNm_RU>
+            <CcyNm_UZ>Bangladesh takasi</CcyNm_UZ>
+            <CcyNm_UZC>Бангладеш такаси</CcyNm_UZC>
+            <CcyNm_EN>Bangladesh Taka</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>96.80</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="048">
+			<Ccy>BHD</Ccy>
+            <CcyNm_RU>Бахрейнский динар</CcyNm_RU>
+            <CcyNm_UZ>Bahrayn dinori</CcyNm_UZ>
+            <CcyNm_UZC>Баҳрайн динори</CcyNm_UZC>
+            <CcyNm_EN>Bahraini Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>32092.18</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="096">
+			<Ccy>BND</Ccy>
+            <CcyNm_RU>Брунейский доллар</CcyNm_RU>
+            <CcyNm_UZ>Bruney dollari</CcyNm_UZ>
+            <CcyNm_UZC>Бруней доллари</CcyNm_UZC>
+            <CcyNm_EN>Brunei Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>9361.05</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="986">
+			<Ccy>BRL</Ccy>
+            <CcyNm_RU>Бразильский реал</CcyNm_RU>
+            <CcyNm_UZ>Braziliya reali</CcyNm_UZ>
+            <CcyNm_UZC>Бразилия реали</CcyNm_UZC>
+            <CcyNm_EN>Brazilian Real</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>2122.59</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="933">
+			<Ccy>BYN</Ccy>
+            <CcyNm_RU>Белорусский рубль</CcyNm_RU>
+            <CcyNm_UZ>Belorus rubli</CcyNm_UZ>
+            <CcyNm_UZC>Белорус рубли</CcyNm_UZC>
+            <CcyNm_EN>Belarusian Ruble</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3985.10</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="124">
+			<Ccy>CAD</Ccy>
+            <CcyNm_RU>Канадский доллар</CcyNm_RU>
+            <CcyNm_UZ>Kanada dollari</CcyNm_UZ>
+            <CcyNm_UZC>Канада доллари</CcyNm_UZC>
+            <CcyNm_EN>Canadian Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>8513.51</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="756">
+			<Ccy>CHF</Ccy>
+            <CcyNm_RU>Швейцарский франк</CcyNm_RU>
+            <CcyNm_UZ>Shveytsariya franki</CcyNm_UZ>
+            <CcyNm_UZC>Швейцария франки</CcyNm_UZC>
+            <CcyNm_EN>Swiss Franc</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>14217.53</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="156">
+			<Ccy>CNY</Ccy>
+            <CcyNm_RU>Юань ренминби</CcyNm_RU>
+            <CcyNm_UZ>Xitoy yuani</CcyNm_UZ>
+            <CcyNm_UZC>Хитой юани</CcyNm_UZC>
+            <CcyNm_EN>Yuan Renminbi</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1815.72</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="192">
+			<Ccy>CUP</Ccy>
+            <CcyNm_RU>Кубинское песо</CcyNm_RU>
+            <CcyNm_UZ>Kuba pesosi</CcyNm_UZ>
+            <CcyNm_UZC>Куба песоси</CcyNm_UZC>
+            <CcyNm_EN>Cuban Peso</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>504.25</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="203">
+			<Ccy>CZK</Ccy>
+            <CcyNm_RU>Чешская крона</CcyNm_RU>
+            <CcyNm_UZ>Chexiya kronasi</CcyNm_UZ>
+            <CcyNm_UZC>Чехия кронаси</CcyNm_UZC>
+            <CcyNm_EN>Czech Koruna</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>539.28</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="208">
+			<Ccy>DKK</Ccy>
+            <CcyNm_RU>Датская крона</CcyNm_RU>
+            <CcyNm_UZ>Daniya kronasi</CcyNm_UZ>
+            <CcyNm_UZC>Дания кронаси</CcyNm_UZC>
+            <CcyNm_EN>Danish Krone</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1760.13</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="012">
+			<Ccy>DZD</Ccy>
+            <CcyNm_RU>Алжирский динар</CcyNm_RU>
+            <CcyNm_UZ>Jazoir dinori</CcyNm_UZ>
+            <CcyNm_UZC>Жазоир динори</CcyNm_UZC>
+            <CcyNm_EN>Algerian Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>87.42</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="818">
+			<Ccy>EGP</Ccy>
+            <CcyNm_RU>Египетский фунт</CcyNm_RU>
+            <CcyNm_UZ>Misr funti</CcyNm_UZ>
+            <CcyNm_UZC>Миср фунти</CcyNm_UZC>
+            <CcyNm_EN>Egyptian Pound</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>223.84</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="978">
+			<Ccy>EUR</Ccy>
+            <CcyNm_RU>Евро</CcyNm_RU>
+            <CcyNm_UZ>EVRO</CcyNm_UZ>
+            <CcyNm_UZC>EВРО</CcyNm_UZC>
+            <CcyNm_EN>Euro</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>13153.62</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="826">
+			<Ccy>GBP</Ccy>
+            <CcyNm_RU>Фунт стерлингов</CcyNm_RU>
+            <CcyNm_UZ>Angliya funt sterlingi</CcyNm_UZ>
+            <CcyNm_UZC>Англия фунт стерлинги</CcyNm_UZC>
+            <CcyNm_EN>Pound Sterling</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>15732.55</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="981">
+			<Ccy>GEL</Ccy>
+            <CcyNm_RU>Грузинский лари</CcyNm_RU>
+            <CcyNm_UZ>Gruziya larisi</CcyNm_UZ>
+            <CcyNm_UZC>Грузия лариси</CcyNm_UZC>
+            <CcyNm_EN>Georgian Lari</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>4674.38</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="344">
+			<Ccy>HKD</Ccy>
+            <CcyNm_RU>Гонгконгский доллар</CcyNm_RU>
+            <CcyNm_UZ>Gongkong dollari</CcyNm_UZ>
+            <CcyNm_UZC>Гонгконг доллари</CcyNm_UZC>
+            <CcyNm_EN>Hong Kong Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1544.74</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="348">
+			<Ccy>HUF</Ccy>
+            <CcyNm_RU>Венгерский форинт</CcyNm_RU>
+            <CcyNm_UZ>Vengriya forinti</CcyNm_UZ>
+            <CcyNm_UZC>Венгрия форинти</CcyNm_UZC>
+            <CcyNm_EN>Hungarian Forint</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>35.62</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="360">
+			<Ccy>IDR</Ccy>
+            <CcyNm_RU>Рупия</CcyNm_RU>
+            <CcyNm_UZ>Indoneziya rupiyasi</CcyNm_UZ>
+            <CcyNm_UZC>Индонезия рупияси</CcyNm_UZC>
+            <CcyNm_EN>Rupiah</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>10</Nominal>
+            <Rate>6.58</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="376">
+			<Ccy>ILS</Ccy>
+            <CcyNm_RU>Новый израильский шекель</CcyNm_RU>
+            <CcyNm_UZ>Isroil shekeli</CcyNm_UZ>
+            <CcyNm_UZC>Исроил шекели</CcyNm_UZC>
+            <CcyNm_EN>New Israeli Sheqel</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3684.90</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="356">
+			<Ccy>INR</Ccy>
+            <CcyNm_RU>Индийская рупия</CcyNm_RU>
+            <CcyNm_UZ>Hindiston rupiyasi</CcyNm_UZ>
+            <CcyNm_UZC>Ҳиндистон рупияси</CcyNm_UZC>
+            <CcyNm_EN>Indian Rupee</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>130.51</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="368">
+			<Ccy>IQD</Ccy>
+            <CcyNm_RU>Иракский динар</CcyNm_RU>
+            <CcyNm_UZ>Iroq dinori</CcyNm_UZ>
+            <CcyNm_UZC>Ироқ динори</CcyNm_UZC>
+            <CcyNm_EN>Iraqi Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>7.98</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="364">
+			<Ccy>IRR</Ccy>
+            <CcyNm_RU>Иранский риал</CcyNm_RU>
+            <CcyNm_UZ>Eron riali</CcyNm_UZ>
+            <CcyNm_UZC>Эрон риали</CcyNm_UZC>
+            <CcyNm_EN>Iranian Rial</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>10</Nominal>
+            <Rate>0.06</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="352">
+			<Ccy>ISK</Ccy>
+            <CcyNm_RU>Исландская крона</CcyNm_RU>
+            <CcyNm_UZ>Islandiya kronasi</CcyNm_UZ>
+            <CcyNm_UZC>Исландия кронаси</CcyNm_UZC>
+            <CcyNm_EN>Iceland Krona</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>96.20</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="400">
+			<Ccy>JOD</Ccy>
+            <CcyNm_RU>Иорданский динар</CcyNm_RU>
+            <CcyNm_UZ>Iordaniya dinori</CcyNm_UZ>
+            <CcyNm_UZC>Иордания динори</CcyNm_UZC>
+            <CcyNm_EN>Jordanian Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>17069.06</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="392">
+			<Ccy>JPY</Ccy>
+            <CcyNm_RU>Иена</CcyNm_RU>
+            <CcyNm_UZ>Yaponiya iyenasi</CcyNm_UZ>
+            <CcyNm_UZC>Япония иенаси</CcyNm_UZC>
+            <CcyNm_EN>Japan Yen</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>75.46</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="417">
+			<Ccy>KGS</Ccy>
+            <CcyNm_RU>Киргизский сом</CcyNm_RU>
+            <CcyNm_UZ>Qirg‘iz somi</CcyNm_UZ>
+            <CcyNm_UZC>Қирғиз соми</CcyNm_UZC>
+            <CcyNm_EN>Kyrgyzstan Som</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>138.34</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="116">
+			<Ccy>KHR</Ccy>
+            <CcyNm_RU>Риель</CcyNm_RU>
+            <CcyNm_UZ>Kambodja riyeli</CcyNm_UZ>
+            <CcyNm_UZC>Камбоджа риели</CcyNm_UZC>
+            <CcyNm_EN>Riel</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>2.97</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="410">
+			<Ccy>KRW</Ccy>
+            <CcyNm_RU>Вона Республики Корея</CcyNm_RU>
+            <CcyNm_UZ>Koreya Respublikasi voni</CcyNm_UZ>
+            <CcyNm_UZC>Корея Республикаси вони</CcyNm_UZC>
+            <CcyNm_EN>The Korean Republic Won</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>9.22</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="414">
+			<Ccy>KWD</Ccy>
+            <CcyNm_RU>Кувейтский динар</CcyNm_RU>
+            <CcyNm_UZ>Quvayt dinori</CcyNm_UZ>
+            <CcyNm_UZC>Қувайт динори</CcyNm_UZC>
+            <CcyNm_EN>Kuwaiti Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>39101.65</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="398">
+			<Ccy>KZT</Ccy>
+            <CcyNm_RU>Казахстанский тенге</CcyNm_RU>
+            <CcyNm_UZ>Qozog‘iston tengesi</CcyNm_UZ>
+            <CcyNm_UZC>Қозоғистон тенгеси</CcyNm_UZC>
+            <CcyNm_EN>Kazakhstan Tenge</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>26.33</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="418">
+			<Ccy>LAK</Ccy>
+            <CcyNm_RU>Лаосский кип</CcyNm_RU>
+            <CcyNm_UZ>Laos kipisi</CcyNm_UZ>
+            <CcyNm_UZC>Лаос киписи</CcyNm_UZC>
+            <CcyNm_EN>Lao Kip</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>0.53</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="422">
+			<Ccy>LBP</Ccy>
+            <CcyNm_RU>Ливанский фунт</CcyNm_RU>
+            <CcyNm_UZ>Livan funti</CcyNm_UZ>
+            <CcyNm_UZC>Ливан фунти</CcyNm_UZC>
+            <CcyNm_EN>Lebanese Pound</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>0.14</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="434">
+			<Ccy>LYD</Ccy>
+            <CcyNm_RU>Ливийский динар</CcyNm_RU>
+            <CcyNm_UZ>Liviya dinori</CcyNm_UZ>
+            <CcyNm_UZC>Ливия динори</CcyNm_UZC>
+            <CcyNm_EN>Libyan Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1860.12</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="504">
+			<Ccy>MAD</Ccy>
+            <CcyNm_RU>Марокканский дирхам</CcyNm_RU>
+            <CcyNm_UZ>Marokash dirhami</CcyNm_UZ>
+            <CcyNm_UZC>Марокаш дирҳами</CcyNm_UZC>
+            <CcyNm_EN>Moroccan Dirham</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1192.83</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="498">
+			<Ccy>MDL</Ccy>
+            <CcyNm_RU>Молдавский лей</CcyNm_RU>
+            <CcyNm_UZ>Moldaviya leyi</CcyNm_UZ>
+            <CcyNm_UZC>Молдавия лейи</CcyNm_UZC>
+            <CcyNm_EN>Moldovan Leu</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>650.29</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="104">
+			<Ccy>MMK</Ccy>
+            <CcyNm_RU>Мьянманский кьят</CcyNm_RU>
+            <CcyNm_UZ>Myanma kyati</CcyNm_UZ>
+            <CcyNm_UZC>Мьянма кьяти</CcyNm_UZC>
+            <CcyNm_EN>Kyat</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>5.76</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="496">
+			<Ccy>MNT</Ccy>
+            <CcyNm_RU>Монгольский тугpик</CcyNm_RU>
+            <CcyNm_UZ>Mongoliya tugriki</CcyNm_UZ>
+            <CcyNm_UZC>Монголия тугрики</CcyNm_UZC>
+            <CcyNm_EN>Tugrik</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3.35</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="484">
+			<Ccy>MXN</Ccy>
+            <CcyNm_RU>Мексиканское песо</CcyNm_RU>
+            <CcyNm_UZ>Meksika pesosi</CcyNm_UZ>
+            <CcyNm_UZC>Мексика песоси</CcyNm_UZC>
+            <CcyNm_EN>Mexican Peso</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>611.57</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="458">
+			<Ccy>MYR</Ccy>
+            <CcyNm_RU>Малайзийский ринггит</CcyNm_RU>
+            <CcyNm_UZ>Malayziya ringgiti</CcyNm_UZ>
+            <CcyNm_UZC>Малайзия ринггити</CcyNm_UZC>
+            <CcyNm_EN>Malaysian Ringgit</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>2907.03</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="578">
+			<Ccy>NOK</Ccy>
+            <CcyNm_RU>Норвежская крона</CcyNm_RU>
+            <CcyNm_UZ>Norvegiya kronasi</CcyNm_UZ>
+            <CcyNm_UZC>Норвегия кронаси</CcyNm_UZC>
+            <CcyNm_EN>Norwegian Krone</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1225.68</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="554">
+			<Ccy>NZD</Ccy>
+            <CcyNm_RU>Новозеландский доллар</CcyNm_RU>
+            <CcyNm_UZ>Yangi Zelandiya dollari</CcyNm_UZ>
+            <CcyNm_UZC>Янги Зеландия доллари</CcyNm_UZC>
+            <CcyNm_EN>New Zealand Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>6539.90</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="512">
+			<Ccy>OMR</Ccy>
+            <CcyNm_RU>Оманский риал</CcyNm_RU>
+            <CcyNm_UZ>Ummon riali</CcyNm_UZ>
+            <CcyNm_UZC>Уммон риали</CcyNm_UZC>
+            <CcyNm_EN>Rial Omani</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>31433.66</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="608">
+			<Ccy>PHP</Ccy>
+            <CcyNm_RU>Филиппинское песо</CcyNm_RU>
+            <CcyNm_UZ>Filippin pesosi</CcyNm_UZ>
+            <CcyNm_UZC>Филиппин песоси</CcyNm_UZC>
+            <CcyNm_EN>Philippine Piso</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>188.53</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="586">
+			<Ccy>PKR</Ccy>
+            <CcyNm_RU>Пакистанская рупия</CcyNm_RU>
+            <CcyNm_UZ>Pokiston rupiyasi</CcyNm_UZ>
+            <CcyNm_UZC>Покистон рупияси</CcyNm_UZC>
+            <CcyNm_EN>Pakistan Rupee</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>43.81</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="985">
+			<Ccy>PLN</Ccy>
+            <CcyNm_RU>Злотый</CcyNm_RU>
+            <CcyNm_UZ>Polsha zlotiysi</CcyNm_UZ>
+            <CcyNm_UZC>Польша злотийси</CcyNm_UZC>
+            <CcyNm_EN>Polish Zloty</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>2967.40</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="634">
+			<Ccy>QAR</Ccy>
+            <CcyNm_RU>Катарский риал</CcyNm_RU>
+            <CcyNm_UZ>Qatar riali</CcyNm_UZ>
+            <CcyNm_UZC>Қатар риали</CcyNm_UZC>
+            <CcyNm_EN>Qatari Rial</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3319.24</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="946">
+			<Ccy>RON</Ccy>
+            <CcyNm_RU>Румынский лей</CcyNm_RU>
+            <CcyNm_UZ>Ruminiya leyi</CcyNm_UZ>
+            <CcyNm_UZC>Руминия лейи</CcyNm_UZC>
+            <CcyNm_EN>Romanian Leu</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>2459.50</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="941">
+			<Ccy>RSD</Ccy>
+            <CcyNm_RU>Сербский динар</CcyNm_RU>
+            <CcyNm_UZ>Serbiya dinori</CcyNm_UZ>
+            <CcyNm_UZC>Сербия динори</CcyNm_UZC>
+            <CcyNm_EN>Serbian Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>111.82</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="643">
+			<Ccy>RUB</Ccy>
+            <CcyNm_RU>Российский рубль</CcyNm_RU>
+            <CcyNm_UZ>Rossiya rubli</CcyNm_UZ>
+            <CcyNm_UZC>Россия рубли</CcyNm_UZC>
+            <CcyNm_EN>Russian Ruble</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>145.69</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="682">
+			<Ccy>SAR</Ccy>
+            <CcyNm_RU>Саудовский риял</CcyNm_RU>
+            <CcyNm_UZ>Saudiya Arabistoni riali</CcyNm_UZ>
+            <CcyNm_UZC>Саудия Арабистони риали</CcyNm_UZC>
+            <CcyNm_EN>Saudi Riyal</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3223.92</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="938">
+			<Ccy>SDG</Ccy>
+            <CcyNm_RU>Суданский фунт</CcyNm_RU>
+            <CcyNm_UZ>Sudan funti</CcyNm_UZ>
+            <CcyNm_UZC>Судан фунти</CcyNm_UZC>
+            <CcyNm_EN>Sudanese Pound</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>20.16</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="752">
+			<Ccy>SEK</Ccy>
+            <CcyNm_RU>Шведская крона</CcyNm_RU>
+            <CcyNm_UZ>Shvetsiya kronasi</CcyNm_UZ>
+            <CcyNm_UZC>Швеция кронаси</CcyNm_UZC>
+            <CcyNm_EN>Swedish Krona</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1173.49</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="702">
+			<Ccy>SGD</Ccy>
+            <CcyNm_RU>Сингапурский доллар</CcyNm_RU>
+            <CcyNm_UZ>Singapur dollari</CcyNm_UZ>
+            <CcyNm_UZC>Сингапур доллари</CcyNm_UZC>
+            <CcyNm_EN>Singapore Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>9361.05</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="760">
+			<Ccy>SYP</Ccy>
+            <CcyNm_RU>Сирийский фунт</CcyNm_RU>
+            <CcyNm_UZ>Suriya funti</CcyNm_UZ>
+            <CcyNm_UZC>Сурия фунти</CcyNm_UZC>
+            <CcyNm_EN>Syrian Pound</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>99.18</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="764">
+			<Ccy>THB</Ccy>
+            <CcyNm_RU>Бат</CcyNm_RU>
+            <CcyNm_UZ>Tailand bati</CcyNm_UZ>
+            <CcyNm_UZC>Таиланд бати</CcyNm_UZC>
+            <CcyNm_EN>Baht</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>357.68</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="972">
+			<Ccy>TJS</Ccy>
+            <CcyNm_RU>Сомони</CcyNm_RU>
+            <CcyNm_UZ>Tojikiston somonisi</CcyNm_UZ>
+            <CcyNm_UZC>Тожикистон сомониси</CcyNm_UZC>
+            <CcyNm_EN>Tajikistan Somoni</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>1304.79</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="934">
+			<Ccy>TMT</Ccy>
+            <CcyNm_RU>Новый туркменский манат</CcyNm_RU>
+            <CcyNm_UZ>Turkmaniston manati</CcyNm_UZ>
+            <CcyNm_UZC>Туркманистон манати</CcyNm_UZC>
+            <CcyNm_EN>Turkmenistan New Manat</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3457.70</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="788">
+			<Ccy>TND</Ccy>
+            <CcyNm_RU>Тунисский динар</CcyNm_RU>
+            <CcyNm_UZ>Tunis dinori</CcyNm_UZ>
+            <CcyNm_UZC>Тунис динори</CcyNm_UZC>
+            <CcyNm_EN>Tunisian Dinar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>3914.72</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="949">
+			<Ccy>TRY</Ccy>
+            <CcyNm_RU>Турецкая лира</CcyNm_RU>
+            <CcyNm_UZ>Turkiya lirasi</CcyNm_UZ>
+            <CcyNm_UZC>Туркия лираси</CcyNm_UZC>
+            <CcyNm_EN>Turkish Lira</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>237.19</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="980">
+			<Ccy>UAH</Ccy>
+            <CcyNm_RU>Гривна</CcyNm_RU>
+            <CcyNm_UZ>Ukraina grivnasi</CcyNm_UZ>
+            <CcyNm_UZC>Украина гривнаси</CcyNm_UZC>
+            <CcyNm_EN>Ukrainian Hryvnia</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>268.82</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="840">
+			<Ccy>USD</Ccy>
+            <CcyNm_RU>Доллар США</CcyNm_RU>
+            <CcyNm_UZ>AQSH dollari</CcyNm_UZ>
+            <CcyNm_UZC>АҚШ доллари</CcyNm_UZC>
+            <CcyNm_EN>US Dollar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>12101.96</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="858">
+			<Ccy>UYU</Ccy>
+            <CcyNm_RU>Уругвайское песо</CcyNm_RU>
+            <CcyNm_UZ>Urugvay pesosi</CcyNm_UZ>
+            <CcyNm_UZC>Уругвай песоси</CcyNm_UZC>
+            <CcyNm_EN>Peso Uruguayo</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>294.27</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="928">
+			<Ccy>VES</Ccy>
+            <CcyNm_RU>Венесуэльский боливар</CcyNm_RU>
+            <CcyNm_UZ>Venesuela bolivari</CcyNm_UZ>
+            <CcyNm_UZC>Венесуэла боливари</CcyNm_UZC>
+            <CcyNm_EN>Bolívar</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>12.94</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="704">
+			<Ccy>VND</Ccy>
+            <CcyNm_RU>Донг</CcyNm_RU>
+            <CcyNm_UZ>Vetnam dongi</CcyNm_UZ>
+            <CcyNm_UZC>Вьетнам донги</CcyNm_UZC>
+            <CcyNm_EN>Dong</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>10</Nominal>
+            <Rate>4.64</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="960">
+			<Ccy>XDR</Ccy>
+            <CcyNm_RU>СДР</CcyNm_RU>
+            <CcyNm_UZ>SDR</CcyNm_UZ>
+            <CcyNm_UZC>СДР</CcyNm_UZC>
+            <CcyNm_EN>SDR</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>16157.17</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="886">
+			<Ccy>YER</Ccy>
+            <CcyNm_RU>Йеменский риал</CcyNm_RU>
+            <CcyNm_UZ>Yaman riali</CcyNm_UZ>
+            <CcyNm_UZC>Яман риали</CcyNm_UZC>
+            <CcyNm_EN>Yemeni Rial</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>51.16</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+			<CcyNtry ID="710">
+			<Ccy>ZAR</Ccy>
+            <CcyNm_RU>Рэнд</CcyNm_RU>
+            <CcyNm_UZ>Janubiy Afrika randi</CcyNm_UZ>
+            <CcyNm_UZC>Жанубий Африка ранди</CcyNm_UZC>
+            <CcyNm_EN>Rand</CcyNm_EN>
+            <CcyMnrUnts>2</CcyMnrUnts>
+            <Nominal>1</Nominal>
+            <Rate>696.99</Rate>
+            <date>08.12.2026</date>
+		</CcyNtry>
+	</CBU_Curr>

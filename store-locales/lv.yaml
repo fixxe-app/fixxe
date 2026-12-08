@@ -12,6 +12,9 @@ description: 'FIXXE ir ātrs un pārskatāms valūtas konvertors ar reāllaika v
   • Pieci kursu avoti ar automātisku pāreju — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. un Frankfurter (ECB). Tiešsaistes kursi sakrīt ar atsauces kursiem, ko redzat tīmekļa meklēšanā un lielākajās valūtu vietnēs. Ja kāds avots nestrādā, lietotne automātiski pāriet uz nākamo un parāda, no kurienes skaitļi nāk. Vairums konvertoru balstās uz vienu vienīgu saskarni un, tai krītot, vienkārši nerāda neko. Dodat priekšroku vienam avotam? Izvēlieties to iestatījumos — pārējie paliek rezervē.
 
 
+  • Centrālo banku oficiālie kursi — iestatījumos izvēlieties vienu no 70+ centrālajām bankām un redziet šodien spēkā esošo kursu ar datumu tieši tā, kā to publicē banka: nodokļiem, muitai, rēķiniem un sodiem. Valūtas, kuras banka nekotē, pārrēķina pēc tirgus kursa un skaidri atzīmē.
+
+
   • Darbojas bezsaistē — pēdējie kursi paliek ierīcē, tāpēc lietotne rēķina arī bez savienojuma. Un, ja šie kursi ir vecāki par diennakti, tā to pasaka tieši, nevis izliekas, ka tie ir svaigi.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE ir ātrs un pārskatāms valūtas konvertors ar reāllaika v
   Viens no rezerves kursu avotiem: Rates By Exchange Rate API.
 
   '
-whats_new: "Gudrāka valūtu meklēšana: pēc valsts, jebkurā valodā, pēc simbola vai iesaukas — pat ar drukas kļūdu vai nepareizu tastatūras izkārtojumu."
+whats_new: "Jaunums: centrālo banku oficiālie kursi. Izvēlieties vienu no 70+ centrālajām bankām sadaļā Iestatījumi → Kursu avots un redziet šodien spēkā esošo kursu tieši tā, kā to publicē banka."
 landing:
   credit_prefix: "Viens no rezerves kursu avotiem:"
   page_title: FIXXE — valūtas konvertors

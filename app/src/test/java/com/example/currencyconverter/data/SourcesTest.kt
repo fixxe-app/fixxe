@@ -25,6 +25,12 @@ class SourcesTest {
         CurrencyRepository { url -> asked.add(url); answer(url) }
     private fun askedList(): MutableList<String> = Collections.synchronizedList(mutableListOf())
 
+    @Test fun frankfurterV2_isParsed() {
+        val r = CurrencyRepository.frankfurterV2("""[{"date":"2026-12-07","base":"EUR","quote":"USD","rate":1.0865},""" +
+            """{"date":"2026-12-07","base":"EUR","quote":"JPY","rate":174.2}]""")
+        assertEquals(mapOf("EUR" to 1.0, "USD" to 1.0865, "JPY" to 174.2), r)
+    }
+
     @Test fun liveSources_ratesComeAsStrings() {
         assertEquals(
             mapOf("EUR" to 1.0, "RSD" to 117.6, "NUM" to 3.5),

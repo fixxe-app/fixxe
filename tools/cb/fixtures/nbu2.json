@@ -1,0 +1,137 @@
+[
+{ 
+"exchangedate":"08.12.2026","r030":12,"cc":"DZD","txt":"Алжирський динар","enname":"Algerian Dinar","rate":3.2511,"units":10,"rate_per_unit":0.32511,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":36,"cc":"AUD","txt":"Австралійський долар","enname":"Australian Dollar","rate":29.7245,"units":1,"rate_per_unit":29.7245,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":50,"cc":"BDT","txt":"Така","enname":"Taka","rate":3.6016,"units":10,"rate_per_unit":0.36016,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":124,"cc":"CAD","txt":"Канадський долар","enname":"Canadian Dollar","rate":31.6852,"units":1,"rate_per_unit":31.6852,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":156,"cc":"CNY","txt":"Юань Женьміньбі","enname":"Yuan Renminbi ","rate":6.7559,"units":1,"rate_per_unit":6.7559,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":203,"cc":"CZK","txt":"Чеська крона","enname":"Czech Koruna","rate":2.0048,"units":1,"rate_per_unit":2.0048,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":208,"cc":"DKK","txt":"Данська крона","enname":"Danish Krone","rate":6.5448,"units":1,"rate_per_unit":6.5448,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":344,"cc":"HKD","txt":"Гонконгівський долар","enname":"Hong Kong Dollar","rate":5.7485,"units":1,"rate_per_unit":5.7485,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":348,"cc":"HUF","txt":"Форинт","enname":"Forint","rate":13.2508,"units":100,"rate_per_unit":0.132508,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":356,"cc":"INR","txt":"Індійська рупія","enname":"Indian Rupee","rate":4.855,"units":10,"rate_per_unit":0.4855,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":360,"cc":"IDR","txt":"Рупія","enname":"Rupiah","rate":2.4478,"units":1000,"rate_per_unit":0.0024478,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":376,"cc":"ILS","txt":"Новий ізраїльський шекель","enname":"New Israeli Sheqel","rate":13.729,"units":1,"rate_per_unit":13.729,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":392,"cc":"JPY","txt":"Єна","enname":"Yen","rate":2.8071,"units":10,"rate_per_unit":0.28071,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":398,"cc":"KZT","txt":"Теньге","enname":"Tenge","rate":9.81,"units":100,"rate_per_unit":0.0981,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":410,"cc":"KRW","txt":"Вона","enname":"Won","rate":3.4321,"units":100,"rate_per_unit":0.034321,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":422,"cc":"LBP","txt":"Ліванський фунт","enname":"Lebanese Pound","rate":0.0503,"units":100,"rate_per_unit":0.000503,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":458,"cc":"MYR","txt":"Малайзійський ринггіт","enname":"Malaysian Ringgit","rate":10.8195,"units":1,"rate_per_unit":10.8195,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":484,"cc":"MXN","txt":"Мексиканське песо","enname":"Mexican Peso","rate":2.2757,"units":1,"rate_per_unit":2.2757,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":498,"cc":"MDL","txt":"Молдовський лей","enname":"Moldovan Leu","rate":2.4257,"units":1,"rate_per_unit":2.4257,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":554,"cc":"NZD","txt":"Новозеландський долар","enname":"New Zealand Dollar","rate":24.3257,"units":1,"rate_per_unit":24.3257,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":578,"cc":"NOK","txt":"Норвезька крона","enname":"Norwegian Krone","rate":4.56,"units":1,"rate_per_unit":4.56,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":682,"cc":"SAR","txt":"Саудівський ріял","enname":"Saudi Riyal","rate":11.9966,"units":1,"rate_per_unit":11.9966,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":702,"cc":"SGD","txt":"Сінгапурський долар","enname":"Singapore Dollar","rate":34.8289,"units":1,"rate_per_unit":34.8289,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":704,"cc":"VND","txt":"Донг","enname":"Dong","rate":1.7302,"units":1000,"rate_per_unit":0.0017302,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":710,"cc":"ZAR","txt":"Ренд","enname":"Rand","rate":2.5926,"units":1,"rate_per_unit":2.5926,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":752,"cc":"SEK","txt":"Шведська крона","enname":"Swedish Krona","rate":4.362,"units":1,"rate_per_unit":4.362,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":756,"cc":"CHF","txt":"Швейцарський франк","enname":"Swiss Franc","rate":52.8908,"units":1,"rate_per_unit":52.8908,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":764,"cc":"THB","txt":"Бат","enname":"Baht","rate":13.311,"units":10,"rate_per_unit":1.3311,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":784,"cc":"AED","txt":"Дирхам ОАЕ","enname":"UAE Dirham","rate":12.2611,"units":1,"rate_per_unit":12.2611,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":788,"cc":"TND","txt":"Туніський динар","enname":"Tunisian Dinar","rate":14.5846,"units":1,"rate_per_unit":14.5846,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":818,"cc":"EGP","txt":"Єгипетський фунт","enname":"Egyptian Pound","rate":0.8343,"units":1,"rate_per_unit":0.8343,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":826,"cc":"GBP","txt":"Фунт стерлінгів","enname":"Pound Sterling","rate":58.5517,"units":1,"rate_per_unit":58.5517,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":840,"cc":"USD","txt":"Долар США","enname":"US Dollar","rate":45.035,"units":1,"rate_per_unit":45.035,"group":"1","calcdate":"07.12.2026","special":"N"
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":941,"cc":"RSD","txt":"Сербський динар","enname":"Serbian Dinar","rate":4.1568,"units":10,"rate_per_unit":0.41568,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":944,"cc":"AZN","txt":"Азербайджанський манат","enname":"Azerbaijan Manat","rate":26.4849,"units":1,"rate_per_unit":26.4849,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":946,"cc":"RON","txt":"Румунський лей","enname":"Romanian Leu","rate":9.1449,"units":1,"rate_per_unit":9.1449,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":949,"cc":"TRY","txt":"Турецька ліра","enname":"Turkish Lira","rate":0.8827,"units":1,"rate_per_unit":0.8827,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":960,"cc":"XDR","txt":"СПЗ (спеціальні права запозичення)","enname":"SDR (Special Drawing Right)","rate":60.2568,"units":1,"rate_per_unit":60.2568,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":978,"cc":"EUR","txt":"Євро","enname":"Euro","rate":48.9118,"units":1,"rate_per_unit":48.9118,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":981,"cc":"GEL","txt":"Ларі","enname":"Lari","rate":17.3901,"units":1,"rate_per_unit":17.3901,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":985,"cc":"PLN","txt":"Злотий","enname":"Zloty","rate":11.0231,"units":1,"rate_per_unit":11.0231,"group":"1","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":959,"cc":"XAU","txt":"Золото","enname":"Gold","rate":170008.16,"units":1,"rate_per_unit":170008.16,"group":"3","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":961,"cc":"XAG","txt":"Срібло","enname":"Silver","rate":2059.22,"units":1,"rate_per_unit":2059.22,"group":"3","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":962,"cc":"XPT","txt":"Платина","enname":"Platinum","rate":62458.32,"units":1,"rate_per_unit":62458.32,"group":"3","calcdate":"07.12.2026","special":null
+ }
+,{ 
+"exchangedate":"08.12.2026","r030":964,"cc":"XPD","txt":"Паладій","enname":"Palladium","rate":43860.46,"units":1,"rate_per_unit":43860.46,"group":"3","calcdate":"07.12.2026","special":null
+ }
+]

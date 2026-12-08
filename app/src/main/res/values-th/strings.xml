@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">ระยะเวลาที่เก็บจำนวนเงินที่ป้อนไว้หลังออกจากแอป จากนั้นจะกลับเป็น 1</string>
     <string name="version_label">เวอร์ชัน %1$s</string>
     <string name="copied">คัดลอกแล้ว</string>
+    <string name="source_cb">อัตราธนาคารกลาง</string>
+    <string name="cb_choose_title">ธนาคารกลาง</string>
+    <string name="cb_search_hint">ประเทศหรือธนาคาร</string>
+    <string name="cb_rate_on">อัตรา %1$s วันที่ %2$s</string>
+    <string name="cb_rate_old">⚠ อัตรา %1$s วันที่ %2$s — โหลดอัตราที่ใหม่กว่าไม่ได้</string>
+    <string name="cb_not_listed">ไม่มีในรายการของ %1$s</string>
+    <string name="cb_market_note">อัตราตลาด ไม่ใช่ %1$s</string>
+    <string name="cb_source">ที่มา: %1$s</string>
+    <string name="offline_short">ออฟไลน์</string>
+    <string name="cb_variant_mid">กลาง</string>
+    <string name="cb_variant_buying">ซื้อ</string>
+    <string name="cb_info">อัตราทางการ: %1$s มีผลวันที่ %2$s สกุลเงินที่ไม่มีในรายการจะคำนวณด้วยอัตราตลาด และระบุไว้ในแถว</string>
 </resources>

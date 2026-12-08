@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">アプリを離れた後、入力した金額を保持する期間です。その後は1に戻ります。</string>
     <string name="version_label">バージョン %1$s</string>
     <string name="copied">コピーしました</string>
+    <string name="source_cb">中央銀行レート</string>
+    <string name="cb_choose_title">中央銀行</string>
+    <string name="cb_search_hint">国または銀行</string>
+    <string name="cb_rate_on">%1$sレート（%2$s）</string>
+    <string name="cb_rate_old">⚠ %1$sレート（%2$s）— 新しいレートを取得できませんでした</string>
+    <string name="cb_not_listed">%1$sの一覧にありません</string>
+    <string name="cb_market_note">市場レート、%1$sではない</string>
+    <string name="cb_source">出典: %1$s</string>
+    <string name="offline_short">オフライン</string>
+    <string name="cb_variant_mid">仲値</string>
+    <string name="cb_variant_buying">買値</string>
+    <string name="cb_info">公式レート: %1$s、%2$s適用。一覧にない通貨は市場レートで換算され、その旨が行に表示されます。</string>
 </resources>

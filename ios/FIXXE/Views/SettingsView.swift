@@ -13,7 +13,10 @@ struct SettingsView: View {
     private var groupingOptions: [String] { ["group_none", "group_space", "group_comma"].map { L10n.t($0) } }
     private var memoryOptions: [String] { AmountMemory.labelKeys.map { L10n.t($0) } }
     private var sourceLabel: String {
-        vm.sourceMode == 0 ? L10n.t("source_auto")
+        if vm.sourceMode == ConverterViewModel.cbMode {
+            return L10n.t("source_cb") + (vm.cbBank.map { " · " + ConverterViewModel.cbShort($0) } ?? "")
+        }
+        return vm.sourceMode == 0 ? L10n.t("source_auto")
             : RatesService.sources.indices.contains(vm.sourceMode - 1) ? RatesService.sources[vm.sourceMode - 1].title : L10n.t("source_auto")
     }
     private var languageLabel: String {
@@ -61,6 +64,13 @@ struct SettingsView: View {
                                    idPrefix: "memory", footer: L10n.t("amount_memory_hint")) { vm.amountMemory = $0 }
                     }
                     row("set-source", L10n.t("source_title"), sourceLabel) { SourcePage(vm: vm) }
+                    // у курса ЦБ — мелко, чей это курс
+                    if vm.sourceMode == ConverterViewModel.cbMode, let b = vm.cbBank {
+                        Text(L10n.t("cb_source", b.name))
+                            .font(.caption2).foregroundColor(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .accessibilityIdentifier("set-cb-source")
+                    }
                     row("set-language", L10n.t("language_title"), languageLabel) { LanguagePage(vm: vm) }
                 }
                 Section {
@@ -195,8 +205,65 @@ struct SourcePage: View {
                     }
                 }
             }
+            // последний пункт — курс центробанка, дальше выбор банка
+            NavigationLink(destination: CbPickerPage(vm: vm, done: { dismiss() })) {
+                HStack {
+                    Text(L10n.t("source_cb")).foregroundColor(.primary)
+                    Spacer()
+                    if vm.sourceMode == ConverterViewModel.cbMode { Image(systemName: "checkmark").foregroundColor(.brandBlue) }
+                }
+            }
+            .accessibilityIdentifier("source-cb")
         }
         .navigationTitle(L10n.t("source_title"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Выбор центробанка: страна на языке приложения, банк, поиск по обоим
+struct CbPickerPage: View {
+    @ObservedObject var vm: ConverterViewModel
+    var done: () -> Void
+    @State private var query = ""
+    private var loc: Locale { Locale(identifier: L10n.resolved()) }
+    private func country(_ b: CbRates.Bank) -> String { loc.localizedString(forRegionCode: b.country) ?? b.name }
+    private var banks: [CbRates.Bank] {
+        let all = ConverterViewModel.cbBanks.sorted {
+            let a = country($0), b = country($1)
+            return a != b ? a.compare(b, locale: loc) == .orderedAscending : ($0.variant != "buying" && $1.variant == "buying")
+        }
+        let q = query.trimmingCharacters(in: .whitespaces).lowercased()
+        return q.isEmpty ? all : all.filter { b in [country(b), b.short, b.name, b.cur, b.country].contains { $0.lowercased().contains(q) } }
+    }
+    var body: some View {
+        let sel = vm.cbBank?.id
+        ScrollViewReader { proxy in
+            List {
+                TextField(L10n.t("cb_search_hint"), text: $query)
+                    .disableAutocorrection(true)
+                    .accessibilityIdentifier("cb-search")
+                ForEach(banks, id: \.id) { b in
+                    Button {
+                        vm.selectCbBank(b.id)
+                        done()
+                    } label: {
+                        HStack(spacing: 10) {
+                            Text(CurrencyData.flag(b.cur))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(country(b)).foregroundColor(b.id == sel ? .brandBlue : .primary)
+                                Text("\(ConverterViewModel.cbShort(b)) · \(b.cur)").font(.caption).foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            if b.id == sel { Image(systemName: "checkmark").foregroundColor(.brandBlue) }
+                        }
+                    }
+                    .id(b.id)
+                    .accessibilityIdentifier("cb-" + b.id)
+                }
+            }
+            .onAppear { if let s = sel { proxy.scrollTo(s, anchor: .center) } }   // выбранный банк сразу на виду
+        }
+        .navigationTitle(L10n.t("cb_choose_title"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -239,6 +306,8 @@ struct SourceInfoView: View {
     @Environment(\.dismiss) private var dismiss
     /// «+1.5%», если включена поправка: справка тогда начинается с предупреждения
     var adjustLabel: String? = nil
+    /// Курс центробанка: свой текст вместо рассказа о рыночных источниках
+    var cbText: String? = nil
     var onChangeAdjust: (() -> Void)? = nil
 
     var body: some View {
@@ -263,12 +332,14 @@ struct SourceInfoView: View {
                         .background(Color.adjustedBg)
                         .cornerRadius(10)
                     }
-                    Text(L10n.t("source_info_message"))
+                    Text(cbText ?? L10n.t("source_info_message"))
                         .font(.callout)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     // ссылка-атрибуция ExchangeRate-API (требование лицензии)
-                    Link(L10n.t("attribution"), destination: URL(string: "https://www.exchangerate-api.com")!)
-                        .font(.footnote)
+                    if cbText == nil {
+                        Link(L10n.t("attribution"), destination: URL(string: "https://www.exchangerate-api.com")!)
+                            .font(.footnote)
+                    }
                 }
                 .padding()
             }

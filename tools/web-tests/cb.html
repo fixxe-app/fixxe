@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  Курс центробанка (web/cb.js) на общих проверках tools/cb/cases.json — тех же,
+  что гоняют Android и iOS: разбор ответов, даты в поясе банка, адреса, цепочка
+  «два источника — сервер». Открывается безголовым Chrome из tools/smoke-web.sh.
+-->
+<meta charset="utf-8">
+<title>cb</title>
+<script src="/web/cb.js"></script>
+<pre id="result">RUNNING</pre>
+<script>
+(async () => {
+  const out = document.getElementById('result');
+  const bad = [];
+  try {
+    const [cases, cat] = await Promise.all(['/tools/cb/cases.json', '/tools/cb/banks.json'].map(u => fetch(u).then(r => r.json())));
+    const C = FxCb, bank = id => cat.banks.find(b => b.id === id);
+    const spec = (b, s) => [...bank(b).src, ...(bank(b).srv || [])].find(x => x.id === s);
+    const raw = {};
+    const text = async (f, enc) => {
+      raw[f] = raw[f] || await fetch('/tools/cb/fixtures/' + f).then(r => r.arrayBuffer());
+      return new TextDecoder(enc || 'utf-8').decode(raw[f]);
+    };
+    for (const c of cases.extract) {
+      const sp = spec(c.bank, c.src), l = C.extract(sp, await text(c.file, sp.enc)), w = `${c.bank}/${c.src}`;
+      if (l.date !== c.date) bad.push(`${w}: дата ${l.date}, ждали ${c.date}`);
+      if (Object.keys(l.rates).length !== c.count) bad.push(`${w}: валют ${Object.keys(l.rates).length}, ждали ${c.count}`);
+      for (const [code, v] of Object.entries(c.check)) {
+        const got = C.localPerOne(l, bank(c.bank).cur, code);
+        if (!(Math.abs(got / v - 1) < 1e-12)) bad.push(`${w} ${code}: ${got} ≠ ${v}`);
+      }
+    }
+    for (const c of cases.dates) {
+      const b = bank(c.bank), now = new Date(c.now);
+      if (C.zoned(now, b.tz).date !== c.today) bad.push(`${c.bank} ${c.now}: сегодня ${C.zoned(now, b.tz).date}, ждали ${c.today}`);
+      if (C.expectedMin(b, now) !== c.expectedMin) bad.push(`${c.bank} ${c.now}: не раньше ${C.expectedMin(b, now)}, ждали ${c.expectedMin}`);
+    }
+    for (const c of cases.urls) {
+      const u = C.fillUrl(spec(c.bank, c.src).url, bank(c.bank), new Date(c.now));
+      if (u !== c.url) bad.push(`адрес ${c.bank}: ${u}`);
+    }
+    for (const c of cases.load) {
+      let got;
+      try {
+        const l = await C.load(bank(c.bank), 'app', async (url, s) => { const f = c.responses[url]; if (!f) throw 0; return text(f, s && s.enc); },
+          async () => { if (!c.server) throw 0; return JSON.parse(await text(c.server)); }, new Date(c.now));
+        got = { date: l.date, src: l.src, current: l.current };
+      } catch (e) { got = { error: true }; }
+      if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push(`цепочка «${c.name}»: ${JSON.stringify(got)}`);
+    }
+    out.textContent = bad.length ? 'FAIL\n' + bad.join('\n') : 'PASS';
+  } catch (e) { out.textContent = 'FAIL\n' + (e.stack || e.message); }
+})();
+</script>

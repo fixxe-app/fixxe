@@ -12,6 +12,9 @@ description: 'FIXXE to szybki, przejrzysty przelicznik walut z aktualnymi kursam
   • Pięć źródeł kursów z automatycznym przełączaniem — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. i Frankfurter (EBC). Kursy na żywo pokrywają się z kursami referencyjnymi, które widzisz w wyszukiwarce i na dużych serwisach walutowych. Gdy dostawca przestaje odpowiadać, aplikacja automatycznie przechodzi do następnego i pokazuje, skąd pochodzą liczby. Większość przeliczników opiera się na jednym API i po jego awarii po prostu nic nie pokazuje. Wolisz jedno źródło? Wybierz je w Ustawieniach — pozostałe zostaną jako zapas.
 
 
+  • Oficjalne kursy banków centralnych — w ustawieniach wybierz jeden z 70+ banków centralnych i zobacz kurs obowiązujący dziś, z datą i dokładnie tak, jak publikuje go bank: do podatków, cła, faktur i mandatów. Waluty spoza tabeli banku są przeliczane po kursie rynkowym i wyraźnie oznaczone.
+
+
   • Działa offline — ostatnie kursy zostają na urządzeniu, więc aplikacja liczy także bez połączenia. A jeśli te kursy mają więcej niż dobę, mówi o tym wprost, zamiast udawać, że są świeże.
 
 
@@ -65,7 +68,7 @@ description: 'FIXXE to szybki, przejrzysty przelicznik walut z aktualnymi kursam
   Jedno z zapasowych źródeł kursów: Rates By Exchange Rate API.
 
   '
-whats_new: "Sprytniejsze wyszukiwanie walut: po kraju, w dowolnym języku, po symbolu lub potocznej nazwie — nawet z literówką lub w złym układzie klawiatury."
+whats_new: "Nowość: oficjalne kursy banków centralnych. Wybierz jeden z 70+ banków centralnych w Ustawieniach → Źródło kursów i zobacz kurs obowiązujący dziś, dokładnie tak, jak publikuje go bank."
 landing:
   credit_prefix: "Jedno z zapasowych źródeł kursów:"
   page_title: FIXXE — przelicznik walut

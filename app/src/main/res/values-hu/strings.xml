@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Meddig marad meg a beírt összeg, miután kilépett az alkalmazásból. Utána ismét 1 lesz.</string>
     <string name="version_label">Verzió: %1$s</string>
     <string name="copied">Másolva</string>
+    <string name="source_cb">Jegybanki árfolyam</string>
+    <string name="cb_choose_title">Jegybank</string>
+    <string name="cb_search_hint">Ország vagy bank</string>
+    <string name="cb_rate_on">%1$s árfolyam, %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s árfolyam, %2$s — frissebbet nem sikerült betölteni</string>
+    <string name="cb_not_listed">Nincs a(z) %1$s listáján</string>
+    <string name="cb_market_note">piaci, nem %1$s</string>
+    <string name="cb_source">Forrás: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">közép</string>
+    <string name="cb_variant_buying">vételi</string>
+    <string name="cb_info">Hivatalos árfolyam: %1$s, érvényes: %2$s. A listáján nem szereplő devizákat piaci árfolyamon számoljuk, ez a sorban látszik.</string>
 </resources>

@@ -17,6 +17,9 @@
 #  11. значки App Store и Google Play в нижней строке: ссылки, рост, ничего не налезает
 #  12. узкий экран (от 320 px): строка валюты целиком в карточке, суммы подгоняются при сужении окна
 #
+#  13–15. service worker, окно «Добавить валюту», поиск валют
+#  16. курс центробанка: общие проверки с Android и iOS (tools/cb/cases.json)
+#
 # Пункт 3 — статическая проверка, и она не придирка: присваивание
 # `onclick = refresh` передаёт в refresh объект события, тот оказывается
 # в параметре force, и защита от частых нажатий молча перестаёт работать.
@@ -31,11 +34,11 @@ cleanup() { [ -n "${SRV:-}" ] && kill "$SRV" 2>/dev/null || true; rm -rf "$WORK"
 trap cleanup EXIT
 fail() { echo "✗ $*" >&2; exit 1; }
 
-echo "→ 1/15 синтаксис скриптов"
+echo "→ 1/16 синтаксис скриптов"
 for f in web/*.js; do node --check "$f" >/dev/null || fail "синтаксическая ошибка в $f"; done
 echo "  ✓ $(ls web/*.js | wc -l | tr -d ' ') файлов разобраны"
 
-echo "→ 2/15 страница в безголовом Chrome"
+echo "→ 2/16 страница в безголовом Chrome"
 # корень сервера — репозиторий: так рядом с сайтом доступны и тестовые страницы
 python3 -m http.server "$PORT" --directory . >/dev/null 2>&1 &
 SRV=$!
@@ -49,12 +52,12 @@ grep -q "1 EUR = " "$WORK/dom.html" || {
 }
 echo "  ✓ курсы отрисованы"
 
-echo "→ 3/15 обработчик кнопки «обновить»"
+echo "→ 3/16 обработчик кнопки «обновить»"
 grep -q "btnRefresh').onclick = () => refresh()" web/app.js \
   || fail "кнопка «обновить» должна вызывать refresh() без аргумента, иначе событие попадёт в параметр force и отключит тротлинг"
 echo "  ✓ refresh() вызывается без аргумента"
 
-echo "→ 4/15 переключение строк, удаление валюты, разбор сумм"
+echo "→ 4/16 переключение строк, удаление валюты, разбор сумм"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/switch-rows.html" > "$WORK/switch.html" 2>/dev/null || true
 RES=$(sed -n 's/.*<pre id="result">\([^<]*\)<\/pre>.*/\1/p' "$WORK/switch.html" | head -1)
@@ -65,7 +68,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/switch.html"; then
 fi
 echo "  ✓ переключение строк ничего не сбрасывает и не сдвигает; удаление активной валюты переводит сумму; разбор сумм как на Android и iOS"
 
-echo "→ 5/15 источники курсов: разбор ответов, порядок, резерв, перенос выбора"
+echo "→ 5/16 источники курсов: разбор ответов, порядок, резерв, перенос выбора"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/sources.html" > "$WORK/sources.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/sources.html"; then
@@ -75,7 +78,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/sources.html"; then
 fi
 echo "  ✓ Coinbase первый, FXRatesAPI резерв; ответы разбираются; сохранённый выбор переносится"
 
-echo "→ 6/15 поправка к курсу: полоса, пересчёт, переходы между строками, сброс"
+echo "→ 6/16 поправка к курсу: полоса, пересчёт, переходы между строками, сброс"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/adjust.html" > "$WORK/adjust.html" 2>/dev/null || true
 if ! grep -q '^<pre id="result">PASS</pre>' "$WORK/adjust.html"; then
@@ -85,7 +88,7 @@ if ! grep -q '^<pre id="result">PASS</pre>' "$WORK/adjust.html"; then
 fi
 echo "  ✓ без поправки экран прежний; с поправкой полоса видна, базовая строка точная, остальные пересчитаны и помечены; переходы числа не двигают; сброс через 4 часа с сообщением; FIXXE и «О приложении» ведут на About, Privacy — в новой вкладке"
 
-echo "→ 7/15 введённая сумма после закрытия: 12 ч по умолчанию, 24 ч, «всегда», «пока открыто»"
+echo "→ 7/16 введённая сумма после закрытия: 12 ч по умолчанию, 24 ч, «всегда», «пока открыто»"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=90000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/memory.html" > "$WORK/memory.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/memory.html"; then
@@ -95,7 +98,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/memory.html"; then
 fi
 echo "  ✓ сумма переживает перезагрузку по сроку; «пока открыто» её стирает; после срока — снова 42, и без перезагрузки"
 
-echo "→ 8/15 длинная сумма уменьшается, а не обрезается"
+echo "→ 8/16 длинная сумма уменьшается, а не обрезается"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/fit.html" > "$WORK/fit.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/fit.html"; then
@@ -105,7 +108,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/fit.html"; then
 fi
 echo "  ✓ «150 000 000» и пересчитанные суммы видны целиком; стёрли — размер обычный; не меньше половины"
 
-echo "→ 9/15 страница About: значки магазинов вверху, ссылка #install, источник курсов в подвале"
+echo "→ 9/16 страница About: значки магазинов вверху, ссылка #install, источник курсов в подвале"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/anchor.html" > "$WORK/anchor.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/anchor.html"; then
@@ -115,7 +118,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/anchor.html"; then
 fi
 echo "  ✓ about/#install — раздел вверху экрана после отрисовки описания; без якоря — страница сверху; источник курсов только в подвале; значки App Store и Google Play вверху (320–900 px, RU и арабский); логотип ведёт в калькулятор; Privacy/Terms в новой вкладке"
 
-echo "→ 10/15 в Terms и Privacy перечислены все источники курсов, подвал одинаковый"
+echo "→ 10/16 в Terms и Privacy перечислены все источники курсов, подвал одинаковый"
 # Источник добавили в приложение, а условия о нём молчат — так Terms и
 # Privacy уже однажды отстали на три источника. Имена — из кода всех трёх платформ.
 python3 - <<'PY' || fail "Terms или Privacy не называют все источники курсов — допиши web/terms.html и web/privacy.html"
@@ -132,8 +135,11 @@ for page in ("terms", "privacy"):
     text = pathlib.Path(f"web/{page}.html").read_text()
     miss = [n for n in sorted(names) if ALIAS.get(n, n) not in text]
     if miss: bad.append(f"  нет в {page}.html: " + ", ".join(miss))
+# курс центробанка: в Privacy — что ходим на свой сервер, в Terms — что это за курсы
+if "rates.fixxe.app" not in pathlib.Path("web/privacy.html").read_text(): bad.append("  privacy.html не называет rates.fixxe.app")
+if "Central banks" not in pathlib.Path("web/terms.html").read_text(): bad.append("  terms.html не говорит о курсах центробанков")
 if bad: sys.exit("\n".join(bad))
-print("  ✓ все " + str(len(names)) + ": " + ", ".join(sorted(names)))
+print("  ✓ все " + str(len(names)) + ": " + ", ".join(sorted(names)) + ", курс центробанка")
 PY
 # Внизу Privacy и Terms — один и тот же подвал со ссылками на все страницы
 python3 - <<'PY' || fail "подвал Privacy и Terms разный или без нужных ссылок"
@@ -145,7 +151,7 @@ if hrefs != ["privacy.html", "terms.html", "about/", "./"]: sys.exit(f"  ссы�
 print("  ✓ подвал Privacy · Terms · About · Web version FIXXE — одинаковый на обеих страницах")
 PY
 
-echo "→ 11/15 значки App Store и Google Play в нижней строке"
+echo "→ 11/16 значки App Store и Google Play в нижней строке"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=240000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/stores.html" > "$WORK/stores.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/stores.html"; then
@@ -155,7 +161,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/stores.html"; then
 fi
 echo "  ✓ оба значка ведут в FIXXE, одного роста, в строке «Добавить валюту»; 320–768 px, 6 языков вкл. арабский — ничего не налезает и не вылезает"
 
-echo "→ 12/15 узкий экран: строка валюты целиком в карточке"
+echo "→ 12/16 узкий экран: строка валюты целиком в карточке"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=90000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/narrow.html" > "$WORK/narrow.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/narrow.html"; then
@@ -165,7 +171,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/narrow.html"; then
 fi
 echo "  ✓ 320–430 px: код не слипается с символом, ручка и сумма в карточке, название под кодом; сузили окно — суммы подогнаны заново"
 
-echo "→ 13/15 service worker берёт страницы из сети, а не старые из кэша"
+echo "→ 13/16 service worker берёт страницы из сети, а не старые из кэша"
 # В безголовом Chrome service worker не запускается — проверяем код: для
 # страниц сначала fetch, кэш — только в .catch (без связи)
 python3 - <<'PY' || fail "service worker отдаёт страницы из кэша — после выкладки люди видят старые"
@@ -179,7 +185,7 @@ if f < 0 or c < 0 or c < f or ".catch(" not in body[f:c]: sys.exit("  стран
 PY
 echo "  ✓ страницы (index, About, Privacy, Terms) — сначала из сети, кэш только без связи"
 
-echo "→ 14/15 окно «Добавить валюту»: текст поиска виден, окно над клавиатурой и не прыгает"
+echo "→ 14/16 окно «Добавить валюту»: текст поиска виден, окно над клавиатурой и не прыгает"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/picker.html" > "$WORK/picker.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/picker.html"; then
@@ -189,7 +195,7 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/picker.html"; then
 fi
 echo "  ✓ текст поиска читается в обеих темах; окно помещается над клавиатурой; поиск до одной валюты его не двигает"
 
-echo "→ 15/15 поиск валют: общие проверки с Android и iOS (tools/search/cases.json)"
+echo "→ 15/16 поиск валют: общие проверки с Android и iOS (tools/search/cases.json)"
 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=30000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/search.html" > "$WORK/search.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/search.html"; then
@@ -198,5 +204,15 @@ if ! grep -q '<pre id="result">PASS</pre>' "$WORK/search.html"; then
   fail "поиск валют не прошёл проверку"
 fi
 echo "  ✓ $(python3 -c 'import json;print(len(json.load(open("tools/search/cases.json"))["queries"]))') запросов: порядок выдачи, страны, языки, символы, опечатки, раскладка"
+
+echo "→ 16/16 курс центробанка: общие проверки с Android и iOS (tools/cb/cases.json)"
+"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=30000 \
+  --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/cb.html" > "$WORK/cb.html" 2>/dev/null || true
+if ! grep -q '<pre id="result">PASS</pre>' "$WORK/cb.html"; then
+  echo "  результат:" >&2
+  sed -n '/<pre id="result">/,/<\/pre>/p' "$WORK/cb.html" | sed 's/<[^>]*>//g; s/^/    /' >&2
+  fail "курс центробанка не прошёл проверку"
+fi
+echo "  ✓ разбор $(python3 -c 'import json;d=json.load(open("tools/cb/cases.json"));print(len(d["extract"]),"ответов, даты",len(d["dates"]),", цепочка",len(d["load"]))')"
 
 echo "✓ Web smoke пройден"

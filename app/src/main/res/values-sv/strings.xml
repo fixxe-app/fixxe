@@ -77,4 +77,16 @@
     <string name="amount_memory_hint">Hur länge det inmatade beloppet sparas efter att du lämnat appen. Sedan är det 1 igen.</string>
     <string name="version_label">Version %1$s</string>
     <string name="copied">Kopierat</string>
+    <string name="source_cb">Centralbankskurs</string>
+    <string name="cb_choose_title">Centralbank</string>
+    <string name="cb_search_hint">Land eller bank</string>
+    <string name="cb_rate_on">%1$s-kurs för %2$s</string>
+    <string name="cb_rate_old">⚠ %1$s-kurs för %2$s — en nyare kunde inte hämtas</string>
+    <string name="cb_not_listed">Inte på %1$s-listan</string>
+    <string name="cb_market_note">marknadskurs, inte %1$s</string>
+    <string name="cb_source">Källa: %1$s</string>
+    <string name="offline_short">Offline</string>
+    <string name="cb_variant_mid">mitt</string>
+    <string name="cb_variant_buying">köp</string>
+    <string name="cb_info">Officiell kurs: %1$s, gäller %2$s. Valutor som inte finns på listan räknas om till marknadskurs, och det syns på raden.</string>
 </resources>
