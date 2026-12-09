@@ -134,6 +134,16 @@ def sync(data):
                     entry[field] = own.get(src, d[src])
                     if is_play and lang in PLAY_LATIN:
                         entry[field] = sr_latin(entry[field])
+                if not is_play:
+                    # Apple отклоняет упоминание других платформ (2.3.10, 1.74):
+                    # строка «тот же FIXXE на iPhone, iPad, Android и в вебе» — только в Play
+                    entry["description"] = re.sub(
+                        r"\n{3,}", "\n\n", "\n".join(
+                            l for l in entry["description"].split("\n")
+                            if not re.search("android", l, re.I)))
+                    bad = [f for f, v in entry.items() if re.search("android", str(v), re.I)]
+                    if bad:
+                        sys.exit(f"✗ App Store {code}: Android в полях {bad}")
                 # ссылки и контакты одинаковы во всех локалях
                 for k in ("support_url", "privacy_policy_url", "marketing_url", "video_url"):
                     if k in base:

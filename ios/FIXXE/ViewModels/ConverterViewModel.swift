@@ -321,6 +321,7 @@ final class ConverterViewModel: ObservableObject {
     // на всех желающих (главный экран, «Добавить валюту», смена языка), после
     // неудачи снова — не раньше чем через 10 минут. Без этого — 5–6 загрузок на запуск.
     private static let codesKeep: TimeInterval = 24 * 3600, codesRetry: TimeInterval = 10 * 60
+    static let codesNames = ["Coinbase", "FXRatesAPI", "ExchangeRate-API", "F.A.", "Frankfurter (ECB)"]
     private var codesTask: Task<[String: Set<String>], Never>?
     private var codesAt = 0.0, codesTriedAt = 0.0
     /// Подменяются в тестах
@@ -343,10 +344,13 @@ final class ConverterViewModel: ObservableObject {
         let got = await t.value
         codesTask = nil
         if !got.isEmpty { sourceCodes = got }
-        // F.A. — справочный список; без него набор неполный, такой не запоминаем
+        // F.A. — справочный список; без него набор не запоминаем. Если не ответил
+        // другой источник, набор живёт 10 минут, а не сутки: иначе его фильтр пуст весь день
         if got["F.A."] != nil {
-            codesAt = now
-            codesStore.set(["at": now, "codes": got.mapValues { Array($0).sorted() }], forKey: "source_codes")
+            let full = Set(Self.codesNames).isSubset(of: got.keys)
+            let at = full ? now : now - Self.codesKeep + Self.codesRetry
+            codesAt = at
+            codesStore.set(["at": at, "codes": got.mapValues { Array($0).sorted() }], forKey: "source_codes")
         }
     }
 

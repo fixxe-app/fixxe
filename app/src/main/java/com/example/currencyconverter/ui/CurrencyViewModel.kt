@@ -525,7 +525,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     fun loadSourceCodes(onDone: () -> Unit) {
         // @Suppress: поле инициализируется ниже по файлу, вызов до этого момента дал бы NPE
         @Suppress("SENSELESS_COMPARISON")
-        if (sourceCodes != null && sourceCodes.isNotEmpty()) { onDone(); return }
+        if (sourceCodes != null && sourceCodes.isNotEmpty() && codesKeeper.cached() != null) { onDone(); return }
         // повторные вызовы (поворот экрана, окно «Добавить») ждут тот же запрос
         viewModelScope.launch {
             val r = codesKeeper.load(viewModelScope)

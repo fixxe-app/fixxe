@@ -11,7 +11,7 @@ class CodesKeeperTest {
     private val disk = HashMap<String, String>()
     private var now = 1_800_000_000_000L
     private var calls = 0
-    private val full = mapOf("F.A." to setOf("EUR", "USD"), "Coinbase" to setOf("USD"))
+    private val full = CodesKeeper.NAMES.associateWith { setOf("EUR", "USD") }
     private fun keeper(answer: suspend () -> Map<String, Set<String>>) =
         CodesKeeper({ disk[it] }, { k, v -> disk[k] = v }, { now }) { calls++; answer() }
 
@@ -29,6 +29,20 @@ class CodesKeeperTest {
         now += 2 * 3600_000L
         keeper { full }.load(this)
         assertEquals("через сутки — заново", 2, calls)
+    }
+
+    @Test fun oneSourceDown_keptFor10MinNotADay() = runBlocking {
+        val partial = full - "FXRatesAPI"
+        keeper { partial }.load(this)
+        now += 9 * 60_000L
+        assertEquals("неполный набор 9 минут берётся с диска", partial, keeper { full }.load(this))
+        assertEquals(1, calls)
+        now += 2 * 60_000L
+        assertEquals("через 10 минут — заново, и полный уже на сутки", full, keeper { full }.load(this))
+        assertEquals(2, calls)
+        now += 23 * 3600_000L
+        keeper { full }.load(this)
+        assertEquals(2, calls)
     }
 
     @Test fun afterFailure_noRetryFor10Min() = runBlocking {

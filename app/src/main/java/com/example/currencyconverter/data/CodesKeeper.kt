@@ -40,8 +40,12 @@ class CodesKeeper(
         loading = job
         try {
             val r = job.await()
-            // F.A. — самый полный справочный список: без него набор неполный, не запоминаем
-            if ("F.A." in r) put(KEY, gson.toJson(Saved(clock(), r.mapValues { it.value.toList() })))
+            // F.A. — самый полный справочный список: без него набор не запоминаем. Если не
+            // ответил другой источник, набор живёт 10 минут, а не сутки: иначе его фильтр пуст весь день
+            if ("F.A." in r) {
+                val at = if (r.keys.containsAll(NAMES)) clock() else clock() - KEEP_MS + RETRY_MS
+                put(KEY, gson.toJson(Saved(at, r.mapValues { it.value.toList() })))
+            }
             return r
         } finally { if (loading === job) loading = null }
     }
@@ -50,5 +54,6 @@ class CodesKeeper(
         const val KEY = "source_codes"
         const val KEEP_MS = 24 * 3600_000L
         const val RETRY_MS = 10 * 60_000L
+        val NAMES = setOf("Coinbase", "FXRatesAPI", "ExchangeRate-API", "F.A.", "Frankfurter (ECB)")
     }
 }

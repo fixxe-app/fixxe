@@ -12,6 +12,9 @@
   4. Подпись в подвале — чьи курсы на экране; у ExchangeRate-API она
      обязана остаться дословной.
 
+  5. Пауза после неудач курса ЦБ хранится на диске.
+  6. Неполный набор списков кодов (источник не ответил) хранится 10 минут, а не сутки.
+
   Сеть подменяется: тест не зависит от того, какой источник сегодня жив.
 -->
 <meta charset="utf-8">
@@ -99,6 +102,20 @@ frame.addEventListener('load', async () => {
     ev(`store.set('cb_try_zz', { n: 2, at: Date.now() - 6*60e3 })`);
     await ev(`cbList(${zz}).catch(e => e.message)`);
     eq(calls.length > 0, true, 'пауза 5 мин прошла — снова запрос');
+
+    // 6. списки кодов: если один источник не ответил, набор живёт 10 минут, а не сутки
+    // (иначе фильтр этого источника в «Добавить валюту» пуст весь день)
+    const codesReset = () => ev(`store.del('source_codes'); codesTriedAt = 0; codesLoading = null;
+      for (const k in sourceCodes) sourceCodes[k] = null`);
+    answers['api.coinbase.com'] = () => ({data:{currency:'EUR', rates:{EUR:'1', USD:'1.1'}}});
+    answers['api.fxratesapi.com'] = () => { throw new Error('429'); };
+    codesReset(); await ev('loadSourceCodes()');
+    let at = ev(`store.get('source_codes', {}).at`), now = Date.now();
+    eq(ev(`!!sourceCodes['F.A.'] && !sourceCodes['FXRatesAPI']`), true, 'FXRatesAPI не ответил');
+    eq(at < now - 23*3600e3 && at > now - 24*3600e3 + 9*60e3, true, 'неполный набор живёт 10 минут, а не сутки');
+    answers['api.fxratesapi.com'] = () => ({success:true, rates:{EUR:1, USD:1.5}});
+    codesReset(); await ev('loadSourceCodes()');
+    eq(ev(`store.get('source_codes', {}).at`) > Date.now() - 60e3, true, 'полный набор — на сутки');
 
     out.textContent = 'PASS';
   } catch (e) {

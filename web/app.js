@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.75';
+const APP_VERSION = '1.76';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -352,7 +352,9 @@ function loadSourceCodes(){
   codesTriedAt = Date.now();
   return codesLoading = loadSourceCodesNet().finally(()=>{
     codesLoading = null;
-    if (sourceCodes['F.A.']) store.set('source_codes', { at: Date.now(),
+    // без F.A. набор не запоминаем; если не ответил другой источник — живёт 10 минут, а не сутки
+    const full = Object.values(sourceCodes).every(Boolean);
+    if (sourceCodes['F.A.']) store.set('source_codes', { at: full ? Date.now() : Date.now() - CODES_KEEP_MS + CODES_RETRY_MS,
       codes: Object.fromEntries(Object.entries(sourceCodes).map(([k, v]) => [k, v ? [...v] : null])) });
   });
 }
@@ -980,7 +982,7 @@ function showAdd(){
   drawChips(); draw('');
   if (!searchIndex) loadSearch().then(()=> { if (searchIndex) draw(inp.value.trim().toLowerCase()); });
   // если списки источников ещё не загрузились — подтянуть и перерисовать
-  if (!sourceCodes['F.A.']) loadSourceCodes().then(()=>{ drawChips(); draw(inp.value.trim().toLowerCase()); });
+  if (!Object.values(sourceCodes).every(Boolean)) loadSourceCodes().then(()=>{ drawChips(); draw(inp.value.trim().toLowerCase()); });
   inp.addEventListener('input', ()=> draw(inp.value.trim().toLowerCase()));
   m.querySelector('[data-x]').onclick = closeModal;
   setTimeout(()=>inp.focus(), 50);

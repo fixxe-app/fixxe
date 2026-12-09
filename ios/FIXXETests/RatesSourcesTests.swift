@@ -236,6 +236,28 @@ final class RatesFloodTests: XCTestCase {
         store.removePersistentDomain(forName: "fixxe-test-codes")
     }
 
+    /// Один источник не ответил — набор хранится 10 минут, а не сутки (иначе фильтр пуст весь день)
+    func testPartialCodesKeptBriefly() async {
+        let store = UserDefaults(suiteName: "fixxe-test-codes2")!
+        store.removePersistentDomain(forName: "fixxe-test-codes2")
+        let full = Dictionary(uniqueKeysWithValues: ConverterViewModel.codesNames.map { ($0, Set(["EUR", "USD"])) })
+        let at = { (store.dictionary(forKey: "source_codes")?["at"] as? Double) ?? 0 }
+        let now = Date().timeIntervalSince1970
+
+        var partial = full; partial["FXRatesAPI"] = nil
+        let vm = model(); vm.codesStore = store; vm.codesFetch = { partial }
+        await vm.loadSourceCodes()
+        XCTAssertEqual(vm.sourceCodes, partial)
+        XCTAssertLessThan(at(), now - 23 * 3600, "неполный набор не живёт сутки")
+        XCTAssertGreaterThan(at(), now - 24 * 3600 + 9 * 60, "но 9 минут живёт")
+
+        store.removePersistentDomain(forName: "fixxe-test-codes2")
+        let vm2 = model(); vm2.codesStore = store; vm2.codesFetch = { full }
+        await vm2.loadSourceCodes()
+        XCTAssertGreaterThan(at(), now - 60, "полный набор — на сутки")
+        store.removePersistentDomain(forName: "fixxe-test-codes2")
+    }
+
     /// Добавили валюту при Wise — спрашиваем только её, а не все на экране
     func testWiseAddAsksOnlyNewCode() async {
         let asked = Asked()
