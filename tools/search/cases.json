@@ -59,6 +59,19 @@
     {"q": "Israel", "first": "ILS", "hint": null},
     {"q": "Hrvatska", "first": "EUR", "hint": "Hrvatska"},
     {"q": "人民币", "first": "CNY"},
-    {"q": "円", "first": "JPY"}
+    {"q": "円", "first": "JPY"},
+    {"q": "UK", "first": "GBP", "hint": "UK"},
+    {"q": "great", "first": "GBP", "hint": "Great Britain"},
+    {"q": "London", "first": "GBP", "hint": "London"},
+    {"q": "England", "first": "GBP", "hint": "England"},
+    {"q": "Англия", "first": "GBP", "hint": "Англия"},
+    {"q": "Лондон", "first": "GBP", "hint": "Лондон"},
+    {"q": "Dublin", "first": "EUR", "hint": "Dublin"},
+    {"q": "Kyiv", "first": "UAH", "hint": "Kyiv"},
+    {"q": "Kiev", "first": "UAH", "hint": "Kiev"},
+    {"q": "Москва", "first": "RUB", "hint": "Москва"},
+    {"q": "Istanbul", "first": "TRY", "hint": "Istanbul"},
+    {"q": "Dubai", "first": "AED", "hint": "Dubai"},
+    {"q": "New York", "first": "USD", "hint": "New York"}
   ]
 }

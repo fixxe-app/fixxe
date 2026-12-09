@@ -68,7 +68,7 @@ description: 'FIXXE est un convertisseur de devises rapide et épuré, avec des 
   L’une des sources de taux de secours : Rates By Exchange Rate API.
 
   '
-whats_new: "Cours officiels pour 80+ pays : choisissez dans Réglages → Source des cours une banque centrale — ou le cours fiscal et douanier du Royaume-Uni, des États-Unis, du Japon, de l’Inde, de la Suisse — et voyez le cours en vigueur, daté. La recherche de pays comprend toute graphie et toute langue."
+whats_new: "Les taux officiels couvrent désormais plus de 100 pays : ajout de la Corée du Sud, des Émirats arabes unis, de l’Arabie saoudite, du Qatar, de l’Uruguay, du Pérou, de l’Algérie, de la Mongolie et d’autres. La recherche trouve un pays par sa capitale, ses grandes villes ou son nom courant — Londres, Dubaï, Séoul."
 landing:
   credit_prefix: "L’une des sources de taux de secours :"
   page_title: FIXXE — convertisseur de devises

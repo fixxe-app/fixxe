@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const CB = createRequire(import.meta.url)(path.join(ROOT, 'web/cb.js'));
-const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/cb/banks.json'), 'utf8'));
+const cat = JSON.parse(fs.readFileSync(process.env.CB_CATALOG || path.join(ROOT, 'tools/cb/banks.json'), 'utf8'));   // CB_CATALOG — проверить черновик каталога
 const only = process.argv.slice(2);
 const SAVE = process.env.SAVE;
 const now = new Date();

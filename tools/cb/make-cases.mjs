@@ -55,7 +55,7 @@ for (const [b, date, now] of [['hmrc', '2026-12-01', '2026-12-31T20:00:00Z'], ['
   valid.push({ bank: b, date, now, current: CB.isCurrent(bank(b), { date }, new Date(now)) });
 
 const urls = [];
-for (const [b, s] of [['cbr','cbr'],['nbu','nbu'],['cbu','cbu-json'],['nbrm','nbrm'],['cbbh','cbbh-json'],['tcmb','tcmb-archive'],['cnb','cnb-api'],['hmrc','hmrc-api']])
+for (const [b, s] of [['cbr','cbr'],['nbu','nbu'],['cbu','cbu-json'],['nbrm','nbrm'],['cbbh','cbbh-json'],['cnb','cnb-api'],['hmrc','hmrc-api']])
   for (const now of ['2026-12-08T22:30:00Z', '2026-12-31T23:30:00Z'])
     urls.push({ bank: b, src: s, now, url: CB.fillUrl(spec(b, s).url, bank(b), new Date(now)) });
 
@@ -74,7 +74,7 @@ async function scenario(name, b, now, files, serverFile) {
   const fetchText = async (url, s) => { const f = responses[url]; if (!f) throw new Error('нет ответа'); return text(f, s && s.enc); };
   const server = async () => { if (!serverFile) throw new Error('нет сервера'); return JSON.parse(text(serverFile)); };
   let r;
-  try { const l = await CB.load(bank(b), 'app', fetchText, server, new Date(now)); r = { date: l.date, src: l.src, current: l.current }; }
+  try { const l = await CB.load(bank(b), 'app', fetchText, server, new Date(now)); r = { date: l.date, src: l.src, current: l.current, n: Object.keys(l.rates).length }; }
   catch (e) { r = { error: true }; }
   load.push({ name, bank: b, now, responses, server: serverFile || null, expect: r });
 }
@@ -88,6 +88,9 @@ await scenario('всё старое — устаревший', 'tcmb-buy', after
 await scenario('ничего нет', 'tcmb-buy', after(1), [], null);
 // праздник: нового листа нет нигде, сервер час назад это подтвердил — вчерашний действует
 await scenario('праздник — сервер подтвердил', 'tcmb-buy', '2026-12-09T14:00:00Z', [], 'server-holiday.json');
+// кривые строки с сервера отбрасываются (одно число, ноль, минус, строка), остальное — в дело
+await scenario('сервер прислал кривые строки', 'tcmb-buy', after(1), [], 'server-bad.json');
+await scenario('у сервера только кривые строки', 'tcmb-buy', after(1), [], 'server-junk.json');
 await scenario('праздник, но сервер давно не проверял', 'tcmb-buy', '2026-12-09T18:00:00Z', [], 'server-holiday.json');
 
 // Поиск банка в окне выбора (тот же движок, что поиск валют, словарь web/cb-search.json)
@@ -95,7 +98,8 @@ const SRCH = createRequire(import.meta.url)(path.join(ROOT, 'web/search.js'));
 const sdata = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/cb-search.json'), 'utf8'));
 const sidx = SRCH.build(sdata), skeys = Object.keys(sdata.c).sort();
 const WANT = { 'tur': 'TCMB', 'türk': 'TCMB', 'Турция': 'TCMB', 'merkez': 'TCMB', 'черногория': 'ECB', 'montenegro': 'ECB',
-  'MNE': 'ECB', 'DE': 'ECB', 'srb': 'NBS', 'срб': 'NBS', 'србија': 'NBS', 'цб рф': 'CBR', 'kazakstan': 'NBK', 'izrail': 'BOI', 'еврозона': 'ECB' };
+  'MNE': 'ECB', 'DE': 'ECB', 'srb': 'NBS', 'срб': 'NBS', 'србија': 'NBS', 'цб рф': 'CBR', 'kazakstan': 'NBK', 'izrail': 'BOI', 'еврозона': 'ECB',
+  'UK': 'HMRC', 'great': 'HMRC', 'London': 'HMRC', 'Англия': 'HMRC', 'Dublin': 'ECB', 'Kyiv': 'NBU', 'Москва': 'CBR', 'Istanbul': 'TCMB' };
 const search = [];
 for (const [q, first] of Object.entries(WANT)) {
   const r = SRCH.search(sidx, q, skeys);

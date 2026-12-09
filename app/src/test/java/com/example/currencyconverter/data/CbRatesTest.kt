@@ -83,7 +83,7 @@ class CbRatesTest {
                     { url, s -> text(responses[url] ?: error("нет ответа"), s["enc"]?.asString) },
                     { server?.let { text(it, null) } ?: error("нет сервера") },
                     date(c["now"].asString))
-                mapOf("date" to l.date, "src" to l.src, "current" to l.current.toString())
+                mapOf("date" to l.date, "src" to l.src, "current" to l.current.toString(), "n" to l.rates.size.toString())
             } catch (e: Exception) { mapOf("error" to "true") }
             val want = expect.entrySet().associate { it.key to it.value.asString }
             assertEquals(c["name"].asString, want, got)

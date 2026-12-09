@@ -56,7 +56,7 @@ enum RatesService {
             guard let o = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                   (o["result"] as? String) == "success",
                   let rates = o["rates"] as? [String: Any] else { throw RatesError.allFailed }
-            return rates.compactMapValues { ($0 as? NSNumber)?.doubleValue }
+            return numRates(rates)
         }),
         RateSource(name: "F.A.", short: "F.A.", colorHex: "43A047",
                    site: "https://github.com/fawazahmed0/exchange-api",
@@ -65,9 +65,7 @@ enum RatesService {
                    parse: { data in
             guard let o = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let eur = o["eur"] as? [String: Any] else { throw RatesError.allFailed }
-            var out: [String: Double] = [:]
-            for (k, v) in eur { if let d = (v as? NSNumber)?.doubleValue, d > 0 { out[k.uppercased()] = d } }
-            return out
+            return numRates(eur)
         }),
         RateSource(name: "Frankfurter (ECB)", short: "ECB", colorHex: "FB8C00",
                    site: "https://frankfurter.dev",
@@ -80,26 +78,51 @@ enum RatesService {
                    fetch: { codes in await wiseRates(codes) }),
     ]
 
-    /// Coinbase и FXRatesAPI отдают курсы строками и вперемешку с мусором:
-    /// «0.8899» → число; нули, отрицательные и нечисловые значения отбрасываем.
+    /// Один фильтр для всех источников: Coinbase и FXRatesAPI отдают курсы строками
+    /// вперемешку с мусором («0.8899» → число), у других бывают нули и 1e999 (∞).
+    /// Нули, отрицательные, бесконечные и нечисловые значения отбрасываем.
     static func numRates(_ o: [String: Any]) -> [String: Double] {
         var out: [String: Double] = [:]
         for (k, v) in o {
-            let d = (v as? NSNumber)?.doubleValue ?? (v as? String).flatMap(Double.init)
+            let n = (v as? NSNumber).flatMap { CFGetTypeID($0) == CFBooleanGetTypeID() ? nil : $0.doubleValue }
+            let d = n ?? (v as? String).flatMap(Double.init)
             if let d = d, d > 0, d.isFinite { out[k.uppercased()] = d }
         }
         return out
     }
 
-    /// Загрузка по адресу. Подменяется в тестах: источники проверяются без сети.
-    static var loader: (String) async throws -> Data = { url in
-        var req = URLRequest(url: URL(string: url)!)
-        req.timeoutInterval = 8
-        req.cachePolicy = .reloadIgnoringLocalCacheData
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw RatesError.allFailed }
-        return data
+    /// Не больше 2 МБ на ответ: курсы любого источника занимают десятки КБ.
+    static let maxBytes = 2 << 20
+    /// 8 с тишины или 15 с на весь ответ вместе с телом: сервер, отдающий по
+    /// байту, иначе держал бы обновление сколько угодно.
+    private static let session: URLSession = {
+        let c = URLSessionConfiguration.ephemeral
+        c.timeoutIntervalForRequest = 8
+        c.timeoutIntervalForResource = 15
+        c.requestCachePolicy = .reloadIgnoringLocalCacheData
+        c.urlCache = nil
+        return URLSession(configuration: c)
+    }()
+
+    static func get(_ url: String) async throws -> Data {
+        guard let u = URL(string: url) else { throw RatesError.allFailed }
+        var req = URLRequest(url: u)
+        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        let (bytes, resp) = try await session.bytes(for: req)
+        guard (resp as? HTTPURLResponse)?.statusCode == 200, resp.expectedContentLength <= maxBytes else {
+            bytes.task.cancel(); throw RatesError.allFailed
+        }
+        var out = Data()
+        out.reserveCapacity(Int(min(max(resp.expectedContentLength, 0), Int64(maxBytes))))
+        for try await b in bytes {
+            out.append(b)
+            if out.count > maxBytes { bytes.task.cancel(); throw RatesError.allFailed }
+        }
+        return out
     }
+
+    /// Загрузка по адресу. Подменяется в тестах: источники проверяются без сети.
+    static var loader: (String) async throws -> Data = { try await get($0) }
 
     /// В каком порядке пробовать источники. preferred: 0 — «Авто», 1…N —
     /// этот первым, остальные резервом. Источники «только вручную» в резерв
@@ -124,9 +147,9 @@ enum RatesService {
     /// Frankfurter v2: [{"quote":"USD","rate":1.0865,...}] → курсы к EUR, с самой EUR=1
     static func frankfurterV2(_ data: Data) throws -> [String: Double] {
         guard let a = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { throw RatesError.allFailed }
-        var out: [String: Double] = ["EUR": 1]
-        for x in a { if let q = x["quote"] as? String, let r = (x["rate"] as? NSNumber)?.doubleValue, r > 0 { out[q.uppercased()] = r } }
-        return out
+        var o: [String: Any] = [:]
+        for x in a { if let q = x["quote"] as? String, let r = x["rate"] { o[q] = r } }
+        return numRates(o).merging(["EUR": 1]) { _, eur in eur }
     }
 
     static func fetchRates(preferred: Int, codes: [String]) async throws -> (rates: [String: Double], source: String) {
@@ -145,18 +168,44 @@ enum RatesService {
         throw RatesError.allFailed
     }
 
+    /// Курс Wise по валюте помним 5 минут: повторное обновление и добавление
+    /// валюты не спрашивают заново те, что уже спрошены.
+    final class Memo {
+        private let lock = NSLock()
+        private var m: [String: (v: Double, at: Date)] = [:]
+        func get(_ c: String, keep: TimeInterval) -> Double? {
+            lock.lock(); defer { lock.unlock() }
+            return m[c].flatMap { Date().timeIntervalSince($0.at) < keep ? $0.v : nil }
+        }
+        func put(_ c: String, _ v: Double) { lock.lock(); m[c] = (v, Date()); lock.unlock() }
+        func clear() { lock.lock(); m = [:]; lock.unlock() }
+    }
+    static let wiseMemo = Memo()
+    static let wiseKeep: TimeInterval = 5 * 60
+    /// Не больше 4 запросов к Wise одновременно: список из 20 валют иначе
+    /// уходил бы 20 запросами разом.
+    static let wiseParallel = 4
+
     /// Wise отдаёт одну пару за запрос — спрашиваем только валюты на экране.
     static func wiseRates(_ codes: [String]) async -> [String: Double]? {
         var out: [String: Double] = ["EUR": 1]
-        let wanted = Set(codes.filter { $0 != "EUR" && $0.allSatisfy { $0.isLetter || $0.isNumber } })
+        var need: [String] = []
+        for c in Set(codes.filter { $0 != "EUR" && $0.allSatisfy { $0.isLetter || $0.isNumber } }).sorted() {
+            if let v = wiseMemo.get(c, keep: wiseKeep) { out[c] = v } else { need.append(c) }
+        }
         await withTaskGroup(of: (String, Double?).self) { group in
-            for c in wanted {
+            var rest = need.makeIterator()
+            func ask(_ c: String) {
                 group.addTask {
                     let d = try? await loader("https://wise.com/rates/live?source=EUR&target=\(c)")
                     return (c, d.flatMap(wiseValue))
                 }
             }
-            for await (c, v) in group { if let v = v { out[c] = v } }
+            for _ in 0..<wiseParallel { if let c = rest.next() { ask(c) } }
+            for await (c, v) in group {
+                if let v = v { out[c] = v; wiseMemo.put(c, v) }
+                if let n = rest.next() { ask(n) }
+            }
         }
         return out.count >= 2 ? out : nil
     }

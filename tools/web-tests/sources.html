@@ -58,7 +58,7 @@ frame.addEventListener('load', async () => {
       const host = Object.keys(answers).find(h => String(url).includes(h));
       calls.push(host || String(url));
       const body = answers[host]();            // бросит — как недоступный источник
-      return { ok: true, status: 200, json: async () => body };
+      return new Response(JSON.stringify(body), { status: 200 });
     };
     ev('sourceMode = 0');
     let r = await ev('fetchRates()');
@@ -84,6 +84,21 @@ frame.addEventListener('load', async () => {
     eq(w.attribution().text, 'Rates By Exchange Rate API', 'подпись ExchangeRate-API');
     ev(`currentSource = 'Coinbase'`);
     eq(w.attribution(), null, 'у Coinbase подписи внизу нет');
+
+    // 5. пауза после неудач хранится на диске по банку: после перезагрузки
+    // (в памяти пусто) и без кэша источник не трогаем, пока она не истекла
+    const zz = `({id:'zz', cur:'EUR', tz:'UTC', days:'12345', src:[{id:'a', web:true, url:'https://zz.test/a', json:{rows:'r', code:'c', value:'v'}}]})`;
+    ev(`localStorage.clear()`);
+    calls.length = 0;
+    await ev(`cbList(${zz}).catch(e => e.message)`);
+    eq(calls.length > 0, true, 'без прошлых неудач банк запрашивается');
+    calls.length = 0;
+    ev(`store.set('cb_try_zz', { n: 2, at: Date.now() })`);
+    eq(await ev(`cbList(${zz}).catch(e => e.message)`), 'backoff', 'две неудачи только что — пауза, без кэша ошибка');
+    eq(calls.length, 0, 'во время паузы ни одного запроса');
+    ev(`store.set('cb_try_zz', { n: 2, at: Date.now() - 6*60e3 })`);
+    await ev(`cbList(${zz}).catch(e => e.message)`);
+    eq(calls.length > 0, true, 'пауза 5 мин прошла — снова запрос');
 
     out.textContent = 'PASS';
   } catch (e) {

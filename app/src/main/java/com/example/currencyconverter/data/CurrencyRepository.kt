@@ -6,6 +6,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -33,6 +35,8 @@ data class SourceInfo(
 }
 
 class CurrencyRepository(
+    /** Часы для памяти Wise; подменяются в тестах. */
+    private val clock: () -> Long = System::currentTimeMillis,
     /** Загрузка по адресу. Подменяется в тестах: источники проверяются без сети. */
     private val loader: ((String) -> String)? = null
 ) {
@@ -53,6 +57,10 @@ class CurrencyRepository(
             SourceInfo("Frankfurter (ECB)", "ECB", 0xFFFB8C00.toInt(), "https://frankfurter.dev"),
             SourceInfo("Wise", "Wise", 0xFF546E7A.toInt(), "https://wise.com", manualOnly = true),
         )
+
+        /** Wise: не больше стольких запросов разом и сколько помнить курс пары */
+        const val WISE_PARALLEL = 4
+        const val WISE_KEEP_MS = 5 * 60_000L
 
         /**
          * В каком порядке пробовать источники (имена). preferred: 0 — «Авто»,
@@ -94,13 +102,14 @@ class CurrencyRepository(
 
         /** Frankfurter v2: [{"quote":"USD","rate":1.0865,...}] → курсы к EUR, с самой EUR=1 */
         fun frankfurterV2(body: String): Map<String, Double> {
-            val out = HashMap<String, Double>(); out["EUR"] = 1.0
+            // курсы — через тот же фильтр, что у остальных источников
+            val o = JsonObject()
             for (e in Gson().fromJson(body, com.google.gson.JsonArray::class.java)) {
-                val o = e.asJsonObject
-                val r = o["rate"]?.asDouble ?: continue
-                if (r > 0 && !r.isInfinite()) out[o["quote"].asString.uppercase()] = r
+                val x = e as? JsonObject ?: continue
+                val q = x["quote"]?.takeIf { it.isJsonPrimitive }?.asString ?: continue
+                x["rate"]?.let { o.add(q, it) }
             }
-            return out
+            return numRates(o) + ("EUR" to 1.0)
         }
 
         /** Ответ Wise на одну пару: {"value": 117.6, ...} */
@@ -125,17 +134,14 @@ class CurrencyRepository(
     private fun load(url: String): String {
         loader?.let { return it(url) }
         val req = Request.Builder().url(url).build()
-        client.newCall(req).execute().use { resp ->
-            check(resp.isSuccessful) { "HTTP ${resp.code}" }
-            return resp.body?.string() ?: error("пустой ответ")
-        }
+        client.newCall(req).execute().use { resp -> return Net.text(resp) }
     }
 
     private class Source(
         val urls: List<String> = emptyList(),      // несколько зеркал: пробуем по очереди
         val parse: (String) -> Map<String, Double> = { emptyMap() },
         /** свой способ загрузки вместо «адрес + разбор»: получает валюты на экране */
-        val fetch: (suspend (List<String>) -> Map<String, Double>?)? = null
+        val fetch: (suspend (List<String>, Boolean) -> Map<String, Double>?)? = null
     )
 
     private fun obj(body: String) = gson.fromJson(body, JsonObject::class.java)
@@ -164,20 +170,35 @@ class CurrencyRepository(
             ), { body -> numRates(obj(body).getAsJsonObject("eur")) }),
         // v2, курс ЕЦБ: [{date, base, quote, rate}] без самой базы EUR; v1 у Frankfurter устарел
         "Frankfurter (ECB)" to Source(listOf("https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR"), { body -> frankfurterV2(body) }),
-        "Wise" to Source(fetch = { codes -> wiseRates(codes) }),
+        "Wise" to Source(fetch = { codes, onlyNew -> wiseRates(codes, if (onlyNew) Long.MAX_VALUE else WISE_KEEP_MS) }),
     )
 
-    /** Wise отдаёт одну пару за запрос — спрашиваем только валюты на экране. */
-    private suspend fun wiseRates(codes: List<String>): Map<String, Double>? = coroutineScope {
+    /** Курсы Wise по коду: значение и когда получено. Вызовы идут с разных IO-потоков. */
+    private val wiseSeen = java.util.concurrent.ConcurrentHashMap<String, Pair<Double, Long>>()
+    private val wiseGate = Semaphore(WISE_PARALLEL)
+
+    /**
+     * Wise отдаёт одну пару за запрос — спрашиваем только валюты на экране, не больше
+     * четырёх разом и только те, чей курс старше keepMs: список из 30 валют иначе
+     * давал 30 одновременных запросов на каждое обновление.
+     */
+    private suspend fun wiseRates(codes: List<String>, keepMs: Long): Map<String, Double>? = coroutineScope {
+        val now = clock()
         val wanted = codes.filter { it != "EUR" && it.all(Char::isLetterOrDigit) }.distinct()
-        val got = wanted.map { c ->
-            async(Dispatchers.IO) {
-                c to try { wiseValue(load("https://wise.com/rates/live?source=EUR&target=$c")) } catch (_: Exception) { null }
-            }
-        }.awaitAll()
         val out = HashMap<String, Double>()
         out["EUR"] = 1.0
-        for ((c, v) in got) if (v != null) out[c] = v
+        val need = wanted.filter { c ->
+            val h = wiseSeen[c]
+            if (h != null && now - h.second in 0 until keepMs) { out[c] = h.first; false } else true
+        }
+        val got = need.map { c ->
+            async(Dispatchers.IO) {
+                wiseGate.withPermit {
+                    c to try { wiseValue(load("https://wise.com/rates/live?source=EUR&target=$c")) } catch (_: Exception) { null }
+                }
+            }
+        }.awaitAll()
+        for ((c, v) in got) if (v != null) { out[c] = v; wiseSeen[c] = v to clock() }
         if (out.size >= 2) out else null
     }
 
@@ -186,15 +207,16 @@ class CurrencyRepository(
      * @param preferred 0 = авто; 1..N = поставить этот источник первым, остальные
      *   остаются резервом (чтобы приложение не осталось без данных).
      * @param codes валюты на экране — нужны источникам, которые отдают курсы по одной паре.
+     * @param onlyNew добавили валюту: такие источники спрашивают только то, чего ещё не знают.
      */
-    suspend fun getRates(preferred: Int = 0, codes: List<String> = emptyList()): Result<RatesSnapshot> =
+    suspend fun getRates(preferred: Int = 0, codes: List<String> = emptyList(), onlyNew: Boolean = false): Result<RatesSnapshot> =
         withContext(Dispatchers.IO) {
             var lastError: Throwable? = null
             for (name in order(preferred)) {
                 val src = sources.getValue(name)
                 if (src.fetch != null) {
                     try {
-                        val rates = src.fetch.invoke(codes)
+                        val rates = src.fetch.invoke(codes, onlyNew)
                         check(rates != null && rates.size >= 2) { "слишком мало курсов" }
                         return@withContext Result.success(RatesSnapshot(rates, name))
                     } catch (e: Exception) { lastError = e }

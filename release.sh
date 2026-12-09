@@ -121,6 +121,25 @@ sed -i '' -E "s/const CACHE = 'fixe-[^']*'/const CACHE = 'fixe-v$N'/" web/sw.js
 export JAVA_HOME="$(brew --prefix openjdk@17)"
 export ANDROID_HOME="$HOME/android-sdk"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$JAVA_HOME/bin:$PATH"
+
+# Пока собирается Android и идут веб-проверки, параллельно грузится эмулятор и
+# компилируются тесты iOS (без симулятора). Сами UI-тесты платформ по-прежнему
+# идут по очереди: рядом друг с другом они не успевают (выпуск 1.63).
+SMOKE=1; [ "${SKIP_SMOKE:-0}" = "1" ] && SMOKE=0
+WORKDIR=$(mktemp -d -t fixxe-release)
+# выпуск остановился на проверке — фоновые сборки и эмулятор не оставляем висеть
+trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
+EMU_STARTED_AT=0
+if [ "$SMOKE" = 1 ] && [ "$ANDROID_CHANGED" = "1" ] && ! adb devices | grep -q "device$"; then
+  echo "→ запускаю эмулятор fixxe"
+  nohup "$ANDROID_HOME/emulator/emulator" -avd fixxe -no-snapshot -no-snapshot-save -no-boot-anim \
+    > "$WORKDIR/emulator.log" 2>&1 &
+  EMU_STARTED_AT=$(date +%s)
+fi
+if [ "$SMOKE" = 1 ]; then
+  ./tools/smoke-ios.sh build > "$WORKDIR/ios-build.log" 2>&1 &
+  IOS_BUILD_PID=$!
+fi
 ./gradlew assembleDebug
 
 APK="app/build/outputs/apk/debug/app-debug.apk"
@@ -136,11 +155,20 @@ if [ "${SKIP_SMOKE:-0}" = "1" ]; then
 else
   echo "▶ Smoke-тесты перед выпуском"
   python3 tools/check-contrast.py || { echo "✗ выпуск остановлен: цвета не проходят норму контраста"; exit 1; }
+  # веб и юнит-тесты Android (без эмулятора) — одновременно
+  ./gradlew -q testDebugUnitTest > "$WORKDIR/unit.log" 2>&1 &
+  UNIT_PID=$!
   ./tools/smoke-web.sh     || { echo "✗ выпуск остановлен: PWA не прошла проверку"; exit 1; }
-  # юнит-тесты Android: разбор сумм, источники курсов (быстро, без эмулятора)
-  ./gradlew -q testDebugUnitTest || { echo "✗ выпуск остановлен: юнит-тесты Android не прошли"; exit 1; }
+  wait "$UNIT_PID" || { cat "$WORKDIR/unit.log"; echo "✗ выпуск остановлен: юнит-тесты Android не прошли"; exit 1; }
   echo "  ✓ юнит-тесты Android"
   if [ "$ANDROID_CHANGED" = "1" ]; then
+    if [ "$EMU_STARTED_AT" != 0 ]; then
+      # загрузился — и ещё 2 минуты от старта: свежий эмулятор поначалу ловит ANR системных приложений
+      adb wait-for-device
+      until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do sleep 3; done
+      left=$(( EMU_STARTED_AT + 120 - $(date +%s) )); [ "$left" -gt 0 ] && sleep "$left"
+      echo "  ✓ эмулятор готов"
+    fi
     ./tools/smoke-android.sh || { echo "✗ выпуск остановлен: Android не прошёл проверку"; exit 1; }
     # Эмулятор больше не нужен, а рядом с ним iOS-симулятор не успевает:
     # при нагрузке ~60 UI-тесты iOS падали по таймаутам (выпуск 1.63).
@@ -149,8 +177,10 @@ else
   else
     echo "  Android smoke пропущен: код Android не менялся"
   fi
-  ./tools/smoke-ios.sh     || { echo "✗ выпуск остановлен: iOS не прошёл проверку"; exit 1; }
+  wait "$IOS_BUILD_PID" || { cat "$WORKDIR/ios-build.log"; echo "✗ выпуск остановлен: тесты iOS не собрались"; exit 1; }
+  ./tools/smoke-ios.sh test || { echo "✗ выпуск остановлен: iOS не прошёл проверку"; exit 1; }
 fi
+rm -rf "$WORKDIR"
 
 # 2c. APK для устройств без Google Play (Huawei, кастомные прошивки, AOSP).
 #    Это отдельный тип сборки: в нём есть проверка новых версий, которой НЕТ

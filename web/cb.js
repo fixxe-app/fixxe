@@ -167,7 +167,7 @@
       let code = r.code == null ? '' : String(r.code).trim();
       if (cre) { const m = code.match(cre); code = m ? m[1] : ''; }   // SEKUSDPMI → USD
       code = code.toUpperCase();
-      if (/^[A-Z]{3}$/.test(code) && r.v > 0 && r.u > 0) good.push({ ...r, code });
+      if (/^[A-Z]{3}$/.test(code) && r.v > 0 && r.u > 0 && Number.isFinite(r.v) && Number.isFinite(r.u)) good.push({ ...r, code });
     }
     // у строк своя дата: берём только самый свежий лист, выбывшие валюты отбрасываем
     const rowDates = good.map(r => r.d).filter(Boolean).sort();
@@ -227,6 +227,17 @@
     return list.date <= today && list.date >= expectedMin(bank, now);
   }
 
+  // Лист с сервера принимаем только целым по форме: строки «код → [значение, единиц]»
+  // из двух конечных положительных чисел; кривые строки отбрасываем, пустой лист — ошибка.
+  function sane(list) {
+    const rates = {};
+    for (const [c, r] of Object.entries((list && list.rates) || {}))
+      if (/^[A-Z]{3}$/.test(c) && Array.isArray(r) && r.length === 2 &&
+          r.every(x => typeof x === 'number' && Number.isFinite(x) && x > 0)) rates[c] = r;
+    if (!Object.keys(rates).length || !/^\d{4}-\d\d-\d\d$/.test((list && list.date) || '')) throw new Error('bad list');
+    return { ...list, rates, inv: !!list.inv };
+  }
+
   // Источники, которые запрашивает сам клиент: первые два подходящих платформе.
   // where: 'web' (только с CORS) или 'app'.
   const clientSources = (bank, where) => bank.src.filter(s => s[where]).slice(0, 2);
@@ -249,7 +260,7 @@
       } catch (e) { /* следующий источник */ }
     }
     try {
-      const list = await server(bank.id);
+      const list = sane(await server(bank.id));
       // сервер видит несколько источников: если он недавно проверял и новее листа
       // нет нигде (праздник), его лист и есть действующий
       const fresh = list.checked && (now - new Date(list.checked)) < 3 * 3600e3;
@@ -261,7 +272,7 @@
     throw new Error('no rates');
   }
 
-  const api = { parseXml, parseDate, fmtDate, zoned, expectedMin, validTo, num, extract, localPerOne, fillUrl, isCurrent,
+  const api = { sane, parseXml, parseDate, fmtDate, zoned, expectedMin, validTo, num, extract, localPerOne, fillUrl, isCurrent,
     clientSources, load, addDays, dow };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FxCb = api;

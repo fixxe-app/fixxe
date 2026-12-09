@@ -68,7 +68,7 @@ description: 'FIXXE è un convertitore di valute rapido e pulito, con tassi medi
   Una delle fonti di tassi di riserva: Rates By Exchange Rate API.
 
   '
-whats_new: "Cambi ufficiali per 80+ paesi: scegli in Impostazioni → Fonte dei cambi una banca centrale, oppure il cambio fiscale e doganale di Regno Unito, USA, Giappone, India, Svizzera, e vedi il cambio in vigore con la data. La ricerca dei paesi capisce ogni grafia e lingua."
+whats_new: "I cambi ufficiali coprono ora oltre 100 paesi: aggiunti Corea del Sud, Emirati Arabi Uniti, Arabia Saudita, Qatar, Uruguay, Perù, Algeria, Mongolia e altri. La ricerca trova un paese per capitale, grandi città o nome comune: Londra, Dubai, Seul."
 landing:
   credit_prefix: "Una delle fonti di tassi di riserva:"
   page_title: FIXXE — convertitore di valute

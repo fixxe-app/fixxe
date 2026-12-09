@@ -411,19 +411,6 @@
       "date": "@Date",
       "dateFmt": "MM/dd/yyyy"
      }
-    },
-    {
-     "id": "tcmb-archive",
-     "app": true,
-     "url": "https://www.tcmb.gov.tr/kurlar/{d:yyyyMM}/{d:ddMMyyyy}.xml",
-     "xml": {
-      "row": "Currency",
-      "code": "@CurrencyCode",
-      "value": "avg:ForexBuying,ForexSelling",
-      "unit": "Unit",
-      "date": "@Date",
-      "dateFmt": "MM/dd/yyyy"
-     }
     }
    ]
   },
@@ -442,19 +429,6 @@
      "id": "tcmb",
      "app": true,
      "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
-     "xml": {
-      "row": "Currency",
-      "code": "@CurrencyCode",
-      "value": "ForexBuying",
-      "unit": "Unit",
-      "date": "@Date",
-      "dateFmt": "MM/dd/yyyy"
-     }
-    },
-    {
-     "id": "tcmb-archive",
-     "app": true,
-     "url": "https://www.tcmb.gov.tr/kurlar/{d:yyyyMM}/{d:ddMMyyyy}.xml",
      "xml": {
       "row": "Currency",
       "code": "@CurrencyCode",
@@ -1618,6 +1592,642 @@
      "value": 2,
      "dateRe": "(\\d{2}/\\d{2}/\\d{4})",
      "dateFmt": "dd/MM/yyyy"
+    }
+   ]
+  },
+  {
+   "id": "smbs",
+   "country": "KR",
+   "cur": "KRW",
+   "name": "Seoul Money Brokerage Services",
+   "short": "SMBS",
+   "tz": "Asia/Seoul",
+   "days": "12345",
+   "pub": "09:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "smbs",
+     "custom": "smbs",
+     "url": "http://www.smbs.biz/Flash/TodayExRate_flash.jsp?tr_date={d:yyyy-MM-dd}",
+     "enc": "euc-kr",
+     "u100": [
+      "JPY",
+      "IDR",
+      "VND"
+     ]
+    },
+    {
+     "id": "koreaexim",
+     "custom": "exim",
+     "url": "https://www.koreaexim.go.kr/wg/HPHKWG057M01?searchdate={d:yyyy-MM-dd}",
+     "value": 6,
+     "cookies": true
+    }
+   ]
+  },
+  {
+   "id": "kcs",
+   "country": "KR",
+   "cur": "KRW",
+   "name": "Korea Customs Service",
+   "short": "KCS",
+   "variant": "customs",
+   "period": "week",
+   "tz": "Asia/Seoul",
+   "days": "7",
+   "pub": "00:00",
+   "src": [
+    {
+     "id": "unipass",
+     "app": true,
+     "url": "https://unipass.customs.go.kr/csp/myc/bsopspptinfo/dclrSpptInfo/WeekFxrtQryCtr/retrieveWeekFxrt.do?aplyDt={d:yyyy-MM-dd}&weekFxrtTpcd=2&pageIndex=1&pageUnit=100",
+     "json": {
+      "rows": "items",
+      "code": "currCd",
+      "value": "weekFxrt",
+      "date": "aplyDtStrtDd"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bol",
+   "country": "LA",
+   "cur": "LAK",
+   "name": "Bank of the Lao P.D.R.",
+   "short": "BOL",
+   "tz": "Asia/Vientiane",
+   "days": "12345",
+   "pub": "09:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "bol-html",
+     "custom": "rx",
+     "url": "https://www.bol.gov.la/en/referenceRate",
+     "code": "USD",
+     "re": "<td>(?<v>\\d{1,3}(?:[.,]\\d{3})+)</td>\\s*<td>KIP/USD</td>\\s*<td>[^<]*</td>\\s*<td>(?<d>\\d{2}-\\d{2}-\\d{4})</td>",
+     "thou": ".,",
+     "dateFmt": "dd-MM-yyyy"
+    }
+   ]
+  },
+  {
+   "id": "bom",
+   "country": "MN",
+   "cur": "MNT",
+   "name": "Bank of Mongolia",
+   "short": "BOM",
+   "tz": "Asia/Ulaanbaatar",
+   "days": "12345",
+   "pub": "17:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "bom",
+     "custom": "bom",
+     "url": "https://www.mongolbank.mn/en/currency-rates/data"
+    }
+   ]
+  },
+  {
+   "id": "bcu",
+   "country": "UY",
+   "cur": "UYU",
+   "name": "Banco Central del Uruguay",
+   "short": "BCU",
+   "tz": "America/Montevideo",
+   "days": "12345",
+   "pub": "17:00",
+   "fk": "BCU",
+   "src": [],
+   "srv": [
+    {
+     "id": "bcu-soap",
+     "custom": "bcu",
+     "url": "https://cotizaciones.bcu.gub.uy/wscotizaciones/servlet/awsbcucotizaciones",
+     "xml": {
+      "row": "datoscotizaciones.dato",
+      "code": "CodigoISO",
+      "codeRe": "^([A-Z]{3})",
+      "value": "TCV",
+      "rowDate": "Fecha"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cbuae",
+   "country": "AE",
+   "cur": "AED",
+   "name": "Central Bank of the UAE",
+   "short": "CBUAE",
+   "tz": "Asia/Dubai",
+   "days": "12345",
+   "pub": "18:30",
+   "src": [],
+   "srv": [
+    {
+     "id": "cbuae-html",
+     "custom": "html",
+     "url": "https://centralbank.ae/umbraco/Surface/Exchange/GetExchangeRateAllCurrency",
+     "code": 1,
+     "value": 2,
+     "names": {
+      "US Dollar": "USD",
+      "Argentine Peso": "ARS",
+      "Australian Dollar": "AUD",
+      "Bangladesh Taka": "BDT",
+      "Bahrani Dinar": "BHD",
+      "Brunei Dollar": "BND",
+      "Brazilian Real": "BRL",
+      "Botswana Pula": "BWP",
+      "Belarus Rouble": "BYN",
+      "Canadian Dollar": "CAD",
+      "Swiss Franc": "CHF",
+      "Chilean Peso": "CLP",
+      "Chinese Yuan": "CNY",
+      "Colombian Peso": "COP",
+      "Czech Koruna": "CZK",
+      "Danish Krone": "DKK",
+      "Algerian Dinar": "DZD",
+      "Egypt Pound": "EGP",
+      "Euro": "EUR",
+      "GB Pound": "GBP",
+      "Hongkong Dollar": "HKD",
+      "Hungarian Forint": "HUF",
+      "Indian Rupee": "INR",
+      "Iceland Krona": "ISK",
+      "Jordan Dinar": "JOD",
+      "Japanese Yen": "JPY",
+      "Kenya Shilling": "KES",
+      "Korean Won": "KRW",
+      "Kuwaiti Dinar": "KWD",
+      "Kazakhstan Tenge": "KZT",
+      "Lebanon Pound": "LBP",
+      "Sri Lanka Rupee": "LKR",
+      "Moroccan Dirham": "MAD",
+      "Macedonia Denar": "MKD",
+      "Mexican Peso": "MXN",
+      "Malaysia Ringgit": "MYR",
+      "Nigerian Naira": "NGN",
+      "Norwegian Krone": "NOK",
+      "NewZealand Dollar": "NZD",
+      "Omani Rial": "OMR",
+      "Peru Sol": "PEN",
+      "Philippine Piso": "PHP",
+      "Pakistan Rupee": "PKR",
+      "Polish Zloty": "PLN",
+      "Qatari Riyal": "QAR",
+      "Serbian Dinar": "RSD",
+      "Russia Rouble": "RUB",
+      "Saudi Riyal": "SAR",
+      "Sudanese Pound": "SDG",
+      "Swedish Krona": "SEK",
+      "Singapore Dollar": "SGD",
+      "Thai Baht": "THB",
+      "Tunisian Dinar": "TND",
+      "Turkish Lira": "TRY",
+      "Trin Tob Dollar": "TTD",
+      "Taiwan Dollar": "TWD",
+      "Tanzania Shilling": "TZS",
+      "Uganda Shilling": "UGX",
+      "Vietnam Dong": "VND",
+      "Yemen Rial": "YER",
+      "South Africa Rand": "ZAR",
+      "Zambian Kwacha": "ZMW",
+      "Azerbaijan manat": "AZN",
+      "Bulgarian lev": "BGN",
+      "Ethiopian birr": "ETB",
+      "Iraqi dinar": "IQD",
+      "Israeli new shekel": "ILS",
+      "Libyan dinar": "LYD",
+      "Mauritian rupee": "MUR",
+      "Nepalese rupee": "NPR",
+      "Romanian leu": "RON",
+      "Turkmen manat": "TMT",
+      "Uzbekistani som": "UZS"
+     },
+     "dateRe": "Last updated:\\s*\\p{L}+\\s+(\\d{1,2} \\p{L}+ \\d{4})",
+     "dateFmt": "dd MMMM yyyy"
+    }
+   ]
+  },
+  {
+   "id": "sama",
+   "country": "SA",
+   "cur": "SAR",
+   "name": "Saudi Central Bank",
+   "short": "SAMA",
+   "tz": "Asia/Riyadh",
+   "days": "1234567",
+   "pub": "00:00",
+   "fk": "SAMA",
+   "src": [
+    {
+     "id": "sama-date",
+     "app": true,
+     "url": "https://www.sama.gov.sa/en-US/_LAYOUTS/15/SAMA.Portal/PortalHandler.ashx?op=filterCurrenciesWithCount&isArabic=false&code=&date={d:dd/MM/yyyy}&page=0&limit=100",
+     "json": {
+      "rows": "data",
+      "code": "CurrencyCode",
+      "codeRe": "^([A-Z]{3})=$",
+      "value": "CurrencyRate",
+      "rowDate": "CurrencyDate"
+     }
+    },
+    {
+     "id": "sama-latest",
+     "app": true,
+     "url": "https://www.sama.gov.sa/en-US/_LAYOUTS/15/SAMA.Portal/PortalHandler.ashx?op=filterCurrenciesWithCount&isArabic=false&code=&date=&page=0&limit=100",
+     "json": {
+      "rows": "data",
+      "code": "CurrencyCode",
+      "codeRe": "^([A-Z]{3})=$",
+      "value": "CurrencyRate",
+      "rowDate": "CurrencyDate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qcb",
+   "country": "QA",
+   "cur": "QAR",
+   "name": "Qatar Central Bank",
+   "short": "QCB",
+   "tz": "Asia/Qatar",
+   "days": "1234567",
+   "pub": "10:30",
+   "src": [
+    {
+     "id": "qcb",
+     "app": true,
+     "url": "https://www.qcb.gov.qa/_api/web/lists/getbytitle('ExchangeRates')/items?$top=18&$orderby=ID%20desc&$select=CURR_CODE,RATE_AMOUT,RATE_DATETIME",
+     "xml": {
+      "row": "properties",
+      "code": "CURR_CODE",
+      "value": "RATE_AMOUT",
+      "rowDate": "RATE_DATETIME"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bceao",
+   "country": "SN",
+   "multi": true,
+   "cur": "XOF",
+   "name": "Central Bank of West African States",
+   "short": "BCEAO",
+   "tz": "Africa/Dakar",
+   "days": "12345",
+   "pub": "12:00",
+   "fk": "BCEAO",
+   "src": [],
+   "srv": [
+    {
+     "id": "bceao-html",
+     "custom": "html",
+     "url": "https://www.bceao.int/fr/cours/cours-de-reference-des-principales-devises-contre-Franc-CFA",
+     "code": 0,
+     "value": 1,
+     "dec": ",",
+     "names": {
+      "Euro": "EUR",
+      "Dollar us": "USD",
+      "Yen japonais": "JPY",
+      "Couronne danoise": "DKK",
+      "Couronne suédoise": "SEK",
+      "Livre sterling": "GBP",
+      "Couronne norvégienne": "NOK",
+      "Couronne thèque": "CZK",
+      "Couronne tchèque": "CZK",
+      "Forint hongrois": "HUF",
+      "Zloty polonais": "PLN",
+      "Franc suisse": "CHF",
+      "Dollar canadien": "CAD",
+      "Dollar australien": "AUD",
+      "Dollar néo-zélandais": "NZD",
+      "Rand sud-africain": "ZAR",
+      "Yuan chinois": "CNY",
+      "Roupie Indienne": "INR",
+      "Baht thailandais": "THB",
+      "Real brésilien": "BRL",
+      "Dollar singapourien": "SGD",
+      "Nouvelle livre turque": "TRY",
+      "Dirham Emirats Arabes Unis": "AED",
+      "Nouveau Shekel": "ILS",
+      "Won Coréen": "KRW",
+      "Dollar Hong Kong": "HKD",
+      "Ryal Saudien": "SAR",
+      "Dinar Koweitien": "KWD"
+     },
+     "dateRe": "Cours des devises du \\p{L}+ (\\d{1,2} \\p{L}+ \\d{4})",
+     "dateFmt": "dd MMMM yyyy"
+    }
+   ],
+   "names": {
+    "en": "West Africa",
+    "ru": "Западная Африка",
+    "sr": "Западна Африка",
+    "bs": "Zapadna Afrika",
+    "hr": "Zapadna Afrika",
+    "mk": "Западна Африка",
+    "bg": "Западна Африка",
+    "sl": "Zahodna Afrika",
+    "cs": "Západní Afrika",
+    "sk": "Západná Afrika",
+    "pl": "Afryka Zachodnia",
+    "de": "Westafrika",
+    "nl": "West-Afrika",
+    "da": "Vestafrika",
+    "nb": "Vest-Afrika",
+    "sv": "Västafrika",
+    "fi": "Länsi-Afrikka",
+    "et": "Lääne-Aafrika",
+    "lv": "Rietumāfrika",
+    "lt": "Vakarų Afrika",
+    "fr": "Afrique de l’Ouest",
+    "es": "África Occidental",
+    "pt": "África Ocidental",
+    "it": "Africa occidentale",
+    "ro": "Africa de Vest",
+    "hu": "Nyugat-Afrika",
+    "el": "Δυτική Αφρική",
+    "sq": "Afrika Perëndimore",
+    "tr": "Batı Afrika",
+    "ka": "დასავლეთ აფრიკა",
+    "ar": "غرب أفريقيا",
+    "he": "מערב אפריקה",
+    "fa": "غرب آفریقا",
+    "hi": "पश्चिम अफ़्रीका",
+    "th": "แอฟริกาตะวันตก",
+    "vi": "Tây Phi",
+    "id": "Afrika Barat",
+    "ja": "西アフリカ",
+    "ko": "서아프리카",
+    "zh": "西非"
+   }
+  },
+  {
+   "id": "eccb",
+   "country": "KN",
+   "multi": true,
+   "cur": "XCD",
+   "name": "Eastern Caribbean Central Bank",
+   "short": "ECCB",
+   "tz": "America/St_Kitts",
+   "days": "1234567",
+   "pub": "12:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "eccb-html",
+     "custom": "eccb",
+     "headers": {
+      "User-Agent": "Mozilla/5.0 (compatible; FIXXE-rates/1; +https://fixxe.app)"
+     },
+     "url": "https://www.eccb-centralbank.org/exchange-rates",
+     "names": {
+      "ae": "AED",
+      "au": "AUD",
+      "bb": "BBD",
+      "bz": "BZD",
+      "ca": "CAD",
+      "ch": "CHF",
+      "cn": "CNY",
+      "dk": "DKK",
+      "eu": "EUR",
+      "gb": "GBP",
+      "gy": "GYD",
+      "jm": "JMD",
+      "jp": "JPY",
+      "kr": "KRW",
+      "kw": "KWD",
+      "no": "NOK",
+      "nz": "NZD",
+      "se": "SEK",
+      "tt": "TTD",
+      "us": "USD"
+     }
+    }
+   ],
+   "names": {
+    "en": "Eastern Caribbean",
+    "ru": "Восточные Карибы",
+    "sr": "Источни Кариби",
+    "bs": "Istočni Karibi",
+    "hr": "Istočni Karibi",
+    "mk": "Источни Кариби",
+    "bg": "Източни Кариби",
+    "sl": "Vzhodni Karibi",
+    "cs": "Východní Karibik",
+    "sk": "Východný Karibik",
+    "pl": "Karaiby Wschodnie",
+    "de": "Ostkaribik",
+    "nl": "Oost-Caribisch gebied",
+    "da": "Østcaribien",
+    "nb": "Øst-Karibia",
+    "sv": "Östra Karibien",
+    "fi": "Itä-Karibia",
+    "et": "Ida-Kariibi",
+    "lv": "Austrumkarības",
+    "lt": "Rytų Karibai",
+    "fr": "Caraïbes orientales",
+    "es": "Caribe Oriental",
+    "pt": "Caribe Oriental",
+    "it": "Caraibi orientali",
+    "ro": "Caraibele de Est",
+    "hu": "Kelet-Karib-térség",
+    "el": "Ανατολική Καραϊβική",
+    "sq": "Karaibet Lindore",
+    "tr": "Doğu Karayipler",
+    "ka": "აღმოსავლეთ კარიბი",
+    "ar": "شرق الكاريبي",
+    "he": "מזרח הקריביים",
+    "fa": "شرق کارائیب",
+    "hi": "पूर्वी कैरिबियन",
+    "th": "แคริบเบียนตะวันออก",
+    "vi": "Đông Caribe",
+    "id": "Karibia Timur",
+    "ja": "東カリブ",
+    "ko": "동카리브",
+    "zh": "东加勒比"
+   }
+  },
+  {
+   "id": "cbtt",
+   "country": "TT",
+   "cur": "TTD",
+   "name": "Central Bank of Trinidad and Tobago",
+   "short": "CBTT",
+   "tz": "America/Port_of_Spain",
+   "days": "12345",
+   "pub": "00:00",
+   "fk": "CBTT",
+   "src": []
+  },
+  {
+   "id": "sunat",
+   "country": "PE",
+   "cur": "PEN",
+   "name": "National Superintendency of Customs and Tax Administration",
+   "short": "SUNAT",
+   "variant": "tax",
+   "tz": "America/Lima",
+   "days": "1234567",
+   "pub": "11:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "sunat-txt",
+     "custom": "re",
+     "url": "https://www.sunat.gob.pe/a/txt/tipoCambio.txt",
+     "codeConst": "USD",
+     "re": "(?<d>\\d{2})/(?<m>\\d{2})/(?<y>\\d{4})\\|(?<v>[\\d.]+)\\|(?<v2>[\\d.]+)\\|"
+    }
+   ]
+  },
+  {
+   "id": "bcrd",
+   "country": "DO",
+   "cur": "DOP",
+   "name": "Central Bank of the Dominican Republic",
+   "short": "BCRD",
+   "tz": "America/Santo_Domingo",
+   "days": "12345",
+   "pub": "17:30",
+   "src": [],
+   "srv": [
+    {
+     "id": "bcrd-home",
+     "custom": "re",
+     "url": "https://www.bancentral.gov.do/",
+     "codeConst": "USD",
+     "dateRe": "Tipo de cambio</strong><br\\s*/?><small><span[^>]*>(?<d>\\d{1,2}) de (?<m>[A-Za-zé]+) (?<y>\\d{4})</span>",
+     "until": "</table>",
+     "re": "<small>Compra</small>\\s*<h5>\\s*(?<v>[\\d.,]+)\\s*</h5>[\\s\\S]{0,200}?<small>Venta</small>\\s*<h5>\\s*(?<v2>[\\d.,]+)\\s*</h5>"
+    }
+   ]
+  },
+  {
+   "id": "banguat",
+   "country": "GT",
+   "cur": "GTQ",
+   "name": "Bank of Guatemala",
+   "short": "BANGUAT",
+   "tz": "America/Guatemala",
+   "days": "1234567",
+   "pub": "00:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "banguat-soap",
+     "custom": "re",
+     "url": "https://www.banguat.gob.gt/variables/ws/TipoCambio.asmx",
+     "post": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><TipoCambioDia xmlns=\"http://www.banguat.gob.gt/variables/ws/\"/></soap:Body></soap:Envelope>",
+     "headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "\"http://www.banguat.gob.gt/variables/ws/TipoCambioDia\""
+     },
+     "codeConst": "USD",
+     "re": "<VarDolar><fecha>(?<d>\\d{2})/(?<m>\\d{2})/(?<y>\\d{4})</fecha><referencia>(?<v>[\\d.]+)</referencia>"
+    }
+   ]
+  },
+  {
+   "id": "bch",
+   "country": "HN",
+   "cur": "HNL",
+   "name": "Central Bank of Honduras",
+   "short": "BCH",
+   "tz": "America/Tegucigalpa",
+   "days": "23456",
+   "pub": "01:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "bch-list",
+     "custom": "re",
+     "url": "https://www.bch.hn/_api/web/lists(guid'08a9876c-c6f1-4e73-8d13-0039b0442fab')/items?$select=Fecha,Valor&$orderby=Fecha%20desc&$top=5",
+     "headers": {
+      "Accept": "application/json;odata=nometadata"
+     },
+     "codeConst": "USD",
+     "re": "\"Fecha\":\"(?<y>\\d{4})-(?<m>\\d{2})-(?<d>\\d{2})T[^\"]*\",\"Valor\":(?<v>[\\d.]+)"
+    }
+   ]
+  },
+  {
+   "id": "bcn",
+   "country": "NI",
+   "cur": "NIO",
+   "name": "Central Bank of Nicaragua",
+   "short": "BCN",
+   "tz": "America/Managua",
+   "days": "1234567",
+   "pub": "00:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "bcn-soap",
+     "custom": "re",
+     "url": "https://servicios.bcn.gob.ni/Tc_Servicio/ServicioTC.asmx",
+     "post": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><RecuperaTC_Mes xmlns=\"http://servicios.bcn.gob.ni/\"><Ano>{d:yyyy}</Ano><Mes>{d:MM}</Mes></RecuperaTC_Mes></soap:Body></soap:Envelope>",
+     "headers": {
+      "Content-Type": "text/xml; charset=utf-8",
+      "SOAPAction": "\"http://servicios.bcn.gob.ni/RecuperaTC_Mes\""
+     },
+     "codeConst": "USD",
+     "re": "<Fecha>(?<y>\\d{4})-(?<m>\\d{2})-(?<d>\\d{2})</Fecha><Valor>(?<v>[\\d.]+)</Valor>"
+    }
+   ]
+  },
+  {
+   "id": "boal",
+   "country": "AL",
+   "cur": "ALL",
+   "name": "Bank of Albania",
+   "short": "BOAL",
+   "tz": "Europe/Tirane",
+   "days": "12345",
+   "pub": "12:30",
+   "src": [],
+   "srv": [
+    {
+     "id": "boal-html",
+     "custom": "re",
+     "url": "https://www.bankofalbania.org/Markets/Official_exchange_rate/",
+     "dateRe": "Last update:</span>&nbsp;<span[^>]*><b>(?<d>\\d{2})\\.(?<m>\\d{2})\\.(?<y>\\d{4})</b>",
+     "until": "</TABLE>",
+     "re": "<TD nowrap>[^<]*?(?:\\((?<u>\\d+)\\))?\\s*</TD>\\s*<TD nowrap>(?<c>(?!SDR|CNH|XA[UG])[A-Z]{3})</TD>\\s*<td[^>]*>(?<v>[\\d.,]+)</td>"
+    }
+   ]
+  },
+  {
+   "id": "boa",
+   "country": "DZ",
+   "cur": "DZD",
+   "name": "Bank of Algeria",
+   "short": "BOA",
+   "tz": "Africa/Algiers",
+   "days": "12345",
+   "pub": "00:00",
+   "fk": "BOA",
+   "src": [],
+   "srv": [
+    {
+     "id": "boa-html",
+     "custom": "re",
+     "url": "https://www.bank-of-algeria.dz/taux-de-change-journalier/",
+     "dateRe": "<th>(?<d>\\d{2})-(?<m>\\d{2})-(?<y>\\d{4})</th>",
+     "until": "</table>",
+     "re": "<td>(?<c>(?!SDR)[A-Z]{3})</td><td>(?<v>[\\d.,]+)</td>",
+     "units": {
+      "JPY": 100
+     }
     }
    ]
   }

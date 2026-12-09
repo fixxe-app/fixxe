@@ -68,7 +68,7 @@ description: 'FIXXE on nopea ja selkeä valuuttamuunnin, jossa on ajantasaiset k
   Yksi varakurssilähteistä: Rates By Exchange Rate API.
 
   '
-whats_new: "Viralliset kurssit yli 80 maalle: valitse kohdasta Asetukset → Kurssilähde keskuspankki – tai Ison-Britannian, Yhdysvaltain, Japanin, Intian tai Sveitsin vero- ja tullikurssi – ja näe voimassa oleva kurssi päivämäärineen. Maahaku ymmärtää kaikki kirjoitusasut ja kielet."
+whats_new: "Viralliset kurssit nyt yli 100 maalle: uusina Etelä-Korea, Arabiemiirikunnat, Saudi-Arabia, Qatar, Uruguay, Peru, Algeria, Mongolia ja muita. Haku löytää maan myös pääkaupungin, suurkaupunkien tai arkinimen perusteella — Lontoo, Dubai, Soul."
 landing:
   credit_prefix: "Yksi varakurssilähteistä:"
   page_title: FIXXE — valuuttamuunnin

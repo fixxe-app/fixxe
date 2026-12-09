@@ -68,7 +68,7 @@ description: 'FIXXE to szybki, przejrzysty przelicznik walut z aktualnymi kursam
   Jedno z zapasowych źródeł kursów: Rates By Exchange Rate API.
 
   '
-whats_new: "Oficjalne kursy dla 80+ krajów: w Ustawieniach → Źródło kursów wybierz bank centralny — albo kurs podatkowy i celny Wielkiej Brytanii, USA, Japonii, Indii, Szwajcarii — i zobacz obowiązujący kurs z datą. Wyszukiwanie krajów rozumie każdą pisownię i język."
+whats_new: "Oficjalne kursy obejmują teraz ponad 100 krajów: dodano Koreę Południową, ZEA, Arabię Saudyjską, Katar, Urugwaj, Peru, Algierię, Mongolię i inne. Wyszukiwarka znajdzie kraj po stolicy, dużych miastach lub potocznej nazwie — Londyn, Dubaj, Seul."
 landing:
   credit_prefix: "Jedno z zapasowych źródeł kursów:"
   page_title: FIXXE — przelicznik walut

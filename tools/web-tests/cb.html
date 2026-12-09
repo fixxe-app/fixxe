@@ -50,7 +50,7 @@
       try {
         const l = await C.load(bank(c.bank), 'app', async (url, s) => { const f = c.responses[url]; if (!f) throw 0; return text(f, s && s.enc); },
           async () => { if (!c.server) throw 0; return JSON.parse(await text(c.server)); }, new Date(c.now));
-        got = { date: l.date, src: l.src, current: l.current };
+        got = { date: l.date, src: l.src, current: l.current, n: Object.keys(l.rates).length };
       } catch (e) { got = { error: true }; }
       if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push(`цепочка «${c.name}»: ${JSON.stringify(got)}`);
     }

@@ -68,7 +68,7 @@ description: 'FIXXE je hiter in pregleden pretvornik valut z živimi srednjimi t
   Eden od rezervnih virov tečajev: Rates By Exchange Rate API.
 
   '
-whats_new: "Uradni tečaji za 80+ držav: v »Nastavitve → Vir tečajev« izberite centralno banko — ali davčni in carinski tečaj Združenega kraljestva, ZDA, Japonske, Indije, Švice — in si oglejte veljavni tečaj z datumom. Iskanje držav razume vsak zapis in jezik."
+whats_new: "Uradni tečaji zdaj za 100+ držav: dodane so Južna Koreja, ZAE, Savdska Arabija, Katar, Urugvaj, Peru, Alžirija, Mongolija in druge. Iskanje najde državo tudi po glavnem mestu, velikih mestih ali običajnem imenu — London, Dubaj, Seul."
 landing:
   credit_prefix: "Eden od rezervnih virov tečajev:"
   page_title: FIXXE — pretvornik valut

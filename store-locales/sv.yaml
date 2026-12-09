@@ -68,7 +68,7 @@ description: 'FIXXE är en snabb och ren valutaomvandlare med aktuella mittkurse
   En av reservkällorna för kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Officiella kurser för 80+ länder: välj under Inställningar → Kurskälla en centralbank – eller skatte- och tullkursen för Storbritannien, USA, Japan, Indien, Schweiz – och se gällande kurs med datum. Landsökningen förstår alla stavningar och språk."
+whats_new: "Officiella kurser täcker nu 100+ länder: nya är Sydkorea, Förenade Arabemiraten, Saudiarabien, Qatar, Uruguay, Peru, Algeriet, Mongoliet med flera. Sökningen hittar ett land via huvudstad, storstäder eller vardagligt namn — London, Dubai, Seoul."
 landing:
   credit_prefix: "En av reservkällorna för kurser:"
   page_title: FIXXE — valutaomvandlare

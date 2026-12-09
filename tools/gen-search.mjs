@@ -17,6 +17,7 @@ const ctx = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'web/currency-data.js'), 'utf8') +
   ';this.NAMES=NAMES;this.SYMBOLS=SYMBOLS;this.LANGUAGES=LANGUAGES;', ctx);
 const extra = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/search/extra.json'), 'utf8'));
+const places = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/search/places.json'), 'utf8'));   // tools/search/gen-places.mjs
 const LANGS = [...ctx.LANGUAGES.map(([tag]) => tag), 'sr-Latn', 'sr-Cyrl', 'zh-Hant'];
 
 const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
@@ -73,6 +74,8 @@ for (const c of codes) {
     countries.push([r, a3, rn.en.of(r) || r]);
     for (const L of ['en', ...LANGS]) add(rn[L].of(r));
   }
+  // разговорные названия стран, столицы и крупные города: «UK», «London», «Dubai»
+  for (const [r] of countries) for (const t of places[r] || []) add(t);
   if (!en && terms.length === 0 && countries.length === 0) continue;
   const e = { n: en, t: terms };
   if (countries.length) e.k = countries;

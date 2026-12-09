@@ -73,7 +73,7 @@ description: 'FIXXE is a fast, clean currency converter and currency calculator 
   One of the backup rate sources: Rates By Exchange Rate API.
 
   '
-whats_new: "Official rates for 80+ countries: choose a central bank — or the tax or customs rate of the UK, US, Japan, India or Switzerland — under Settings → Rate source, and see the rate in force with its date. Country search understands any spelling and language."
+whats_new: "Official rates now cover 100+ countries: added South Korea, the UAE, Saudi Arabia, Qatar, Uruguay, Peru, Algeria, Mongolia and more. Search finds a country by its capital, big cities or everyday name — London, Dubai, Seoul."
 landing:
   credit_prefix: "One of the backup rate sources:"
   page_title: FIXXE — currency converter

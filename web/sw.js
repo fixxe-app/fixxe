@@ -1,5 +1,5 @@
 // FIXXE service worker — offline app shell + fresh rates
-const CACHE = 'fixe-v74';
+const CACHE = 'fixe-v75';
 const SHELL = [
   './', './index.html', './styles.css', './app.js',
   './i18n.js', './currency-data.js', './search.js', './cb.js', './cb-banks.json', './cb-search.json', './manifest.webmanifest',

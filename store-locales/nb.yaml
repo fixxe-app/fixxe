@@ -68,7 +68,7 @@ description: 'FIXXE er en rask og ryddig valutakalkulator med ferske middelkurse
   En av reservekildene for kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Offisielle kurser for 80+ land: velg under Innstillinger → Kurskilde en sentralbank – eller skatte- og tollkursen for UK, USA, Japan, India, Sveits – og se gjeldende kurs med dato. Landsøket forstår enhver stavemåte og ethvert språk."
+whats_new: "Offisielle kurser dekker nå 100+ land: nye er Sør-Korea, De forente arabiske emirater, Saudi-Arabia, Qatar, Uruguay, Peru, Algerie, Mongolia og flere. Søket finner et land via hovedstad, storbyer eller vanlig navn — London, Dubai, Seoul."
 landing:
   credit_prefix: "En av reservekildene for kurser:"
   page_title: FIXXE — valutakalkulator

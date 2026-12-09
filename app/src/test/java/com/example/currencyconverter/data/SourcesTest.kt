@@ -98,6 +98,37 @@ class SourcesTest {
                            "https://wise.com/rates/live?source=EUR&target=USD"), asked.toSet())
     }
 
+    @Test fun wise_atMostFourAtOnce() = runBlocking {
+        val inFlight = java.util.concurrent.atomic.AtomicInteger()
+        val peak = java.util.concurrent.atomic.AtomicInteger()
+        val codes = listOf("EUR", "USD", "RSD", "GEL", "ILS", "TJS", "CHF", "GBP", "JPY", "PLN", "CZK")
+        val snap = CurrencyRepository { _ ->
+            val n = inFlight.incrementAndGet(); peak.accumulateAndGet(n, ::maxOf)
+            Thread.sleep(60); inFlight.decrementAndGet()
+            """{"value":2.0}"""
+        }.getRates(wise, codes).getOrThrow()
+        assertEquals(codes.size, snap.rates.size)
+        assertTrue("одновременно ${peak.get()} запросов к Wise", peak.get() in 2..CurrencyRepository.WISE_PARALLEL)
+    }
+
+    @Test fun wise_remembersPairs_andAsksOnlyNewCode() = runBlocking {
+        var now = 1_000_000L
+        val asked = askedList()
+        val r = CurrencyRepository({ now }) { url -> asked.add(url.substringAfter("target=")); """{"value":3.0}""" }
+        r.getRates(wise, listOf("EUR", "USD", "RSD")).getOrThrow()
+        assertEquals(listOf("RSD", "USD"), asked.sorted())
+        asked.clear()
+        // добавили валюту: спрашиваем только её, даже если остальным больше 5 минут
+        now += 10 * 60_000L
+        val snap = r.getRates(wise, listOf("EUR", "USD", "RSD", "JPY"), onlyNew = true).getOrThrow()
+        assertEquals(listOf("JPY"), asked.toList())
+        assertEquals(setOf("EUR", "USD", "RSD", "JPY"), snap.rates.keys)
+        asked.clear()
+        now += 60_000L
+        r.getRates(wise, listOf("EUR", "USD", "RSD", "JPY")).getOrThrow()
+        assertEquals("JPY моложе 5 минут — не спрашиваем", listOf("RSD", "USD"), asked.sorted())
+    }
+
     @Test fun savedChoice_movesToNewNumbering() {
         // до 1.65: 1 — ExchangeRate-API, 2 — F.A., 3 — Frankfurter
         assertEquals(listOf(0, 3, 4, 5), listOf(0, 1, 2, 3).map { CurrencyRepository.migrateSource(it, 1) })

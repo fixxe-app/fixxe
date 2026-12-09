@@ -6,7 +6,7 @@ import XCTest
 final class RatesSourcesTests: XCTestCase {
 
     private var savedLoader: ((String) async throws -> Data)!
-    override func setUp() { savedLoader = RatesService.loader }
+    override func setUp() { savedLoader = RatesService.loader; RatesService.wiseMemo.clear() }
     override func tearDown() { RatesService.loader = savedLoader }
 
     /// запросы уходят параллельно — запись под замком
@@ -39,6 +39,50 @@ final class RatesSourcesTests: XCTestCase {
         // отказ решает именно поле success, даже если в ответе что-то похожее на курсы
         XCTAssertThrowsError(try RatesService.sources[1].parse(json(#"{"success":false,"rates":{"EUR":1,"USD":9}}"#)),
                              "FXRatesAPI: success=false с курсами принят за успешный ответ")
+    }
+
+    /// Один фильтр у всех источников: у ExchangeRate-API его не было вовсе
+    func testEverySourceDropsBadNumbers() throws {
+        XCTAssertEqual(RatesService.numRates(["INF": Double.infinity, "NAN": Double.nan, "T": true, "OK": 2]), ["OK": 2])
+        let er = try RatesService.sources[2].parse(json(
+            #"{"result":"success","rates":{"EUR":1,"USD":1.1,"ZER":0,"NEG":-1,"BAD":"x","NUL":null}}"#))
+        XCTAssertEqual(RatesService.sources[2].name, "ExchangeRate-API")
+        XCTAssertEqual(er, ["EUR": 1, "USD": 1.1])
+        let fa = try RatesService.sources[3].parse(json(#"{"eur":{"eur":1,"usd":1.1,"zer":0,"neg":-3,"bad":"x"}}"#))
+        XCTAssertEqual(fa, ["EUR": 1, "USD": 1.1])
+        XCTAssertEqual(try RatesService.frankfurterV2(json(
+            #"[{"quote":"USD","rate":1.1},{"quote":"JPY","rate":0},{"quote":"GBP","rate":-1},{"quote":"CHF","rate":"x"}]"#)),
+                       ["EUR": 1, "USD": 1.1])
+    }
+
+    /// счётчик одновременных запросов (идут из группы задач — под замком)
+    private final class InFlight {
+        private let lock = NSLock(); private var now = 0, top = 0, list: [String] = []
+        func enter(_ u: String) { lock.lock(); now += 1; top = max(top, now); list.append(u); lock.unlock() }
+        func leave() { lock.lock(); now -= 1; lock.unlock() }
+        func reset() { lock.lock(); top = 0; list = []; lock.unlock() }
+        var peak: Int { lock.lock(); defer { lock.unlock() }; return top }
+        var urls: [String] { lock.lock(); defer { lock.unlock() }; return list }
+    }
+
+    func testWiseAsksAtMostFourAtOnceAndOnlyNewCodes() async {
+        let f = InFlight()
+        RatesService.loader = { url in
+            guard url.contains("wise.com") else { throw RatesError.allFailed }
+            f.enter(url); defer { f.leave() }
+            try await Task.sleep(nanoseconds: 50_000_000)
+            return Data(#"{"value":2.5}"#.utf8)
+        }
+        let codes = ["EUR", "USD", "GBP", "CHF", "JPY", "RSD", "PLN", "CZK", "HUF", "SEK", "NOK", "DKK"]
+        let r = await RatesService.wiseRates(codes)
+        XCTAssertEqual(r?.count, 12)
+        XCTAssertEqual(f.urls.count, 11, "по запросу на валюту, кроме EUR")
+        XCTAssertLessThanOrEqual(f.peak, 4, "одновременно больше 4 запросов к Wise")
+        // добавили валюту: остальные курсы свежие (5 минут) — спрашиваем только её
+        f.reset()
+        let r2 = await RatesService.wiseRates(codes + ["TRY"])
+        XCTAssertEqual(r2?.count, 13)
+        XCTAssertEqual(f.urls, ["https://wise.com/rates/live?source=EUR&target=TRY"])
     }
 
     func testAutoOrderIsLiveFirstAndSkipsManualOnly() {
@@ -89,5 +133,139 @@ final class RatesSourcesTests: XCTestCase {
         XCTAssertEqual(RatesService.sources[5 - 1].name, "Frankfurter (ECB)")
         XCTAssertEqual([1, 2, 3, 6].map { RatesService.migrateSource($0, version: 2) }, [1, 2, 3, 6],
                        "повторный перенос ничего не сдвигает")
+    }
+}
+
+/// Защита от потока запросов на уровне модели: пауза ЦБ после неудач,
+/// списки кодов, добавление валюты у Wise, частые принудительные обновления.
+/// Сеть подменяется; учитываются только свои адреса — приложение-хозяин
+/// тестов в это время может ходить в сеть само.
+@MainActor
+final class RatesFloodTests: XCTestCase {
+    private var savedDefaults: [String: Any]?
+    private var savedLoader: ((String) async throws -> Data)!
+    private let domain = Bundle.main.bundleIdentifier ?? "com.karpinity.fixxe"
+
+    override func setUp() {
+        super.setUp()
+        savedDefaults = UserDefaults.standard.persistentDomain(forName: domain)
+        savedLoader = RatesService.loader
+        RatesService.wiseMemo.clear()
+    }
+    override func tearDown() {
+        RatesService.loader = savedLoader
+        if let saved = savedDefaults { UserDefaults.standard.setPersistentDomain(saved, forName: domain) }
+        else { UserDefaults.standard.removePersistentDomain(forName: domain) }
+        super.tearDown()
+    }
+
+    private final class Asked {
+        private let lock = NSLock(); private var list: [String] = []
+        func add(_ u: String) { lock.lock(); list.append(u); lock.unlock() }
+        var urls: [String] { lock.lock(); defer { lock.unlock() }; return list }
+        func reset() { lock.lock(); list = []; lock.unlock() }
+    }
+    private func model() -> ConverterViewModel {
+        UserDefaults.standard.removeObject(forKey: "saved_code")
+        return ConverterViewModel()
+    }
+
+    /// Пауза после неудач переживает перезапуск: без кэша, пока она не истекла,
+    /// источник не трогаем вовсе (раньше счётчик жил в памяти и сбрасывался)
+    func testCbBackoffIsKeptOnDiskPerBank() async {
+        let bank = CbRates.Bank(o: ["id": "zz", "country": "ZZ", "cur": "EUR", "name": "Z", "short": "Z", "tz": "UTC",
+            "src": [["id": "a", "app": true, "url": "https://zz.test/a", "json": ["rows": "r", "code": "c", "value": "v"]]]])
+        let asked = Asked()
+        RatesService.loader = { url in
+            if url.contains("zz") { asked.add(url) }
+            throw RatesError.allFailed
+        }
+        let d = UserDefaults.standard
+        d.removeObject(forKey: "cb_cache_zz"); d.removeObject(forKey: "cb_try_zz")
+        _ = try? await model().cbList(bank)
+        XCTAssertFalse(asked.urls.isEmpty, "без прошлых неудач банк запрашивается")
+        XCTAssertEqual(d.dictionary(forKey: "cb_try_zz")?["n"] as? Int, 1, "неудача записана на диск")
+
+        asked.reset()
+        d.set(["n": 2, "at": Date().timeIntervalSince1970], forKey: "cb_try_zz")
+        do { _ = try await model().cbList(bank); XCTFail("во время паузы без кэша — ошибка") }
+        catch { XCTAssertEqual((error as? CbRates.Bad)?.what, "backoff") }
+        XCTAssertEqual(asked.urls, [], "во время паузы ни одного запроса")
+
+        d.set(["n": 2, "at": Date().timeIntervalSince1970 - 6 * 60], forKey: "cb_try_zz")
+        _ = try? await model().cbList(bank)
+        XCTAssertFalse(asked.urls.isEmpty, "пауза 5 мин прошла — снова запрос")
+
+        XCTAssertEqual([0, 1, 2, 3, 4, 9].map { ConverterViewModel.cbWait(fails: $0, hasCache: false) }, [0, 120, 300, 900, 1800, 1800])
+        XCTAssertEqual(ConverterViewModel.cbWait(fails: 0, hasCache: true), 60)
+        d.removeObject(forKey: "cb_try_zz")
+    }
+
+    private final class Count { private let lock = NSLock(); private var n = 0
+        func hit() { lock.lock(); n += 1; lock.unlock() }
+        var value: Int { lock.lock(); defer { lock.unlock() }; return n } }
+
+    /// Списки кодов: один запрос на всех одновременно желающих, сутки с диска,
+    /// после неудачи 10 минут без повторов
+    func testSourceCodesLoadOnceAndAreKept() async {
+        let store = UserDefaults(suiteName: "fixxe-test-codes")!
+        store.removePersistentDomain(forName: "fixxe-test-codes")
+        let calls = Count()
+        let codes: [String: Set<String>] = ["F.A.": ["EUR", "USD"], "Coinbase": ["EUR"]]
+        let fetch: () async -> [String: Set<String>] = {
+            calls.hit(); try? await Task.sleep(nanoseconds: 50_000_000); return codes }
+
+        let vm = model(); vm.codesStore = store; vm.codesFetch = fetch
+        async let a: Void = vm.loadSourceCodes()
+        async let b: Void = vm.loadSourceCodes()
+        _ = await (a, b)
+        await vm.loadSourceCodes()
+        XCTAssertEqual(calls.value, 1, "главный экран и «Добавить валюту» грузят списки одним запросом")
+        XCTAssertEqual(vm.sourceCodes, codes)
+
+        let vm2 = model(); vm2.codesStore = store; vm2.codesFetch = fetch
+        await vm2.loadSourceCodes()
+        XCTAssertEqual(calls.value, 1, "после перезапуска списки берутся с диска")
+        XCTAssertEqual(vm2.sourceCodes, codes)
+
+        store.removePersistentDomain(forName: "fixxe-test-codes")
+        let failed = Count()
+        let vm3 = model(); vm3.codesStore = store; vm3.codesFetch = { failed.hit(); return [:] }
+        await vm3.loadSourceCodes(); await vm3.loadSourceCodes()
+        XCTAssertEqual(failed.value, 1, "после неудачи повтор не раньше чем через 10 минут")
+        store.removePersistentDomain(forName: "fixxe-test-codes")
+    }
+
+    /// Добавили валюту при Wise — спрашиваем только её, а не все на экране
+    func testWiseAddAsksOnlyNewCode() async {
+        let asked = Asked()
+        RatesService.loader = { url in
+            guard url.contains("wise.com") else { throw RatesError.allFailed }
+            asked.add(url); return Data(#"{"value":117.6}"#.utf8)
+        }
+        let vm = model()
+        vm.sourceMode = RatesService.sources.firstIndex { $0.name == "Wise" }! + 1
+        vm.currentSource = "Wise"
+        vm.rates = ["EUR": 1, "USD": 1.1, "GBP": 0.85]
+        vm.currencies = ["EUR", "USD", "GBP", "RSD"]
+        await vm.fetchAdded("RSD")
+        XCTAssertEqual(asked.urls, ["https://wise.com/rates/live?source=EUR&target=RSD"])
+        XCTAssertEqual(vm.rates["RSD"], 117.6)
+        XCTAssertEqual(vm.rates["USD"], 1.1)
+    }
+
+    /// Частые принудительные обновления (перебор источников) — не чаще раза
+    /// в 2 с, и последнее не теряется
+    func testForcedRefreshesAreCoalesced() async throws {
+        RatesService.loader = { _ in Data(#"{"data":{"currency":"EUR","rates":{"EUR":"1","USD":"1.1"}}}"#.utf8) }
+        let vm = model()
+        vm.sourceMode = 1   // Coinbase
+        await vm.refresh(force: true)
+        XCTAssertEqual(vm.fetchCount, 1)
+        await vm.refresh(force: true)
+        await vm.refresh(force: true)
+        XCTAssertEqual(vm.fetchCount, 1, "три принудительных подряд ушли сразу")
+        try await Task.sleep(nanoseconds: 2_600_000_000)
+        XCTAssertEqual(vm.fetchCount, 2, "отложенный принудительный должен уйти один раз")
     }
 }

@@ -53,6 +53,22 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("axe_prefs", Context.MODE_PRIVATE)
     private val repository = CurrencyRepository()
 
+    // курс ЦБ — до init с refresh(): запрос уходит на IO-поток, пока конструктор ещё идёт
+    private val cbHttp by lazy {
+        okhttp3.OkHttpClient.Builder().connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
+            .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS).callTimeout(12, java.util.concurrent.TimeUnit.SECONDS).build()
+    }
+    private fun cbGet(url: String, enc: String?): String {
+        // кэш HTTP не нужен: что запомнить, решает CbKeeper
+        val req = okhttp3.Request.Builder().url(url).header("Cache-Control", "no-cache").build()
+        cbHttp.newCall(req).execute().use { r -> return com.example.currencyconverter.data.Net.text(r, enc ?: "UTF-8") }
+    }
+
+    private val cbKeeper = com.example.currencyconverter.data.CbKeeper(
+        // commit, а не apply: зовётся с IO-потока, а попытка должна дожить до диска,
+        // даже если процесс убьют посреди запроса
+        get = { prefs.getString(it, null) }, put = { k, v -> prefs.edit().putString(k, v).commit() })
+
     init {
         // сохранённый выбор источника — один раз переносим на новую нумерацию
         val ver = prefs.getInt("rate_source_v", 1)
@@ -131,6 +147,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setSourceMode(mode: Int) {
         prefs.edit().putInt("rate_source", mode).apply()
+        onlyNew = false
         refresh(force = true)  // сразу перезапрашиваем с новым источником
     }
 
@@ -149,10 +166,13 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     fun cbBank(): CbRates.Bank {
         prefs.getString("cb_bank", null)?.let { id -> cbBanks.firstOrNull { it.id == id }?.let { return it } }
         val region = Locale.getDefault().country.uppercase()
-        return cbBanks.firstOrNull { it.country == region && it.variant != "buying" } ?: cbBanks.first { it.id == "ecb" }
+        // у банка на несколько стран (BCEAO, ECCB) — список countries
+        val here = { b: CbRates.Bank -> b.country == region || b.o.getAsJsonArray("countries")?.any { it.asString == region } == true }
+        return cbBanks.firstOrNull { here(it) && it.variant != "buying" } ?: cbBanks.first { it.id == "ecb" }
     }
     fun setCbBank(id: String) {
         prefs.edit().putString("cb_bank", id).putInt("rate_source", CB_MODE).apply()
+        onlyNew = false
         refresh(force = true)
     }
 
@@ -308,6 +328,12 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
      *  никогда не загрузятся. */
     private var fetching = false
 
+    /** Отложенный принудительный запрос (см. FORCE_GAP_MS) */
+    private var forceJob: Job? = null
+
+    /** Добавили валюту у источника «по запросу»: спросить только её, остальные уже есть */
+    private var onlyNew = false
+
     fun refresh(force: Boolean = false) {
         // пока запрос идёт, повторные нажатия игнорируем — но принудительный
         // запрос не выбрасываем: его ответ нужен с новым источником
@@ -315,7 +341,18 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         // монотонные часы: перевод системного времени назад не должен
         // запирать кнопку «обновить» на сутки
         val now = android.os.SystemClock.elapsedRealtime()
-        if (!force && now - lastFetchAt < MIN_FETCH_INTERVAL_MS) return
+        val since = now - lastFetchAt
+        if (!force && since < MIN_FETCH_INTERVAL_MS) return
+        // принудительный (смена источника или банка) — тоже не чаще раза в 2 с:
+        // перебор источников в настройках не шлёт запрос на каждое касание, последний догонит
+        if (force && since < FORCE_GAP_MS) {
+            forceJob?.cancel()
+            forceJob = viewModelScope.launch { delay(FORCE_GAP_MS - since); refresh(force = true) }
+            return
+        }
+        forceJob?.cancel()
+        val reuse = onlyNew
+        onlyNew = false
         fetching = true
         lastFetchAt = now
         viewModelScope.launch {
@@ -327,7 +364,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
             val cbMode = getSourceMode() == CB_MODE
             var cb: CbUi? = null
             val result = if (cbMode) runCatching { cbRates().also { cb = it.second }.first }
-                         else repository.getRates(getSourceMode(), displayCurrencies.toList())
+                         else repository.getRates(getSourceMode(), displayCurrencies.toList(), onlyNew = reuse)
             result.fold(
                 onSuccess = { snap ->
                     allRates = snap.rates
@@ -382,46 +419,9 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         if (!source.startsWith("cb:")) null
         else try { com.google.gson.Gson().fromJson(prefs.getString("cached_cb", null), CbUi::class.java) } catch (_: Exception) { null }
 
-    private val cbHttp by lazy {
-        okhttp3.OkHttpClient.Builder().connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS).callTimeout(12, java.util.concurrent.TimeUnit.SECONDS).build()
+    private fun cbList(bank: CbRates.Bank): CbRates.CbList = cbKeeper.list(bank) { now ->
+        CbRates.load(bank, { url, s -> cbGet(url, s["enc"]?.asString) }, { id -> cbGet("$CB_SERVER$id.json", null) }, now)
     }
-    private fun cbGet(url: String, enc: String?): String {
-        // кэш HTTP не нужен: что запомнить, решает cbList
-        val req = okhttp3.Request.Builder().url(url).header("Cache-Control", "no-cache").build()
-        cbHttp.newCall(req).execute().use { r ->
-            check(r.isSuccessful) { "HTTP ${r.code}" }
-            return String(r.body!!.bytes(), java.nio.charset.Charset.forName(enc ?: "UTF-8"))
-        }
-    }
-
-    /** Курс ЦБ меняется раз в день: пока запомненный лист действует, источники
-     *  не трогаем вовсе. Новый запрос — когда по расписанию банка пора выйти
-     *  следующему листу, или запомненному больше 12 часов; после неудачи — пауза. */
-    private var cbFailN = 0
-    private var cbFailAt = 0L
-    private fun cbList(bank: CbRates.Bank): CbRates.CbList {
-        val now = java.util.Date()
-        val key = "cb_cache_" + bank.id
-        val c = try { prefs.getString(key, null)?.let { com.google.gson.Gson().fromJson(it, CbCache::class.java) } } catch (_: Exception) { null }
-        val age = c?.let { now.time - it.at } ?: Long.MAX_VALUE
-        if (c != null && age < 12 * 3600_000L &&
-            (CbRates.isCurrent(bank, c.list, now) || (c.list.current && age < 3600_000L))) return c.list
-        val wait = if (cbFailN == 0) 0L else CB_BACKOFF_MIN[minOf(cbFailN, CB_BACKOFF_MIN.size) - 1] * 60_000L
-        if (c != null && now.time - maxOf(c.at, cbFailAt) < maxOf(wait, 60_000L)) return c.list
-        return try {
-            val list = CbRates.load(bank, { url, s -> cbGet(url, s["enc"]?.asString) },
-                { id -> cbGet("$CB_SERVER$id.json", null) }, now)
-            if (list.current) cbFailN = 0 else { cbFailN++; cbFailAt = now.time }
-            prefs.edit().putString(key, com.google.gson.Gson().toJson(
-                CbCache(list, if (list.current || c == null) now.time else c.at))).apply()
-            list
-        } catch (e: Exception) {
-            cbFailN++; cbFailAt = now.time
-            c?.list ?: throw e
-        }
-    }
-    private class CbCache(val list: CbRates.CbList, val at: Long)
 
     /** Курсы ЦБ как у остальных источников (единиц валюты за единицу местной);
      *  валют не из листа — по рыночному курсу (цепочка «Авто»), с пометкой. */
@@ -480,7 +480,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
             saveCurrencies()
             _state.value = _state.value.copy(currencyItems = buildItems())
             // источник «по запросу» курса этой валюты ещё не спрашивал
-            if (activeIsOnDemand() && !allRates.containsKey(code)) refresh(force = true)
+            if (activeIsOnDemand() && !allRates.containsKey(code)) { onlyNew = true; refresh(force = true) }
         }
     }
 
@@ -514,7 +514,10 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     fun isAdded(code: String): Boolean = displayCurrencies.contains(code)
 
     // --- Источники: какая валюта где доступна ---
-    private var sourceCodes: Map<String, Set<String>> = emptyMap()
+    private val codesKeeper = com.example.currencyconverter.data.CodesKeeper(
+        get = { prefs.getString(it, null) }, put = { k, v -> prefs.edit().putString(k, v).apply() },
+        fetch = { repository.fetchSourceCodes() })
+    private var sourceCodes: Map<String, Set<String>> = codesKeeper.cached() ?: emptyMap()
     private val sourceNames = CurrencyRepository.SOURCES.map { it.name }
 
     fun sourceCodesLoaded() = sourceCodes.isNotEmpty()
@@ -523,8 +526,10 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         // @Suppress: поле инициализируется ниже по файлу, вызов до этого момента дал бы NPE
         @Suppress("SENSELESS_COMPARISON")
         if (sourceCodes != null && sourceCodes.isNotEmpty()) { onDone(); return }
+        // повторные вызовы (поворот экрана, окно «Добавить») ждут тот же запрос
         viewModelScope.launch {
-            sourceCodes = repository.fetchSourceCodes()
+            val r = codesKeeper.load(viewModelScope)
+            if (r.isNotEmpty()) sourceCodes = r
             onDone()
         }
     }
@@ -566,6 +571,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     // Принудительно переключить источник и добавить валюту
     fun switchSourceAndAdd(code: String, srcIdx: Int) {
         prefs.edit().putInt("rate_source", srcIdx + 1).apply()
+        onlyNew = false
         if (!displayCurrencies.contains(code)) { displayCurrencies.add(code); saveCurrencies() }
         refresh(force = true)
     }
@@ -663,9 +669,10 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         // rates.fixxe.app is FIXXE's private backend. Using it from any other app, website,
         // script or service, for any purpose, is prohibited; only the official FIXXE apps may call it.
         private const val CB_SERVER = "https://rates.fixxe.app/cb/"
-        private val CB_BACKOFF_MIN = longArrayOf(2, 5, 15, 30)
         /** Курсы обновляются раз в сутки, чаще раза в 10 секунд дёргать API незачем. */
         private const val MIN_FETCH_INTERVAL_MS = 10_000L
+        /** Принудительный запрос — не чаще раза в 2 с (FORCE_GAP в web/app.js) */
+        private const val FORCE_GAP_MS = 2_000L
         /** Сколько висит сообщение «поправка сброшена». */
         private const val RESET_NOTICE_MS = 8_000L
         /** Тег строки в logcat, по которой smoke-тест считает запросы к источникам. */

@@ -79,11 +79,20 @@ final class CbRatesTests: XCTestCase {
                         guard let f = server else { throw CbRates.Bad(what: "нет сервера") }
                         return self.text(f, nil) },
                     now: date(c["now"] as! String))
-                got = ["date": l.date, "src": l.src, "current": l.current ? "true" : "false"]
+                got = ["date": l.date, "src": l.src, "current": l.current ? "true" : "false", "n": "\(l.rates.count)"]
             } catch { got = ["error": "true"] }
             let want = (c["expect"] as! [String: Any]).mapValues { v -> String in
                 if let b = v as? Bool { return b ? "true" : "false" }; return "\(v)" }
             XCTAssertEqual(got, want, c["name"] as! String)
         }
+    }
+
+    /// Лист из кэша прошлой версии ещё без проверки строк: [1.2] и нули дают «нет курса», а не падение
+    func testBadCachedRowsDoNotCrash() {
+        let l = CbRates.CbList(date: "2026-12-08", rates: ["USD": [1.2], "EUR": [0, 1], "GBP": [.infinity, 1], "CHF": [2, 1]], inv: false)
+        for code in ["USD", "EUR", "GBP"] { XCTAssertNil(CbRates.localPerOne(l, "TRY", code), code) }
+        XCTAssertEqual(CbRates.localPerOne(l, "TRY", "CHF"), 2)
+        XCTAssertThrowsError(try CbRates.fromServer(#"{"date":"8.12.2026","rates":{"USD":[1,1]}}"#), "дата не yyyy-MM-dd")
+        XCTAssertThrowsError(try CbRates.fromServer(#"{"date":"2026-12-08","rates":{"USD":[true,1]}}"#), "true — не число")
     }
 }

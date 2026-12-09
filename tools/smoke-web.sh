@@ -33,6 +33,23 @@ WORK=$(mktemp -d); PORT=$(( 20000 + RANDOM % 10000 ))
 cleanup() { [ -n "${SRV:-}" ] && kill "$SRV" 2>/dev/null || true; rm -rf "$WORK"; }
 trap cleanup EXIT
 fail() { echo "✗ $*" >&2; exit 1; }
+# Chrome со своим профилем и сторожем: зависший процесс (09.12.2026 — 9 часов на шаге 4)
+# убивается через бюджет + 90 с; такое зависание случайно, поэтому один повтор
+headless() {
+  local budget=60000 a n pid try
+  for a in "$@"; do case $a in --virtual-time-budget=*) budget=${a#*=};; esac; done
+  for try in 1 2; do
+    n=0
+    "$CHROME" --headless --user-data-dir="$(mktemp -d "$WORK/chrome.XXXX")" "$@" & pid=$!
+    while kill -0 "$pid" 2>/dev/null && [ "$n" -lt $(( budget / 1000 + 90 )) ]; do
+      sleep 1; n=$((n + 1))
+    done
+    kill -0 "$pid" 2>/dev/null || { wait "$pid"; return; }
+    kill -9 "$pid" 2>/dev/null; wait "$pid" 2>/dev/null || true
+    echo "  ! Chrome завис дольше $n с (попытка $try)" >&2
+  done
+  return 1
+}
 
 echo "→ 1/16 синтаксис скриптов"
 for f in web/*.js; do node --check "$f" >/dev/null || fail "синтаксическая ошибка в $f"; done
@@ -43,7 +60,7 @@ echo "→ 2/16 страница в безголовом Chrome"
 python3 -m http.server "$PORT" --directory . >/dev/null 2>&1 &
 SRV=$!
 for i in $(seq 1 20); do curl -fsS "http://127.0.0.1:$PORT/web/" >/dev/null 2>&1 && break; sleep 0.5; done
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=20000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=20000 \
   --dump-dom "http://127.0.0.1:$PORT/web/" > "$WORK/dom.html" 2>"$WORK/chrome.err" || true
 grep -q "1 EUR = " "$WORK/dom.html" || {
   echo "  фрагмент страницы:" >&2
@@ -58,7 +75,7 @@ grep -q "btnRefresh').onclick = () => refresh()" web/app.js \
 echo "  ✓ refresh() вызывается без аргумента"
 
 echo "→ 4/16 переключение строк, удаление валюты, разбор сумм"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/switch-rows.html" > "$WORK/switch.html" 2>/dev/null || true
 RES=$(sed -n 's/.*<pre id="result">\([^<]*\)<\/pre>.*/\1/p' "$WORK/switch.html" | head -1)
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/switch.html"; then
@@ -69,7 +86,7 @@ fi
 echo "  ✓ переключение строк ничего не сбрасывает и не сдвигает; удаление активной валюты переводит сумму; разбор сумм как на Android и iOS"
 
 echo "→ 5/16 источники курсов: разбор ответов, порядок, резерв, перенос выбора"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/sources.html" > "$WORK/sources.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/sources.html"; then
   echo "  результат:" >&2
@@ -79,7 +96,7 @@ fi
 echo "  ✓ Coinbase первый, FXRatesAPI резерв; ответы разбираются; сохранённый выбор переносится"
 
 echo "→ 6/16 поправка к курсу: полоса, пересчёт, переходы между строками, сброс"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/adjust.html" > "$WORK/adjust.html" 2>/dev/null || true
 if ! grep -q '^<pre id="result">PASS</pre>' "$WORK/adjust.html"; then
   echo "  результат:" >&2
@@ -89,7 +106,7 @@ fi
 echo "  ✓ без поправки экран прежний; с поправкой полоса видна, базовая строка точная, остальные пересчитаны и помечены; переходы числа не двигают; сброс через 4 часа с сообщением; FIXXE и «О приложении» ведут на About, Privacy — в новой вкладке"
 
 echo "→ 7/16 введённая сумма после закрытия: 12 ч по умолчанию, 24 ч, «всегда», «пока открыто»"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=90000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=90000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/memory.html" > "$WORK/memory.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/memory.html"; then
   echo "  результат:" >&2
@@ -99,7 +116,7 @@ fi
 echo "  ✓ сумма переживает перезагрузку по сроку; «пока открыто» её стирает; после срока — снова 42, и без перезагрузки"
 
 echo "→ 8/16 длинная сумма уменьшается, а не обрезается"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/fit.html" > "$WORK/fit.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/fit.html"; then
   echo "  результат:" >&2
@@ -109,7 +126,7 @@ fi
 echo "  ✓ «150 000 000» и пересчитанные суммы видны целиком; стёрли — размер обычный; не меньше половины"
 
 echo "→ 9/16 страница About: значки магазинов вверху, ссылка #install, источник курсов в подвале"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=40000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/anchor.html" > "$WORK/anchor.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/anchor.html"; then
   echo "  результат:" >&2
@@ -152,7 +169,7 @@ print("  ✓ подвал Privacy · Terms · About · Web version FIXXE — о�
 PY
 
 echo "→ 11/16 значки App Store и Google Play в нижней строке"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=240000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=240000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/stores.html" > "$WORK/stores.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/stores.html"; then
   echo "  результат:" >&2
@@ -162,7 +179,7 @@ fi
 echo "  ✓ оба значка ведут в FIXXE, одного роста, в строке «Добавить валюту»; 320–768 px, 6 языков вкл. арабский — ничего не налезает и не вылезает"
 
 echo "→ 12/16 узкий экран: строка валюты целиком в карточке"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=90000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=90000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/narrow.html" > "$WORK/narrow.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/narrow.html"; then
   echo "  результат:" >&2
@@ -186,7 +203,7 @@ PY
 echo "  ✓ страницы (index, About, Privacy, Terms) — сначала из сети, кэш только без связи"
 
 echo "→ 14/16 окно «Добавить валюту»: текст поиска виден, окно над клавиатурой и не прыгает"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=60000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/picker.html" > "$WORK/picker.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/picker.html"; then
   echo "  результат:" >&2
@@ -196,7 +213,7 @@ fi
 echo "  ✓ текст поиска читается в обеих темах; окно помещается над клавиатурой; поиск до одной валюты его не двигает"
 
 echo "→ 15/16 поиск валют: общие проверки с Android и iOS (tools/search/cases.json)"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=30000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=30000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/search.html" > "$WORK/search.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/search.html"; then
   echo "  результат:" >&2
@@ -206,7 +223,7 @@ fi
 echo "  ✓ $(python3 -c 'import json;print(len(json.load(open("tools/search/cases.json"))["queries"]))') запросов: порядок выдачи, страны, языки, символы, опечатки, раскладка"
 
 echo "→ 16/16 курс центробанка: общие проверки с Android и iOS (tools/cb/cases.json)"
-"$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=30000 \
+headless --disable-gpu --no-sandbox --virtual-time-budget=30000 \
   --dump-dom "http://127.0.0.1:$PORT/tools/web-tests/cb.html" > "$WORK/cb.html" 2>/dev/null || true
 if ! grep -q '<pre id="result">PASS</pre>' "$WORK/cb.html"; then
   echo "  результат:" >&2

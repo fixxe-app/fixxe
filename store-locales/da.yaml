@@ -68,7 +68,7 @@ description: 'FIXXE er en hurtig og ren valutaomregner med aktuelle middelkurser
   En af reservekilderne til kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Officielle kurser for 80+ lande: vælg under Indstillinger → Kurskilde en centralbank – eller skatte- og toldkursen for UK, USA, Japan, Indien, Schweiz – og se den gældende kurs med dato. Landesøgningen forstår enhver stavemåde og ethvert sprog."
+whats_new: "Officielle kurser dækker nu 100+ lande: nye er Sydkorea, UAE, Saudi-Arabien, Qatar, Uruguay, Peru, Algeriet, Mongoliet og flere. Søgningen finder et land via hovedstad, storbyer eller dagligdags navn — London, Dubai, Seoul."
 landing:
   credit_prefix: "En af reservekilderne til kurser:"
   page_title: FIXXE — valutaomregner

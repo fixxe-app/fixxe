@@ -59,9 +59,14 @@ struct ContentView: View {
             UIAccessibility.post(notification: .announcement,
                                  argument: L10n.t(on ? "adjusted_rates" : "market_rate"))
         }
-        .task {
+        // Таймер идёт, только пока приложение на переднем плане: на Mac окно может
+        // висеть в фоне сутками. Смена фазы перезапускает задачу; при возврате
+        // курсы и так обновляются (onChange выше), отсчёт 30 минут — заново.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 30 * 60 * 1_000_000_000)
+                if Task.isCancelled { break }   // сон прерван уходом в фон — без запроса
                 await vm.refresh()
             }
         }

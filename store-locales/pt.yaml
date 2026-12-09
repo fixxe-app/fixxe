@@ -68,7 +68,7 @@ description: 'O FIXXE é um conversor de moedas rápido e limpo, com taxas médi
   Uma das fontes de taxas de reserva: Rates By Exchange Rate API.
 
   '
-whats_new: "Câmbio oficial para 80+ países: escolha em Definições → Fonte do câmbio um banco central — ou o câmbio fiscal e aduaneiro do Reino Unido, EUA, Japão, Índia, Suíça — e veja o câmbio em vigor com a data. A pesquisa de países entende qualquer grafia e idioma."
+whats_new: "As taxas oficiais agora cobrem mais de 100 países: adicionados Coreia do Sul, EAU, Arábia Saudita, Catar, Uruguai, Peru, Argélia, Mongólia e outros. A pesquisa encontra um país pela capital, grandes cidades ou nome comum — Londres, Dubai, Seul."
 landing:
   credit_prefix: "Uma das fontes de taxas de reserva:"
   page_title: FIXXE — conversor de moedas

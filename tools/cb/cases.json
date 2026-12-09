@@ -1112,18 +1112,6 @@
    "url": "https://www.cbbh.ba/CurrencyExchange/GetJson?date=01/01/2027%2000:00:00"
   },
   {
-   "bank": "tcmb",
-   "src": "tcmb-archive",
-   "now": "2026-12-08T22:30:00Z",
-   "url": "https://www.tcmb.gov.tr/kurlar/202612/09122026.xml"
-  },
-  {
-   "bank": "tcmb",
-   "src": "tcmb-archive",
-   "now": "2026-12-31T23:30:00Z",
-   "url": "https://www.tcmb.gov.tr/kurlar/202701/01012027.xml"
-  },
-  {
    "bank": "cnb",
    "src": "cnb-api",
    "now": "2026-12-08T22:30:00Z",
@@ -1162,7 +1150,8 @@
    "expect": {
     "date": "2026-12-08",
     "src": "nbs",
-    "current": true
+    "current": true,
+    "n": 35
    }
   },
   {
@@ -1176,7 +1165,8 @@
    "expect": {
     "date": "2026-12-08",
     "src": "kurs.resenje",
-    "current": true
+    "current": true,
+    "n": 35
    }
   },
   {
@@ -1191,7 +1181,8 @@
    "expect": {
     "date": "2026-12-08",
     "src": "nbs",
-    "current": false
+    "current": false,
+    "n": 35
    }
   },
   {
@@ -1203,7 +1194,8 @@
    "expect": {
     "date": "2026-12-08",
     "src": "server",
-    "current": true
+    "current": true,
+    "n": 22
    }
   },
   {
@@ -1215,7 +1207,8 @@
    "expect": {
     "date": "2026-12-08",
     "src": "server",
-    "current": false
+    "current": false,
+    "n": 22
    }
   },
   {
@@ -1237,7 +1230,31 @@
    "expect": {
     "date": "2026-12-08",
     "src": "server",
-    "current": true
+    "current": true,
+    "n": 22
+   }
+  },
+  {
+   "name": "сервер прислал кривые строки",
+   "bank": "tcmb-buy",
+   "now": "2026-12-08T15:36:06.701Z",
+   "responses": {},
+   "server": "server-bad.json",
+   "expect": {
+    "date": "2026-12-08",
+    "src": "server",
+    "current": true,
+    "n": 18
+   }
+  },
+  {
+   "name": "у сервера только кривые строки",
+   "bank": "tcmb-buy",
+   "now": "2026-12-08T15:36:06.701Z",
+   "responses": {},
+   "server": "server-junk.json",
+   "expect": {
+    "error": true
    }
   },
   {
@@ -1249,7 +1266,8 @@
    "expect": {
     "date": "2026-12-08",
     "src": "server",
-    "current": false
+    "current": false,
+    "n": 22
    }
   }
  ],
@@ -1328,6 +1346,46 @@
    "q": "еврозона",
    "first": "ECB",
    "hint": "еврозона"
+  },
+  {
+   "q": "UK",
+   "first": "HMRC",
+   "hint": "UK"
+  },
+  {
+   "q": "great",
+   "first": "HMRC",
+   "hint": "Great Britain"
+  },
+  {
+   "q": "London",
+   "first": "HMRC",
+   "hint": "London"
+  },
+  {
+   "q": "Англия",
+   "first": "HMRC",
+   "hint": "Англия"
+  },
+  {
+   "q": "Dublin",
+   "first": "ECB",
+   "hint": "Dublin"
+  },
+  {
+   "q": "Kyiv",
+   "first": "NBU",
+   "hint": "Kyiv"
+  },
+  {
+   "q": "Москва",
+   "first": "CBR",
+   "hint": "Москва"
+  },
+  {
+   "q": "Istanbul",
+   "first": "TCMB",
+   "hint": "Istanbul"
   }
  ]
 }

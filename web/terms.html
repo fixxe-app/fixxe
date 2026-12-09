@@ -125,11 +125,16 @@ units and decimals (for example “100 JPY = 51.7822 RUB”). Amounts between tw
 cross rates calculated through the bank’s currency. Currencies the bank does not quote are converted
 at the market rate and marked as “market rate, not &lt;bank&gt;”. If a rate adjustment is set, the
 amounts are adjusted and marked as described above.</p>
-<p><strong>Where the rates come from.</strong> The app first asks the bank’s own website or public
-mirrors of its rates (such as kurs.resenje.org for the National Bank of Serbia, cbr-xml-daily.ru for
-the Bank of Russia, and Frankfurter at frankfurter.dev). If none of them answers, it asks FIXXE’s own
-server, which collects the same rates from several of these places, compares them and keeps the
-result. Rates are shown as published; FIXXE does not change them.</p>
+<p><strong>Where the rates come from.</strong> The app first asks the bank’s own website, such as
+nbs.rs, cbr.ru, ecb.europa.eu, nbp.pl, cnb.cz, bank.gov.ua or tcmb.gov.tr. For some banks it asks a
+public mirror of the same official rates instead or as well: kurs.resenje.org for the National Bank
+of Serbia, cbr-xml-daily.ru for the Bank of Russia, the Bank of Latvia’s website (bank.lv) for the
+European Central Bank and the UK Trade Tariff service (trade-tariff.service.gov.uk) for HMRC. If none
+of them answers, it asks FIXXE’s own server. The server collects the same rates from the banks’
+websites, from official services such as Japan Customs, India’s CBIC and the Swiss Federal Tax
+Administration, and from Frankfurter (frankfurter.dev), which republishes the official rates of more
+than 50 central banks. It compares the sources and keeps the result. Rates are shown as published;
+FIXXE does not change them.</p>
 <p><strong>FIXXE’s server is for the FIXXE apps only.</strong> It is a private backend of the official
 FIXXE apps and web version, not a public service. Using it from any other app, website, script or
 service, for any purpose, is prohibited, and access that does not come from the FIXXE apps may be

@@ -68,7 +68,7 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   Una de las fuentes de tipos de respaldo: Rates By Exchange Rate API.
 
   '
-whats_new: "Tipos oficiales para 80+ países: elija en Ajustes → Fuente de tipos un banco central —o el tipo fiscal y aduanero de Reino Unido, EE. UU., Japón, India, Suiza— y vea el tipo vigente con su fecha. La búsqueda de países entiende cualquier grafía e idioma."
+whats_new: "Los tipos oficiales ya cubren más de 100 países: se añaden Corea del Sur, los EAU, Arabia Saudí, Catar, Uruguay, Perú, Argelia, Mongolia y más. La búsqueda encuentra un país por su capital, sus grandes ciudades o su nombre habitual: Londres, Dubái, Seúl."
 landing:
   credit_prefix: "Una de las fuentes de tipos de respaldo:"
   page_title: FIXXE — conversor de divisas

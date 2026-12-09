@@ -285,7 +285,7 @@ enum CbRates {
                 code = cre.firstMatch(in: code, range: NSRange(location: 0, length: ns.length)).flatMap { grp($0, 1, ns) } ?? ""
             }
             code = code.uppercased()
-            if code.count == 3, code.allSatisfy({ $0 >= "A" && $0 <= "Z" }), r.v > 0, r.u > 0 { good.append((code, r.v, r.u, r.d)) }
+            if isCode(code), r.v > 0, r.u > 0, r.v.isFinite, r.u.isFinite { good.append((code, r.v, r.u, r.d)) }
         }
         // у строк своя дата: берём только самый свежий лист
         let top = good.compactMap { $0.3 }.max()
@@ -300,9 +300,13 @@ enum CbRates {
     /// Сколько местной валюты за 1 единицу code
     static func localPerOne(_ list: CbList, _ cur: String, _ code: String) -> Double? {
         if code == cur { return 1 }
-        guard let r = list.rates[code] else { return nil }
+        // лист мог прийти из кэша прошлой версии, где строки не проверялись: [1.2] не должна ронять
+        guard let r = list.rates[code], r.count == 2, r.allSatisfy({ $0 > 0 && $0.isFinite }) else { return nil }
         return list.inv ? 1 / (r[0] / r[1]) : r[0] / r[1]
     }
+
+    /// Три латинские заглавные: «USD», не «usd» и не «US»
+    static func isCode(_ c: String) -> Bool { c.utf8.count == 3 && c.utf8.allSatisfy { (65...90).contains($0) } }
 
     static func fillUrl(_ tpl: String, _ bank: Bank, _ now: Date, _ found: String? = nil) -> String {
         let today = zoned(now, bank.tz).date
@@ -323,9 +327,28 @@ enum CbRates {
 
     /// Ответ нашего сервера (rates.fixxe.app/cb/<id>.json — private backend, only the official FIXXE apps may use it)
     static func fromServer(_ text: String) throws -> CbList {
-        guard let o = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any],
-              let date = o["date"] as? String, let r = o["rates"] as? [String: [Double]] else { throw Bad(what: "server") }
-        return CbList(date: date, rates: r, inv: (o["inv"] as? Bool) == true, src: "server", current: false, checked: o["checked"] as? String)
+        guard let o = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] else { throw Bad(what: "server") }
+        return try sane(o)
+    }
+
+    /// Лист с сервера принимаем только целым по форме (как sane в web/cb.js): строки
+    /// «код → [значение, единиц]» из двух конечных положительных чисел. Кривые строки
+    /// отбрасываем — лист кэшируется, и одна такая роняла бы каждый запуск; пустой — ошибка.
+    static func sane(_ o: [String: Any]) throws -> CbList {
+        var rates: [String: [Double]] = [:]
+        for (c, r) in (o["rates"] as? [String: Any]) ?? [:] {
+            guard isCode(c), let a = r as? [Any], a.count == 2 else { continue }
+            let xs = a.compactMap { v -> Double? in
+                // true из JSON тоже NSNumber — это не число
+                guard let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() else { return nil }
+                let d = n.doubleValue
+                return d.isFinite && d > 0 ? d : nil
+            }
+            if xs.count == 2 { rates[c] = xs }
+        }
+        guard !rates.isEmpty, let date = o["date"] as? String,
+              date.range(of: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", options: .regularExpression) != nil else { throw Bad(what: "bad list") }
+        return CbList(date: date, rates: rates, inv: (o["inv"] as? Bool) == true, src: "server", current: false, checked: o["checked"] as? String)
     }
 
     /// Действующий курс банка: два источника с клиента, потом наш сервер.

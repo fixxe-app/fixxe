@@ -68,7 +68,7 @@ description: 'A FIXXE gyors, letisztult valutaváltó élő középárfolyamokka
   Az egyik tartalék árfolyamforrás: Rates By Exchange Rate API.
 
   '
-whats_new: "Hivatalos árfolyamok 80+ országra: a Beállítások → Árfolyamforrás menüben válasszon jegybankot – vagy az Egyesült Királyság, az USA, Japán, India, Svájc adó- és vámárfolyamát –, és lássa az érvényes árfolyamot dátummal. Az országkeresés minden írásmódot és nyelvet ért."
+whats_new: "A hivatalos árfolyamok már 100+ országra érhetők el: új Dél-Korea, az Egyesült Arab Emírségek, Szaúd-Arábia, Katar, Uruguay, Peru, Algéria, Mongólia és mások. A keresés fővárosról, nagyvárosokról vagy köznapi névről is megtalálja az országot – London, Dubaj, Szöul."
 landing:
   credit_prefix: "Az egyik tartalék árfolyamforrás:"
   page_title: FIXXE — valutaváltó

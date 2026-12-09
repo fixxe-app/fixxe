@@ -68,7 +68,7 @@ description: 'FIXXE este un convertor valutar rapid și curat, cu cursuri medii 
   Una dintre sursele de curs de rezervă: Rates By Exchange Rate API.
 
   '
-whats_new: "Cursuri oficiale pentru 80+ țări: alegeți în Setări → Sursa cursurilor o bancă centrală — sau cursul fiscal și vamal al Regatului Unit, SUA, Japoniei, Indiei, Elveției — și vedeți cursul în vigoare, cu data. Căutarea țărilor înțelege orice scriere și limbă."
+whats_new: "Cursurile oficiale acoperă acum peste 100 de țări: au fost adăugate Coreea de Sud, EAU, Arabia Saudită, Qatar, Uruguay, Peru, Algeria, Mongolia și altele. Căutarea găsește o țară după capitală, orașe mari sau numele uzual — Londra, Dubai, Seul."
 landing:
   credit_prefix: "Una dintre sursele de curs de rezervă:"
   page_title: FIXXE — convertor valutar

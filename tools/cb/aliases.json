@@ -1,30 +1,197 @@
 {
-  "_": "Разговорные и местные названия банков для поиска в окне выбора центробанка (tools/cb/sync.mjs)",
-  "ecb": ["ЕЦБ", "EZB", "BCE", "Европейский центральный банк", "еврозона", "Eurozone", "Euro area", "euro"],
-  "cbr": ["ЦБ РФ", "ЦБР", "Центробанк России", "Банк России"],
-  "nbs": ["НБС", "Narodna banka Srbije", "Народна банка Србије"],
-  "nbu": ["НБУ", "Національний банк України", "Нацбанк Украины"],
-  "nbrb": ["НБРБ", "Нацбанк Беларуси", "Нацыянальны банк"],
-  "nbk": ["НБК", "Нацбанк Казахстана", "Ұлттық Банк"],
-  "nbg": ["НБГ", "Нацбанк Грузии", "საქართველოს ეროვნული ბანკი"],
-  "cba": ["ЦБ Армении", "Հայաստանի Կենտրոնական բանկ"],
-  "cbar": ["ЦБ Азербайджана", "Mərkəzi Bank"],
-  "cbu": ["ЦБ Узбекистана", "Markaziy bank"],
-  "nbt": ["Нацбанк Таджикистана", "Бонки миллии Тоҷикистон"],
-  "nbkr": ["Нацбанк Кыргызстана", "НБКР"],
-  "bnm": ["Нацбанк Молдовы", "Banca Națională a Moldovei"],
-  "nbrm": ["НБРМ", "Народна банка на Република Северна Македонија"],
-  "cbbh": ["ЦББиХ", "Centralna banka Bosne i Hercegovine"],
-  "tcmb": ["Merkez Bankası", "ЦБ Турции", "Türkiye Cumhuriyet Merkez Bankası"],
-  "tcmb-buy": ["Merkez Bankası", "ЦБ Турции", "döviz alış", "alış"],
-  "nbp": ["Narodowy Bank Polski", "Нацбанк Польши"],
-  "cnb": ["ČNB", "Česká národní banka"],
-  "mnb": ["Magyar Nemzeti Bank", "Нацбанк Венгрии"],
-  "bnr": ["Banca Națională a României", "BNR"],
-  "boi": ["בנק ישראל", "Банк Израиля"],
-  "dn": ["Nationalbanken"],
-  "rb": ["Riksbanken"],
-  "nb": ["Norges Bank"],
-  "sbi": ["Seðlabanki Íslands"],
-  "cfets": ["PBoC", "人民银行", "中国人民银行", "Народный банк Китая"]
+ "_": "Разговорные и местные названия банков для поиска в окне выбора центробанка (tools/cb/sync.mjs)",
+ "ecb": [
+  "ЕЦБ",
+  "EZB",
+  "BCE",
+  "Европейский центральный банк",
+  "еврозона",
+  "Eurozone",
+  "Euro area",
+  "euro"
+ ],
+ "cbr": [
+  "ЦБ РФ",
+  "ЦБР",
+  "Центробанк России",
+  "Банк России"
+ ],
+ "nbs": [
+  "НБС",
+  "Narodna banka Srbije",
+  "Народна банка Србије"
+ ],
+ "nbu": [
+  "НБУ",
+  "Національний банк України",
+  "Нацбанк Украины"
+ ],
+ "nbrb": [
+  "НБРБ",
+  "Нацбанк Беларуси",
+  "Нацыянальны банк"
+ ],
+ "nbk": [
+  "НБК",
+  "Нацбанк Казахстана",
+  "Ұлттық Банк"
+ ],
+ "nbg": [
+  "НБГ",
+  "Нацбанк Грузии",
+  "საქართველოს ეროვნული ბანკი"
+ ],
+ "cba": [
+  "ЦБ Армении",
+  "Հայաստանի Կենտրոնական բանկ"
+ ],
+ "cbar": [
+  "ЦБ Азербайджана",
+  "Mərkəzi Bank"
+ ],
+ "cbu": [
+  "ЦБ Узбекистана",
+  "Markaziy bank"
+ ],
+ "nbt": [
+  "Нацбанк Таджикистана",
+  "Бонки миллии Тоҷикистон"
+ ],
+ "nbkr": [
+  "Нацбанк Кыргызстана",
+  "НБКР"
+ ],
+ "bnm": [
+  "Нацбанк Молдовы",
+  "Banca Națională a Moldovei"
+ ],
+ "nbrm": [
+  "НБРМ",
+  "Народна банка на Република Северна Македонија"
+ ],
+ "cbbh": [
+  "ЦББиХ",
+  "Centralna banka Bosne i Hercegovine"
+ ],
+ "tcmb": [
+  "Merkez Bankası",
+  "ЦБ Турции",
+  "Türkiye Cumhuriyet Merkez Bankası"
+ ],
+ "tcmb-buy": [
+  "Merkez Bankası",
+  "ЦБ Турции",
+  "döviz alış",
+  "alış"
+ ],
+ "nbp": [
+  "Narodowy Bank Polski",
+  "Нацбанк Польши"
+ ],
+ "cnb": [
+  "ČNB",
+  "Česká národní banka"
+ ],
+ "mnb": [
+  "Magyar Nemzeti Bank",
+  "Нацбанк Венгрии"
+ ],
+ "bnr": [
+  "Banca Națională a României",
+  "BNR"
+ ],
+ "boi": [
+  "בנק ישראל",
+  "Банк Израиля"
+ ],
+ "dn": [
+  "Nationalbanken"
+ ],
+ "rb": [
+  "Riksbanken"
+ ],
+ "nb": [
+  "Norges Bank"
+ ],
+ "sbi": [
+  "Seðlabanki Íslands"
+ ],
+ "cfets": [
+  "PBoC",
+  "人民银行",
+  "中国人民银行",
+  "Народный банк Китая"
+ ],
+ "bceao": [
+  "BCEAO",
+  "Banque Centrale des États de l'Afrique de l'Ouest",
+  "UEMOA",
+  "WAEMU",
+  "franc CFA",
+  "CFA franc",
+  "FCFA",
+  "франк КФА"
+ ],
+ "eccb": [
+  "ECCB",
+  "Eastern Caribbean",
+  "OECS",
+  "EC dollar",
+  "ECCU"
+ ],
+ "cbuae": [
+  "مصرف الإمارات العربية المتحدة المركزي",
+  "ЦБ ОАЭ"
+ ],
+ "sama": [
+  "البنك المركزي السعودي",
+  "Saudi Arabian Monetary Authority"
+ ],
+ "qcb": [
+  "مصرف قطر المركزي"
+ ],
+ "smbs": [
+  "매매기준율",
+  "서울외국환중개",
+  "Bank of Korea",
+  "Банк Кореи",
+  "한국은행"
+ ],
+ "kcs": [
+  "관세청",
+  "과세환율",
+  "UNIPASS",
+  "таможня Кореи"
+ ],
+ "bcu": [
+  "Banco Central del Uruguay"
+ ],
+ "bom": [
+  "Монголбанк",
+  "Mongolbank"
+ ],
+ "sunat": [
+  "tipo de cambio SUNAT",
+  "BCRP",
+  "Banco Central de Reserva del Perú"
+ ],
+ "bcrd": [
+  "Banco Central de la República Dominicana"
+ ],
+ "banguat": [
+  "Banco de Guatemala"
+ ],
+ "bch": [
+  "Banco Central de Honduras"
+ ],
+ "bcn": [
+  "Banco Central de Nicaragua"
+ ],
+ "boal": [
+  "Banka e Shqipërisë"
+ ],
+ "boa": [
+  "Banque d'Algérie",
+  "بنك الجزائر"
+ ]
 }

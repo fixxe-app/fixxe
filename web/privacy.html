@@ -71,10 +71,12 @@ Only a standard rate request is made; no personal data is included:</p>
       it as the rate source in the settings. Its rates are requested per currency pair, so the
       request names the currencies on your list — but never an amount.</li>
   <li>Central banks — only if you choose “Central bank rate” in the settings. The app then
-      requests the official rates of the bank you picked from that bank’s own website or from
-      public mirrors of its rates (such as kurs.resenje.org, cbr-xml-daily.ru and
-      frankfurter.dev). If none of them answers, it asks FIXXE’s own server,
-      which collects the same official rates. That request names only the
+      requests the official rates of the bank you picked from that bank’s own website, or from
+      a public mirror of those rates: kurs.resenje.org (National Bank of Serbia),
+      cbr-xml-daily.ru (Bank of Russia), the Bank of Latvia’s website, bank.lv (European Central
+      Bank reference rates) or the UK Trade Tariff service, trade-tariff.service.gov.uk (HMRC
+      exchange rates). If none of them answers, it asks FIXXE’s own server, which collects the
+      same official rates from the banks and from mirrors such as Frankfurter (frankfurter.dev). That request names only the
       chosen bank; the server keeps no access logs and runs behind Cloudflare.</li>
 </ul>
 <p>The amounts you enter are never sent anywhere: all conversion happens on your device.

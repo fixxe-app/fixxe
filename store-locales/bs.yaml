@@ -68,7 +68,7 @@ description: 'FIXXE je brz i pregledan konvertor valuta sa živim srednjim kurse
   Jedan od rezervnih izvora kursa: Rates By Exchange Rate API.
 
   '
-whats_new: "Zvanični kursevi za 80+ zemalja: u „Postavke → Izvor kurseva“ odaberite centralnu banku — ili poreski i carinski kurs Velike Britanije, SAD-a, Japana, Indije, Švicarske — i vidite važeći kurs s datumom. Pretraga zemalja razumije svaki način pisanja i jezik."
+whats_new: "Zvanični kursevi sada za 100+ zemalja: dodane su Južna Koreja, UAE, Saudijska Arabija, Katar, Urugvaj, Peru, Alžir, Mongolija i druge. Pretraga pronalazi zemlju i po glavnom gradu, velikim gradovima ili uobičajenom nazivu — London, Dubai, Seul."
 landing:
   credit_prefix: "Jedan od rezervnih izvora kursa:"
   page_title: FIXXE — konvertor valuta

@@ -20,6 +20,8 @@ final class RateAdjustTests: XCTestCase {
         // сумму, сохранённую прошлыми запусками (UI-тестами), не возвращать:
         // модель должна начать с 1, как у нового пользователя
         UserDefaults.standard.removeObject(forKey: "saved_code")
+        // курс ЦБ, оставленный в кэше UI-тестом (CbRateUITests), меняет строки курса
+        UserDefaults.standard.removeObject(forKey: "cached_source")
         let vm = ConverterViewModel()
         vm.currencies = ["EUR", "USD", "RSD", "BTC"]
         vm.decimals = 2; vm.grouping = 0

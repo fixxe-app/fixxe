@@ -8,8 +8,13 @@ Type=oneshot
 User=fixxe-cb
 Group=fixxe-cb
 Environment=CB_OUT=/var/www/fixxe-rates CB_STATE=/var/lib/fixxe-cb
+# на втором сервере: CB_FOLLOW=<user@первый сервер> (пишет install.sh)
+EnvironmentFile=-/etc/default/fixxe-cb
+# промежуточные сертификаты, которые не отдают сами сайты (Катар, Никарагуа, Алжир, Лаос, Эксимбанк Кореи)
+Environment=NODE_EXTRA_CA_CERTS=/opt/fixxe-cb/extra-ca.pem
 ExecStart=/opt/node/bin/node /opt/fixxe-cb/collect.mjs
-TimeoutStartSec=40min
+# каждый банк сам ограничен 150 с; весь запуск — меньше интервала таймера
+TimeoutStartSec=25min
 Nice=10
 NoNewPrivileges=yes
 ProtectSystem=strict

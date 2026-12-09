@@ -60,9 +60,9 @@ const type = async (inp, v) => { inp.value = v; inp.dispatchEvent(new Event('inp
     const box = () => d.querySelector('.modal').getBoundingClientRect();
     const before = box(), inpTop = inp.getBoundingClientRect().top;
     check(before.bottom <= w.innerHeight - 450 + 1, `окно уходит под клавиатуру: низ ${Math.round(before.bottom)}, видно до ${w.innerHeight - 450}`);
-    await type(inp, 'Isr');
+    await type(inp, 'Israe');   // «Isr» теперь находит и Египет («Misr»)
     const rows = d.querySelectorAll('#picks .pick-row').length;
-    check(rows === 1, `поиск «Isr»: ожидалась одна валюта, строк ${rows}`);
+    check(rows === 1, `поиск «Israe»: ожидалась одна валюта, строк ${rows}`);
     const after = box();
     check(Math.abs(after.top - before.top) < 1 && Math.abs(after.height - before.height) < 1,
       `окно сдвинулось при поиске: top ${Math.round(before.top)}→${Math.round(after.top)}, высота ${Math.round(before.height)}→${Math.round(after.height)}`);

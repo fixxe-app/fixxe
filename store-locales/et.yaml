@@ -68,7 +68,7 @@ description: 'FIXXE on kiire ja puhas valuutakalkulaator reaalajas keskkurssideg
   Üks varukursiallikatest: Rates By Exchange Rate API.
 
   '
-whats_new: "Ametlikud kursid 80+ riigile: vali menüüs Seaded → Kursiallikas keskpank – või Ühendkuningriigi, USA, Jaapani, India, Šveitsi maksu- ja tollikurss – ning näe kehtivat kurssi koos kuupäevaga. Riigiotsing mõistab iga kirjapilti ja keelt."
+whats_new: "Ametlikud kursid nüüd 100+ riigile: lisandusid Lõuna-Korea, AÜE, Saudi Araabia, Katar, Uruguay, Peruu, Alžeeria, Mongoolia ja teised. Otsing leiab riigi ka pealinna, suurlinnade või tavalise nime järgi — London, Dubai, Soul."
 landing:
   credit_prefix: "Üks varukursiallikatest:"
   page_title: FIXXE — valuutakalkulaator

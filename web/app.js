@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.74';
+const APP_VERSION = '1.75';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -181,7 +181,7 @@ const cDisplayName = c => NAMES[c] || searchIndex?.items[c]?.name || '';
 // Словарь поиска (названия и страны на всех языках) — ~130 КБ, грузится, когда открывают окно «Добавить валюту»
 let searchIndex = null, searchLoading = null;
 function loadSearch(){
-  return searchLoading ||= fetch('search-data.json?v=1').then(r=> r.json())
+  return searchLoading ||= fetch('search-data.json?v=2').then(r=> r.json())
     .then(d=> { searchIndex = FxSearch.build(d); }).catch(()=> { searchLoading = null; });
 }
 const cFlag = c => FLAGS[c] || '🌐';
@@ -273,6 +273,23 @@ function parseAmount(s){
 }
 
 /* ---------- Rate sources (fallback chain) ---------- */
+// Любой запрос к источнику: таймаут до заголовков ответа, тело не больше 2 МБ
+// (по Content-Length — до чтения, по факту — после).
+const NET_MAX = 2 << 20;
+async function getText(url, ms = 8000, enc = 'utf-8'){
+  const ctrl = new AbortController();
+  const to = setTimeout(()=>ctrl.abort(), ms);
+  try{
+    const r = await fetch(url, {signal:ctrl.signal, cache:'no-store'});
+    clearTimeout(to);
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    if (+r.headers.get('content-length') > NET_MAX){ ctrl.abort(); throw new Error('too big'); }
+    const buf = await r.arrayBuffer();
+    if (buf.byteLength > NET_MAX) throw new Error('too big');
+    return new TextDecoder(enc).decode(buf);
+  } finally { clearTimeout(to); }
+}
+const getJson = async (url, ms) => JSON.parse(await getText(url, ms));
 // Coinbase и FXRatesAPI отдают курсы строками и вперемешку с мусором: «0.8899»
 // → число; нули, отрицательные и нечисловые значения отбрасываем.
 const numRates = o => {
@@ -290,14 +307,14 @@ const SOURCES = [
   { name:'FXRatesAPI', urls:['https://api.fxratesapi.com/latest?base=EUR'],
     parse:j => { if(j.success!==true) throw 0; return numRates(j.rates); } },
   { name:'ExchangeRate-API', urls:['https://open.er-api.com/v6/latest/EUR'],
-    parse:j => { if(j.result!=='success') throw 0; return j.rates; } },
+    parse:j => { if(j.result!=='success') throw 0; return numRates(j.rates); } },
   { name:'F.A.', urls:[
       'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json',
       'https://latest.currency-api.pages.dev/v1/currencies/eur.json'],
-    parse:j => { const o={}; for(const k in j.eur){ const v=+j.eur[k]; if(v>0) o[k.toUpperCase()]=v; } return o; } },
+    parse:j => numRates(j.eur) },
   // v2, курс ЕЦБ: [{date, base, quote, rate}]; v1 у Frankfurter устарел
   { name:'Frankfurter (ECB)', urls:['https://api.frankfurter.dev/v2/providers/ecb/rates?base=EUR'],
-    parse:j => { const o={EUR:1}; for (const x of j) if (x.rate > 0) o[x.quote]=x.rate; return o; } },
+    parse:j => { const o={}; for (const x of j) o[x.quote]=x.rate; return { EUR:1, ...numRates(o) }; } },
 ];
 
 // Метаданные источников для UI (индекс+1 = sourceMode при принудительном выборе)
@@ -320,15 +337,27 @@ function attribution(){
 // Наборы кодов валют по каждому источнику (какая валюта где есть)
 let sourceCodes = { 'Coinbase':null, 'FXRatesAPI':null, 'ExchangeRate-API':null, 'F.A.':null, 'Frankfurter (ECB)':null };
 
-async function loadSourceCodes(){
-  // с таймаутом: без него зависший источник держал бы загрузку списка валют бесконечно
-  const j = async (u,f)=>{
-    const ctrl = new AbortController();
-    const to = setTimeout(()=>ctrl.abort(), 8000);
-    try{ const r = await fetch(u,{cache:'no-store', signal:ctrl.signal}); return f(await r.json()); }
-    catch(e){ return null; }
-    finally{ clearTimeout(to); }
-  };
+// Списки кодов меняются редко: держим их сутки, грузим одним запросом на всех
+// желающих, после неудачи пробуем снова не раньше чем через 10 минут.
+const CODES_KEEP_MS = 24*3600e3, CODES_RETRY_MS = 10*60e3;
+let codesLoading = null, codesTriedAt = 0;
+function loadSourceCodes(){
+  const c = store.get('source_codes', null);
+  if (c && Date.now() - c.at < CODES_KEEP_MS && c.codes){
+    for (const k in c.codes) sourceCodes[k] = c.codes[k] && new Set(c.codes[k]);
+    return Promise.resolve();
+  }
+  if (codesLoading) return codesLoading;
+  if (Date.now() - codesTriedAt < CODES_RETRY_MS) return Promise.resolve();
+  codesTriedAt = Date.now();
+  return codesLoading = loadSourceCodesNet().finally(()=>{
+    codesLoading = null;
+    if (sourceCodes['F.A.']) store.set('source_codes', { at: Date.now(),
+      codes: Object.fromEntries(Object.entries(sourceCodes).map(([k, v]) => [k, v ? [...v] : null])) });
+  });
+}
+async function loadSourceCodesNet(){
+  const j = async (u,f)=>{ try{ return f(await getJson(u)); } catch(e){ return null; } };
   const up = d => Object.keys(d).map(k=>k.toUpperCase());
   const [cb,fx,a,b,c] = await Promise.all([
     j('https://api.coinbase.com/v2/exchange-rates?currency=EUR', d=> up(d.data.rates)),
@@ -367,30 +396,23 @@ const CB_MODE = SOURCES.length + 1;
 const CB_SERVER = 'https://rates.fixxe.app/cb/';
 let cbCatalog = null;
 async function loadCbCatalog(){
-  if (!cbCatalog){ const r = await fetch('cb-banks.json?v=2'); cbCatalog = (await r.json()).banks; }
+  if (!cbCatalog){ const r = await fetch('cb-banks.json?v=4'); cbCatalog = (await r.json()).banks; }
   return cbCatalog;
 }
 // Поиск банка тем же движком, что поиск валют (search.js): страна на любом из
 // языков приложения, код страны, местные названия банка, опечатки, раскладка
 let cbSearchIndex = null;
 async function loadCbSearch(){
-  if (!cbSearchIndex){ const r = await fetch('cb-search.json?v=1'); cbSearchIndex = FxSearch.build(await r.json()); }
+  if (!cbSearchIndex){ const r = await fetch('cb-search.json?v=2'); cbSearchIndex = FxSearch.build(await r.json()); }
   return cbSearchIndex;
 }
 const cbKey = id => id.replace(/-/g, '').toUpperCase();
-async function cbFetchText(url, s){
-  const ctrl = new AbortController();
-  const to = setTimeout(()=>ctrl.abort(), 8000);
-  try{
-    const r = await fetch(url, {signal:ctrl.signal, cache:'no-store'});
-    if (!r.ok) throw new Error('HTTP '+r.status);
-    return new TextDecoder((s && s.enc) || 'utf-8').decode(await r.arrayBuffer());
-  } finally { clearTimeout(to); }
-}
+const cbFetchText = (url, s) => getText(url, 8000, (s && s.enc) || 'utf-8');
 // банк по умолчанию — страны из языка браузера, иначе ЕЦБ
 function cbDefault(banks){
   const regions = (navigator.languages || [navigator.language]).map(l => (l.split('-')[1] || '').toUpperCase());
-  for (const r of regions){ const b = banks.find(x => x.country === r && x.variant !== 'buying'); if (b) return b; }
+  // у банка на несколько стран (BCEAO, ECCB) — список countries
+  for (const r of regions){ const b = banks.find(x => (x.country === r || (x.countries || []).includes(r)) && x.variant !== 'buying'); if (b) return b; }
   return banks.find(b => b.id === 'ecb');
 }
 // «8 дек.» — дата курса на языке интерфейса
@@ -410,24 +432,26 @@ function cbPeriod(id, date){
 // Курс ЦБ меняется раз в день: пока запомненный лист действует, источники не
 // трогаем вовсе (иначе каждый пользователь дёргал бы сайт банка раз в полчаса).
 // Новый запрос — когда по расписанию банка пора выйти следующему листу, или
-// запомненному больше 12 часов. После неудачи — растущая пауза.
+// запомненному больше 12 часов. После неудачи — растущая пауза; счётчик неудач
+// хранится на диске по каждому банку, так что перезагрузка и новые вкладки его не сбрасывают.
 const CB_KEEP_MS = 12*3600e3, CB_MIN_MS = 60e3, CB_BACKOFF = [2, 5, 15, 30].map(m => m*60e3);
-let cbFail = { n: 0, at: 0 };
 async function cbList(bank){
-  const now = new Date(), key = 'cb_cache_' + bank.id;
+  const now = new Date(), key = 'cb_cache_' + bank.id, tryKey = 'cb_try_' + bank.id;
   const c = store.get(key, null);
   const age = c ? now - c.at : Infinity;
   // по расписанию лист ещё действует, или сервер недавно подтвердил, что новее нет (праздник)
   if (c && age < CB_KEEP_MS && (FxCb.isCurrent(bank, c.list, now) || (c.list.current && age < 3600e3))) return c.list;
-  const wait = cbFail.n ? CB_BACKOFF[Math.min(cbFail.n, CB_BACKOFF.length) - 1] : 0;
-  if (c && now - Math.max(c.at, cbFail.at) < Math.max(wait, CB_MIN_MS)) return c.list;   // не чаще, чем можно
+  const tr = store.get(tryKey, { n: 0, at: 0 });
+  const wait = tr.n ? CB_BACKOFF[Math.min(tr.n, CB_BACKOFF.length) - 1] : (c ? CB_MIN_MS : 0);
+  if (now - tr.at < wait){ if (c) return c.list; throw new Error('backoff'); }   // не чаще, чем можно
+  store.set(tryKey, { n: tr.n, at: +now });
   try {
     const list = await FxCb.load(bank, 'web', cbFetchText, async id => JSON.parse(await cbFetchText(CB_SERVER + id + '.json')));
-    cbFail = list.current ? { n: 0, at: 0 } : { n: cbFail.n + 1, at: +now };
+    store.set(tryKey, { n: list.current ? 0 : tr.n + 1, at: +now });
     store.set(key, { list, at: list.current || !c ? +now : c.at });
     return list;
   } catch (e) {
-    cbFail = { n: cbFail.n + 1, at: +now };
+    store.set(tryKey, { n: tr.n + 1, at: +now });
     if (c) return c.list;
     throw e;
   }
@@ -465,12 +489,7 @@ async function fetchMarket(ordered){
   for (const src of ordered){
     for (const url of src.urls){
       try{
-        const ctrl = new AbortController();
-        const to = setTimeout(()=>ctrl.abort(), 8000);
-        const r = await fetch(url, {signal:ctrl.signal, cache:'no-store'});
-        clearTimeout(to);
-        if(!r.ok) throw new Error('HTTP '+r.status);
-        const rates = src.parse(await r.json());
+        const rates = src.parse(await getJson(url));
         if (Object.keys(rates).length < 2) throw new Error('too few');
         return { rates, source:src.name };
       }catch(e){ lastErr = e; }
@@ -512,6 +531,7 @@ let refreshing = false, lastFetchAt = 0;
 const MIN_FETCH_INTERVAL = 10000;
 
 let pendingForce = false;   // попросили принудительно, пока шёл запрос
+const FORCE_GAP = 2000; let forceTimer = 0;
 
 // После обновления курсов список строится заново, и поле, в котором
 // человек как раз печатал, теряло фокус: клавиатура закрывалась посреди ввода.
@@ -531,7 +551,10 @@ async function refresh(force){
   // пока запрос идёт, повторные нажатия игнорируем — но принудительный
   // не выбрасываем: его ответ нужен с новым источником
   if (refreshing){ if (force) pendingForce = true; return; }
-  if (!force && Date.now() - lastFetchAt < MIN_FETCH_INTERVAL) return;
+  const since = Date.now() - lastFetchAt;
+  if (!force && since < MIN_FETCH_INTERVAL) return;
+  // принудительный (смена источника или банка) — тоже не чаще раза в 2 с: последний догонит
+  if (force && since < FORCE_GAP){ clearTimeout(forceTimer); forceTimer = setTimeout(()=>refresh(true), FORCE_GAP - since); return; }
   refreshing = true; lastFetchAt = Date.now();
   $('#btnRefresh').classList.add('loading');
   setStatus(t('loading'));
@@ -1251,7 +1274,7 @@ showCached() && render();   // мгновенный старт с последн
 refresh();
 loadSourceCodes();   // подтягиваем списки валют всех источников (для значков в поиске)
 if (sourceMode === CB_MODE || cbInfo) loadCbCatalog().then(render).catch(()=>{});
-setInterval(() => refresh(), 30*60*1000);
+setInterval(() => { if (!document.hidden) refresh(); }, 30*60*1000);   // скрытая вкладка не ходит в сеть
 document.addEventListener('visibilitychange', ()=>{
   if (document.hidden){ markUsed(); return; }      // отсюда считаются 4 часа до сброса поправки
   if (resetAdjustIfExpired()) noticeAdjustReset();

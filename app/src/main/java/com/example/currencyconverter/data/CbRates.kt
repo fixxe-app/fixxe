@@ -262,7 +262,7 @@ object CbRates {
             var code = r.code?.trim() ?: ""
             if (cre != null) code = cre.find(code)?.groupValues?.getOrNull(1) ?: ""
             code = code.uppercase()
-            if (Regex("^[A-Z]{3}$").matches(code) && r.v > 0 && r.u > 0) good.add(code to r)
+            if (Regex("^[A-Z]{3}$").matches(code) && r.v > 0 && r.u > 0 && r.v.isFinite() && r.u.isFinite()) good.add(code to r)
         }
         // у строк своя дата: берём только самый свежий лист
         val top = good.mapNotNull { it.second.d }.maxOrNull()
@@ -289,14 +289,26 @@ object CbRates {
     fun clientSources(bank: Bank, where: String = "app") = bank.src.filter { it[where]?.asBoolean == true }.take(2)
 
     /** Ответ нашего сервера (rates.fixxe.app/cb/<id>.json — private backend, only the official FIXXE apps may use it) */
-    fun fromServer(text: String): CbList {
-        val o = Gson().fromJson(text, JsonObject::class.java)
+    fun fromServer(text: String): CbList = sane(Gson().fromJson(text, JsonObject::class.java))
+
+    /**
+     * Лист с сервера принимаем только целым по форме: строки «код → [значение, единиц]»
+     * из двух конечных положительных чисел; кривые строки отбрасываем, пустой лист — ошибка.
+     */
+    fun sane(o: JsonObject?): CbList {
         val rates = LinkedHashMap<String, DoubleArray>()
-        for ((k, v) in o.getAsJsonObject("rates").entrySet()) {
-            val a = v.asJsonArray; rates[k] = doubleArrayOf(a[0].asDouble, a[1].asDouble)
+        val src = o?.get("rates")?.takeIf { it.isJsonObject }?.asJsonObject
+        for ((k, v) in src?.entrySet() ?: emptySet()) {
+            val a = v?.takeIf { it.isJsonArray }?.asJsonArray ?: continue
+            if (!Regex("^[A-Z]{3}$").matches(k) || a.size() != 2) continue
+            // только настоящие числа: строку "1.5" Gson сам превратил бы в число
+            val xs = a.map { e -> if (e.isJsonPrimitive && e.asJsonPrimitive.isNumber) e.asDouble else Double.NaN }
+            if (xs.all { it.isFinite() && it > 0 }) rates[k] = xs.toDoubleArray()
         }
-        return CbList(o["date"].asString, rates, o["inv"]?.asBoolean == true, "server", false,
-            o["checked"]?.takeIf { !it.isJsonNull }?.asString)
+        val date = o?.get("date")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString ?: ""
+        check(rates.isNotEmpty() && Regex("^\\d{4}-\\d\\d-\\d\\d$").matches(date)) { "bad list" }
+        return CbList(date, rates, o?.get("inv")?.takeIf { it.isJsonPrimitive }?.asBoolean == true, "server", false,
+            o?.get("checked")?.takeIf { it.isJsonPrimitive }?.asString)
     }
 
     private fun isoMillis(s: String): Long? = try {

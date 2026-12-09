@@ -68,7 +68,7 @@ description: 'FIXXE ir ātrs un pārskatāms valūtas konvertors ar reāllaika v
   Viens no rezerves kursu avotiem: Rates By Exchange Rate API.
 
   '
-whats_new: "Oficiālie kursi 80+ valstīm: sadaļā Iestatījumi → Kursu avots izvēlieties centrālo banku – vai Lielbritānijas, ASV, Japānas, Indijas, Šveices nodokļu un muitas kursu – un redziet spēkā esošo kursu ar datumu. Valstu meklēšana saprot jebkuru rakstību un valodu."
+whats_new: "Oficiālie kursi tagad 100+ valstīm: pievienotas Dienvidkoreja, AAE, Saūda Arābija, Katara, Urugvaja, Peru, Alžīrija, Mongolija un citas. Meklēšana atrod valsti arī pēc galvaspilsētas, lielpilsētām vai ierastā nosaukuma — Londona, Dubaija, Seula."
 landing:
   credit_prefix: "Viens no rezerves kursu avotiem:"
   page_title: FIXXE — valūtas konvertors

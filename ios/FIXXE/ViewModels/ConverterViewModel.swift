@@ -163,6 +163,10 @@ final class ConverterViewModel: ObservableObject {
     /// Пока шёл запрос, попросили принудительный (сменили источник) —
     /// выполним сразу после, иначе галочка новая, а курсы от старого.
     private var pendingForce = false
+    /// Принудительный (смена источника или банка) — тоже не чаще раза в 2 с:
+    /// перебор источников в настройках иначе слал запрос на каждое касание.
+    private static let forceGap: TimeInterval = 2
+    private var forceTask: Task<Void, Never>?
     /// Сколько запросов к источникам реально ушло. Видно UI-тестам через
     /// accessibilityValue кнопки «обновить» — по нему они проверяют, что
     /// нажатие действительно что-то делает.
@@ -171,7 +175,18 @@ final class ConverterViewModel: ObservableObject {
     func refresh(force: Bool = false) async {
         if ScreenshotArgs.staleCache { return }   // проверяем именно состояние «кэш устарел»
         if isLoading { if force { pendingForce = true }; return }   // запрос уже идёт
-        if !force, Date().timeIntervalSince(lastFetchAt) < Self.minFetchInterval { return }
+        let since = Date().timeIntervalSince(lastFetchAt)
+        if !force, since < Self.minFetchInterval { return }
+        if force, since < Self.forceGap {   // последний из частых догонит, остальные отменяются
+            forceTask?.cancel()
+            forceTask = Task { [weak self] in
+                try? await Task.sleep(nanoseconds: UInt64((Self.forceGap - since) * 1e9))
+                guard !Task.isCancelled else { return }
+                self?.forceTask = nil          // дальше отмена оборвала бы уже сам запрос
+                await self?.refresh(force: true)
+            }
+            return
+        }
         lastFetchAt = Date()
         isLoading = true; errorText = nil
         fetchCount += 1
@@ -215,7 +230,9 @@ final class ConverterViewModel: ObservableObject {
     var cbBank: CbRates.Bank? {
         if let id = UserDefaults.standard.string(forKey: "cb_bank"), let b = Self.cbBanks.first(where: { $0.id == id }) { return b }
         let region = Locale.current.regionCode?.uppercased() ?? ""
-        return Self.cbBanks.first { $0.country == region && $0.variant != "buying" } ?? Self.cbBanks.first { $0.id == "ecb" }
+        // у банка на несколько стран (BCEAO, ECCB) — список countries
+        let here = { (b: CbRates.Bank) in b.country == region || ((b.o["countries"] as? [String])?.contains(region) ?? false) }
+        return Self.cbBanks.first { here($0) && $0.variant != "buying" } ?? Self.cbBanks.first { $0.id == "ecb" }
     }
     func selectCbBank(_ id: String) {
         UserDefaults.standard.set(id, forKey: "cb_bank")
@@ -228,37 +245,45 @@ final class ConverterViewModel: ObservableObject {
         return "\(b.short) (\(L10n.t("cb_variant_" + v)))"
     }
 
-    private func cbGet(_ url: String, _ enc: String?) async throws -> String {
-        guard let u = URL(string: url) else { throw CbRates.Bad(what: "url") }
-        var req = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
-        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw CbRates.Bad(what: "http") }
-        return CbRates.decode(data, enc)
+    private static func cbGet(_ url: String, _ enc: String?) async throws -> String {
+        CbRates.decode(try await RatesService.loader(url), enc)
     }
 
     /// Курс ЦБ меняется раз в день: пока запомненный лист действует, источники
     /// не трогаем вовсе. Новый запрос — когда по расписанию банка пора выйти
     /// следующему листу, или запомненному больше 12 часов; после неудачи — пауза.
     private struct CbCache: Codable { var list: CbRates.CbList; var at: Double }
-    private var cbFailN = 0, cbFailAt = 0.0
-    private static let cbBackoffMin: [Double] = [2, 5, 15, 30]
-    private func cbList(_ bank: CbRates.Bank) async throws -> CbRates.CbList {
-        let now = Date(), key = "cb_cache_" + bank.id
-        let c = UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(CbCache.self, from: $0) }
-        let age = c.map { now.timeIntervalSince1970 - $0.at } ?? .infinity
+    private static let cbBackoff: [Double] = [2, 5, 15, 30].map { $0 * 60 }
+    /// Сколько ждать с прошлой попытки: после n неудач подряд — растущая пауза;
+    /// без неудач — минута, если есть что показать, иначе можно сразу.
+    static func cbWait(fails n: Int, hasCache: Bool) -> TimeInterval {
+        n > 0 ? cbBackoff[min(n, cbBackoff.count) - 1] : (hasCache ? 60 : 0)
+    }
+    /// Счётчик неудач хранится по банку на диске (cb_try_<id>, как в вебе):
+    /// перезапуск его не сбрасывает, и без кэша каждый запуск не бьёт в лежащий источник.
+    func cbList(_ bank: CbRates.Bank, now: Date = Date()) async throws -> CbRates.CbList {
+        let d = UserDefaults.standard, key = "cb_cache_" + bank.id, tryKey = "cb_try_" + bank.id
+        let t = now.timeIntervalSince1970
+        let c = d.data(forKey: key).flatMap { try? JSONDecoder().decode(CbCache.self, from: $0) }
+        let age = c.map { t - $0.at } ?? .infinity
         if let c = c, age < 12 * 3600, CbRates.isCurrent(bank, c.list, now) || (c.list.current && age < 3600) { return c.list }
-        let wait = cbFailN == 0 ? 0 : Self.cbBackoffMin[min(cbFailN, Self.cbBackoffMin.count) - 1] * 60
-        if let c = c, now.timeIntervalSince1970 - max(c.at, cbFailAt) < max(wait, 60) { return c.list }
+        let tr = d.dictionary(forKey: tryKey)
+        let n = (tr?["n"] as? Int) ?? 0, at = (tr?["at"] as? Double) ?? 0
+        if t - at < Self.cbWait(fails: n, hasCache: c != nil) {   // не чаще, чем можно
+            if let c = c { return c.list }
+            throw CbRates.Bad(what: "backoff")
+        }
+        // попытку отмечаем до запроса: выгрузили посреди него — пауза всё равно считается
+        d.set(["n": n, "at": t], forKey: tryKey)
         do {
-            let list = try await CbRates.load(bank, fetch: { url, s in try await self.cbGet(url, s["enc"] as? String) },
-                                              server: { id in try await self.cbGet(Self.cbServer + "\(id).json", nil) }, now: now)
-            if list.current { cbFailN = 0 } else { cbFailN += 1; cbFailAt = now.timeIntervalSince1970 }
-            let at = (list.current || c == nil) ? now.timeIntervalSince1970 : c!.at
-            UserDefaults.standard.set(try? JSONEncoder().encode(CbCache(list: list, at: at)), forKey: key)
+            let list = try await CbRates.load(bank, fetch: { url, s in try await Self.cbGet(url, s["enc"] as? String) },
+                                              server: { id in try await Self.cbGet(Self.cbServer + "\(id).json", nil) }, now: now)
+            d.set(["n": list.current ? 0 : n + 1, "at": t], forKey: tryKey)
+            let at = (list.current || c == nil) ? t : c!.at
+            d.set(try? JSONEncoder().encode(CbCache(list: list, at: at)), forKey: key)
             return list
         } catch {
-            cbFailN += 1; cbFailAt = now.timeIntervalSince1970
+            d.set(["n": n + 1, "at": t], forKey: tryKey)
             if let c = c { return c.list }
             throw error
         }
@@ -292,8 +317,37 @@ final class ConverterViewModel: ObservableObject {
         return s
     }
 
+    // Списки кодов меняются редко: держим их сутки на диске, грузим одним запросом
+    // на всех желающих (главный экран, «Добавить валюту», смена языка), после
+    // неудачи снова — не раньше чем через 10 минут. Без этого — 5–6 загрузок на запуск.
+    private static let codesKeep: TimeInterval = 24 * 3600, codesRetry: TimeInterval = 10 * 60
+    private var codesTask: Task<[String: Set<String>], Never>?
+    private var codesAt = 0.0, codesTriedAt = 0.0
+    /// Подменяются в тестах
+    var codesFetch: () async -> [String: Set<String>] = { await RatesService.fetchSourceCodes() }
+    var codesStore = UserDefaults.standard
+
     func loadSourceCodes() async {
-        if sourceCodes.isEmpty { sourceCodes = await RatesService.fetchSourceCodes() }
+        let now = Date().timeIntervalSince1970
+        if now - codesAt < Self.codesKeep { return }
+        if let s = codesStore.dictionary(forKey: "source_codes"), let at = s["at"] as? Double, now - at < Self.codesKeep,
+           let codes = s["codes"] as? [String: [String]] {
+            sourceCodes = codes.mapValues(Set.init); codesAt = at; return
+        }
+        if let t = codesTask { _ = await t.value; return }
+        guard now - codesTriedAt >= Self.codesRetry else { return }
+        codesTriedAt = now
+        let fetch = codesFetch
+        let t = Task { await fetch() }
+        codesTask = t
+        let got = await t.value
+        codesTask = nil
+        if !got.isEmpty { sourceCodes = got }
+        // F.A. — справочный список; без него набор неполный, такой не запоминаем
+        if got["F.A."] != nil {
+            codesAt = now
+            codesStore.set(["at": now, "codes": got.mapValues { Array($0).sorted() }], forKey: "source_codes")
+        }
     }
 
     // MARK: расчёты (кросс-курс через EUR, динамическая база)
@@ -316,7 +370,7 @@ final class ConverterViewModel: ObservableObject {
         // курс ЦБ показываем так, как его публикует банк: к местной валюте, его единицами и знаками
         if let cb = cb, !adjusted {
             if code == cb.cur { return "" }
-            if let r = cb.raw[code] {
+            if let r = cb.raw[code], r.count == 2 {
                 return cb.inv ? "1 \(cb.cur) = \(Self.plain(r[0])) \(code)" : "\(Self.plain(r[1])) \(code) = \(Self.plain(r[0])) \(cb.cur)"
             }
             guard let x = rates[code], let l = rates[cb.cur], x > 0 else { return L10n.t("cb_not_listed", cb.short) }
@@ -453,7 +507,19 @@ final class ConverterViewModel: ObservableObject {
         guard !currencies.contains(code) else { return }
         currencies.append(code)
         // источник «по запросу» курса этой валюты ещё не спрашивал
-        if activeIsOnDemand, rates[code] == nil { Task { await refresh(force: true) } }
+        if activeIsOnDemand, rates[code] == nil { Task { await fetchAdded(code) } }
+    }
+
+    /// Источник «по запросу» спрашиваем только про новую валюту: полный повтор
+    /// стоил бы запроса на каждую валюту на экране.
+    func fetchAdded(_ code: String) async {
+        guard activeIsOnDemand else { return }
+        let src = RatesService.sources[sourceMode - 1]
+        // на экране курсы резервного источника — смешивать нельзя, обновляем целиком
+        guard currentSource == src.name, let fetch = src.fetch else { await refresh(force: true); return }
+        guard let v = await fetch([code])?[code], currentSource == src.name, currencies.contains(code) else { return }
+        rates[code] = v
+        UserDefaults.standard.set(rates, forKey: "cached_rates")
     }
 
     func remove(_ code: String) {

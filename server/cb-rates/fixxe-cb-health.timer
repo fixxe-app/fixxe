@@ -1,0 +1,10 @@
+[Unit]
+Description=FIXXE: daily self-check of rates
+
+[Timer]
+OnCalendar=*-*-* 06:40:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target
