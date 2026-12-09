@@ -78,7 +78,7 @@
     <string name="version_label">גרסה %1$s</string>
     <string name="copied">הועתק</string>
     <string name="source_cb">שער בנק מרכזי</string>
-    <string name="cb_choose_title">בנק מרכזי</string>
+    <string name="cb_choose_title">בחרו בנק מרכזי (מדינות: %1$d)</string>
     <string name="cb_search_hint">מדינה או בנק</string>
     <string name="cb_rate_on">שער %1$s ליום %2$s</string>
     <string name="cb_rate_old">⚠ שער %1$s ליום %2$s — לא ניתן לקבל שער עדכני יותר</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">אמצע</string>
     <string name="cb_variant_buying">קנייה</string>
     <string name="cb_info">שער רשמי: %1$s, בתוקף ליום %2$s. מטבעות שאינם בטבלה שלו מחושבים לפי שער השוק, וזה מצוין בשורה.</string>
+    <string name="cb_variant_tax">שער מס</string>
+    <string name="cb_variant_customs">שער מכס</string>
+    <string name="cb_variant_treasury">שער האוצר</string>
 </resources>

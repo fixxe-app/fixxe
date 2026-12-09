@@ -78,7 +78,7 @@
     <string name="version_label">Versija %1$s</string>
     <string name="copied">Nokopēts</string>
     <string name="source_cb">Centrālās bankas kurss</string>
-    <string name="cb_choose_title">Centrālā banka</string>
+    <string name="cb_choose_title">Izvēlieties centrālo banku (valstis: %1$d)</string>
     <string name="cb_search_hint">Valsts vai banka</string>
     <string name="cb_rate_on">%1$s kurss %2$s</string>
     <string name="cb_rate_old">⚠ %1$s kurss %2$s — jaunāku neizdevās ielādēt</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">vidējais</string>
     <string name="cb_variant_buying">pirkšanas</string>
     <string name="cb_info">Oficiālais kurss: %1$s, spēkā %2$s. Valūtas, kuru nav tās sarakstā, pārrēķina pēc tirgus kursa, un tas redzams rindā.</string>
+    <string name="cb_variant_tax">nodokļu</string>
+    <string name="cb_variant_customs">muitas</string>
+    <string name="cb_variant_treasury">valsts kases</string>
 </resources>

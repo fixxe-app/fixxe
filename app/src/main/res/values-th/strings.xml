@@ -78,7 +78,7 @@
     <string name="version_label">เวอร์ชัน %1$s</string>
     <string name="copied">คัดลอกแล้ว</string>
     <string name="source_cb">อัตราธนาคารกลาง</string>
-    <string name="cb_choose_title">ธนาคารกลาง</string>
+    <string name="cb_choose_title">เลือกธนาคารกลาง (ประเทศ: %1$d)</string>
     <string name="cb_search_hint">ประเทศหรือธนาคาร</string>
     <string name="cb_rate_on">อัตรา %1$s วันที่ %2$s</string>
     <string name="cb_rate_old">⚠ อัตรา %1$s วันที่ %2$s — โหลดอัตราที่ใหม่กว่าไม่ได้</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">กลาง</string>
     <string name="cb_variant_buying">ซื้อ</string>
     <string name="cb_info">อัตราทางการ: %1$s มีผลวันที่ %2$s สกุลเงินที่ไม่มีในรายการจะคำนวณด้วยอัตราตลาด และระบุไว้ในแถว</string>
+    <string name="cb_variant_tax">อัตราภาษี</string>
+    <string name="cb_variant_customs">อัตราศุลกากร</string>
+    <string name="cb_variant_treasury">อัตรากระทรวงการคลัง</string>
 </resources>

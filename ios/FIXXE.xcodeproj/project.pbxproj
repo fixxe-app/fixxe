@@ -31,6 +31,7 @@
 		6720062B99A75C9D99C13E72 /* AmountMemoryUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A46AD8F25CBEEF946A49471E /* AmountMemoryUITests.swift */; };
 		6930320102D57FF1DB79CAA0 /* CbRateUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116ECC63E4E17A5298EEEA78 /* CbRateUITests.swift */; };
 		6D85E395868BB3590251A6FF /* CurrencyRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633F0813B564E37AAF56E162 /* CurrencyRowView.swift */; };
+		782DED888972A5E72CD2D8D6 /* cb-search.json in Resources */ = {isa = PBXBuildFile; fileRef = 62517287D0574ED8FEA5C1C2 /* cb-search.json */; };
 		7DB6B5726FD5A4FDA2381486 /* UIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78CCE8ABB75B2FDDF802BEB6 /* UIHelpers.swift */; };
 		7E87FB7549406A57E1DBC87D /* AddCurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9065B63391283795556FA83 /* AddCurrencyView.swift */; };
 		82FB531099F87A21CD1D6B6C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8E6CD2E09A979B0707F1666C /* PrivacyInfo.xcprivacy */; };
@@ -92,6 +93,7 @@
 		5C5993802983544C36948747 /* OrientationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationTests.swift; sourceTree = "<group>"; };
 		603B72B1ECB700C2621B94EE /* FIXXE.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FIXXE.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		62226A2CEBCEFBC634494829 /* FIXXEApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FIXXEApp.swift; sourceTree = "<group>"; };
+		62517287D0574ED8FEA5C1C2 /* cb-search.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "cb-search.json"; sourceTree = "<group>"; };
 		633F0813B564E37AAF56E162 /* CurrencyRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyRowView.swift; sourceTree = "<group>"; };
 		64B3197D60F238EA67679E36 /* RateAdjust.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RateAdjust.swift; sourceTree = "<group>"; };
 		68D604946C3A5A771C49B396 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -249,6 +251,7 @@
 			children = (
 				68D604946C3A5A771C49B396 /* Assets.xcassets */,
 				BD76BB174D297A56BEC3309B /* cb-banks.json */,
+				62517287D0574ED8FEA5C1C2 /* cb-search.json */,
 				0196D5A38670EB6B1B06A2C1 /* currency-data.json */,
 				A0BB6DBB2EF7C08A8B04EBA9 /* i18n.json */,
 				8E6CD2E09A979B0707F1666C /* PrivacyInfo.xcprivacy */,
@@ -379,6 +382,7 @@
 				952EB819D1D3119E48EC7524 /* Assets.xcassets in Resources */,
 				82FB531099F87A21CD1D6B6C /* PrivacyInfo.xcprivacy in Resources */,
 				9F6B5BDCBFFBAE3E5B76E413 /* cb-banks.json in Resources */,
+				782DED888972A5E72CD2D8D6 /* cb-search.json in Resources */,
 				16C40C7884F134B526BBFFBC /* currency-data.json in Resources */,
 				00BAE5DFE7FB59C0603C99DA /* i18n.json in Resources */,
 				94420F174D87A8BA6E58795A /* search-data.json in Resources */,
@@ -473,7 +477,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 73;
+				CURRENT_PROJECT_VERSION = 74;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FIXXE/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = FIXXE;
@@ -485,7 +489,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.73;
+				MARKETING_VERSION = 1.74;
 				PRODUCT_BUNDLE_IDENTIFIER = com.karpinity.fixxe;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -690,7 +694,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 73;
+				CURRENT_PROJECT_VERSION = 74;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FIXXE/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = FIXXE;
@@ -702,7 +706,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.73;
+				MARKETING_VERSION = 1.74;
 				PRODUCT_BUNDLE_IDENTIFIER = com.karpinity.fixxe;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;

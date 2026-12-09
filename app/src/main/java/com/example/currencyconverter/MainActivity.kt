@@ -179,7 +179,7 @@ class MainActivity : AppCompatActivity() {
                     s.lastUpdated.isEmpty() -> getString(R.string.loading)
                     // у курса ЦБ важна дата, с которой он действует, а не время загрузки
                     cb != null -> getString(if (cb.current) R.string.cb_rate_on else R.string.cb_rate_old,
-                                    cbShort(cb.id, cb.short), cbDay(cb.date)) +
+                                    cbShort(cb.id, cb.short), cbPeriod(cb.id, cb.date)) +
                                   (if (s.fromCache) " · " + getString(R.string.offline_short) else "")
                     // кэшу больше суток — предупреждаем заметно
                     s.stale                 -> noSrc(getString(R.string.rates_stale, s.lastUpdated, src))
@@ -325,7 +325,7 @@ class MainActivity : AppCompatActivity() {
     private fun showSourceInfoDialog() {
         vm.state.value.cb?.let { cb ->
             AlertDialog.Builder(this).setTitle(getString(R.string.source_info_title))
-                .setMessage(getString(R.string.cb_info, cb.name, cbDay(cb.date)))
+                .setMessage(getString(R.string.cb_info, cb.name, cbPeriod(cb.id, cb.date)))
                 .setPositiveButton(getString(R.string.ok), null).show()
             return
         }
@@ -467,7 +467,14 @@ class MainActivity : AppCompatActivity() {
     /** «TCMB (покупка)» — у Турции два варианта курса */
     private fun cbShort(id: String, short: String): String {
         val v = vm.cbBanks.firstOrNull { it.id == id }?.variant ?: return short
-        return "$short (${getString(if (v == "buying") R.string.cb_variant_buying else R.string.cb_variant_mid)})"
+        val res = when (v) { "buying" -> R.string.cb_variant_buying; "tax" -> R.string.cb_variant_tax
+            "customs" -> R.string.cb_variant_customs; "treasury" -> R.string.cb_variant_treasury; else -> R.string.cb_variant_mid }
+        return "$short (${getString(res)})"
+    }
+    /** «8 дек.» у дневного курса, «1 дек. – 31 дек.» у курса на срок */
+    private fun cbPeriod(id: String, date: String): String {
+        val to = vm.cbBanks.firstOrNull { it.id == id }?.let { com.example.currencyconverter.data.CbRates.validTo(it, date) }
+        return if (to != null) "${cbDay(date)} – ${cbDay(to)}" else cbDay(date)
     }
     /** «8 дек.» — дата курса на языке приложения */
     private fun cbDay(iso: String): String = try {
@@ -481,20 +488,25 @@ class MainActivity : AppCompatActivity() {
     /** Выбор центробанка: страна на языке приложения, банк, поиск по обоим */
     private fun showCbPickerDialog(fromSettings: Boolean) {
         val loc = resources.configuration.locales[0]
+        // своё название, если задано в каталоге (Македония — без «Северной»), иначе из справочника стран
         fun country(b: com.example.currencyconverter.data.CbRates.Bank): String =
-            java.util.Locale("", b.country).getDisplayCountry(loc).takeIf { it.isNotEmpty() && it != b.country } ?: b.name
+            b.o.getAsJsonObject("names")?.get(loc.toLanguageTag().substringBefore('-'))?.asString   // he, id: не старые iw, in
+                ?: java.util.Locale("", b.country).getDisplayCountry(loc).takeIf { it.isNotEmpty() && it != b.country } ?: b.name
         val collator = java.text.Collator.getInstance(loc)
         val all = vm.cbBanks.sortedWith(compareBy(collator) { b: com.example.currencyconverter.data.CbRates.Bank -> country(b) }
             .thenBy { it.variant == "buying" })
         val sel = vm.cbBank().id
-        val density = resources.displayMetrics.density
-        val search = android.widget.EditText(this).apply {
-            hint = getString(R.string.cb_search_hint)
-            setSingleLine()
-            tag = "cb-search"
-        }
-        val list = android.widget.ListView(this).apply { tag = "cb-list" }
+        // Вид — как у «Добавить валюту» (те же макеты): поиск сверху, строки
+        // «флаг · код валюты · страна», под страной — банк; выбранный — с галочкой
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_currency, null)
+        val search = dialogView.findViewById<EditText>(R.id.etSearch)
+        val list = dialogView.findViewById<ListView>(R.id.listView)
+        (dialogView.findViewById<View>(R.id.chipRow).parent as View).visibility = View.GONE   // фильтра по источникам тут нет
+        search.hint = getString(R.string.cb_choose_title, all.map { it.country }.toSet().size)
+        search.tag = "cb-search"; list.tag = "cb-list"
         var shown = all
+        var hints = emptyMap<String, String>()   // id банка → почему нашёлся (страна на другом языке и т. п.)
+        val byKey = all.associateBy { it.id.replace("-", "").uppercase() }
         var dialog: AlertDialog? = null
         val adapter = object : android.widget.BaseAdapter() {
             override fun getCount() = shown.size
@@ -502,17 +514,23 @@ class MainActivity : AppCompatActivity() {
             override fun getItemId(i: Int) = i.toLong()
             override fun getView(i: Int, convert: View?, parent: android.view.ViewGroup): View {
                 val b = shown[i]
-                val v = (convert as? TextView) ?: TextView(this@MainActivity).apply {
-                    setPadding((20 * density).toInt(), (10 * density).toInt(), (16 * density).toInt(), (10 * density).toInt())
-                    textSize = 16f
+                val v = convert ?: LayoutInflater.from(parent.context).inflate(R.layout.dialog_currency_row, parent, false)
+                v.findViewById<TextView>(R.id.tvFlag).text = CurrencyViewModel.currencyFlag(b.cur)
+                v.findViewById<TextView>(R.id.tvCode).text = b.cur
+                v.findViewById<TextView>(R.id.tvName).apply { text = country(b); setTextColor(getColor(R.color.text_primary)) }
+                // под страной — банк, а если нашёлся по другому названию — и почему
+                val why = hints[b.id]?.takeIf {
+                    com.example.currencyconverter.data.CurrencySearch.skel(it) != com.example.currencyconverter.data.CurrencySearch.skel(country(b))
                 }
-                val head = "${CurrencyViewModel.currencyFlag(b.cur)}  ${country(b)}"
-                val sub = "${cbShort(b.id, b.short)} · ${b.cur}"
-                val t = android.text.SpannableStringBuilder(head + "\n" + sub)
-                t.setSpan(android.text.style.RelativeSizeSpan(0.8f), head.length + 1, t.length, 0)
-                t.setSpan(android.text.style.ForegroundColorSpan(getColor(R.color.text_secondary)), head.length + 1, t.length, 0)
-                if (b.id == sel) t.setSpan(android.text.style.ForegroundColorSpan(getColor(R.color.accent)), 0, head.length, 0)
-                v.text = t
+                val bank = cbShort(b.id, b.short)
+                v.findViewById<TextView>(R.id.tvWhy).apply {
+                    visibility = View.VISIBLE
+                    text = if (why != null) android.text.SpannableStringBuilder(bank).append("  ·  ").append(
+                        "$why → ${b.short}", android.text.style.ForegroundColorSpan(getColor(R.color.accent)), 0) else bank
+                }
+                v.findViewById<View>(R.id.dots).visibility = View.GONE
+                v.findViewById<TextView>(R.id.tvAdded).visibility = if (b.id == sel) View.VISIBLE else View.GONE
+                v.alpha = 1f
                 v.tag = "cb-" + b.id
                 return v
             }
@@ -523,27 +541,25 @@ class MainActivity : AppCompatActivity() {
             override fun beforeTextChanged(a: CharSequence?, b: Int, c: Int, d: Int) {}
             override fun onTextChanged(a: CharSequence?, b: Int, c: Int, d: Int) {}
             override fun afterTextChanged(e: android.text.Editable?) {
-                val q = e.toString().trim().lowercase(loc)
-                shown = if (q.isEmpty()) all else all.filter { b ->
-                    listOf(country(b), b.short, b.name, b.cur, b.country).any { it.lowercase(loc).contains(q) } }
+                val q = e.toString().trim()
+                val idx = vm.cbSearch
+                if (q.isEmpty()) { shown = all; hints = emptyMap() }
+                else if (idx != null) {
+                    val hits = idx.search(q, byKey.keys.toList()).mapNotNull { h -> byKey[h.code]?.let { it to h.hint } }
+                    shown = hits.map { it.first }
+                    hints = hits.mapNotNull { (b, h) -> h?.let { b.id to it } }.toMap()
+                } else shown = all.filter { b ->
+                    listOf(country(b), b.short, b.name, b.cur).any { it.lowercase(loc).contains(q.lowercase(loc)) } }
                 adapter.notifyDataSetChanged()
             }
         })
-        val box = android.widget.LinearLayout(this).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            setPadding((20 * density).toInt(), 0, (20 * density).toInt(), 0)
-            addView(search)
-            addView(list, android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
-                (resources.displayMetrics.heightPixels * 0.5).toInt()))
-        }
         var backToSource = false
         dialog = AlertDialog.Builder(this)
-            .setTitle(getString(R.string.cb_choose_title))
-            .setView(box)
+            .setView(dialogView)
             .setNegativeButton(getString(R.string.back)) { _, _ -> backToSource = true; showSourceDialog(fromSettings) }
             .show()
-        if (fromSettings) dialog.setOnDismissListener {
-            if (!backToSource && !isFinishing && !isDestroyed && !leavingScreen) showSettingsDialog()
+        fitListAboveKeyboard(dialog, list) {
+            if (fromSettings && !backToSource && !isFinishing && !isDestroyed && !leavingScreen) showSettingsDialog()
         }
         list.setSelection(maxOf(0, all.indexOfFirst { it.id == sel } - 2))   // выбранный банк сразу на виду
     }
@@ -1108,7 +1124,7 @@ class MainActivity : AppCompatActivity() {
     // Список — по месту над клавиатурой. С постоянной высотой его низ уходил под
     // клавиатуру, и последние найденные строки было не прокрутить (видна одна-две).
     // Без нижнего предела: на низком экране он сам уводил низ списка под клавиатуру.
-    private fun fitListAboveKeyboard(dialog: AlertDialog, list: View) {
+    private fun fitListAboveKeyboard(dialog: AlertDialog, list: View, onDismiss: (() -> Unit)? = null) {
         val density = resources.displayMetrics.density
         val maxH = (380 * density).toInt()
         val gap = (8 * density).toInt()
@@ -1131,7 +1147,7 @@ class MainActivity : AppCompatActivity() {
         val screen = window.decorView.viewTreeObserver
         val onScreen = android.view.ViewTreeObserver.OnGlobalLayoutListener { decor.post { fit() } }
         screen.addOnGlobalLayoutListener(onScreen)
-        dialog.setOnDismissListener { window.decorView.viewTreeObserver.removeOnGlobalLayoutListener(onScreen) }
+        dialog.setOnDismissListener { window.decorView.viewTreeObserver.removeOnGlobalLayoutListener(onScreen); onDismiss?.invoke() }
     }
 
     private fun confirmSwitch(code: String, srcIdx: Int) {

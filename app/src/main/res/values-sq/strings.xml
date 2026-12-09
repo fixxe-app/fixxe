@@ -78,7 +78,7 @@
     <string name="version_label">Versioni %1$s</string>
     <string name="copied">U kopjua</string>
     <string name="source_cb">Kursi i bankës qendrore</string>
-    <string name="cb_choose_title">Banka qendrore</string>
+    <string name="cb_choose_title">Zgjidhni një bankë qendrore (shtete: %1$d)</string>
     <string name="cb_search_hint">Shteti ose banka</string>
     <string name="cb_rate_on">Kursi %1$s për %2$s</string>
     <string name="cb_rate_old">⚠ Kursi %1$s për %2$s — nuk u arrit të merret një më i ri</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">mesatar</string>
     <string name="cb_variant_buying">blerje</string>
     <string name="cb_info">Kursi zyrtar: %1$s, në fuqi më %2$s. Monedhat që nuk janë në listën e saj konvertohen me kursin e tregut, dhe kjo shihet në rresht.</string>
+    <string name="cb_variant_tax">kurs tatimor</string>
+    <string name="cb_variant_customs">kurs doganor</string>
+    <string name="cb_variant_treasury">kurs i Thesarit</string>
 </resources>

@@ -78,7 +78,7 @@
     <string name="version_label">Versie %1$s</string>
     <string name="copied">Gekopieerd</string>
     <string name="source_cb">Centralebankkoers</string>
-    <string name="cb_choose_title">Centrale bank</string>
+    <string name="cb_choose_title">Kies een centrale bank (landen: %1$d)</string>
     <string name="cb_search_hint">Land of bank</string>
     <string name="cb_rate_on">%1$s-koers voor %2$s</string>
     <string name="cb_rate_old">⚠ %1$s-koers voor %2$s — een nieuwere kon niet worden geladen</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">middenkoers</string>
     <string name="cb_variant_buying">aankoop</string>
     <string name="cb_info">Officiële koers: %1$s, geldig op %2$s. Valuta die niet op de lijst staan, worden tegen de marktkoers omgerekend; dat staat in de regel.</string>
+    <string name="cb_variant_tax">belastingkoers</string>
+    <string name="cb_variant_customs">douanekoers</string>
+    <string name="cb_variant_treasury">koers van het ministerie van Financiën</string>
 </resources>

@@ -12,7 +12,7 @@ description: 'FIXXE är en snabb och ren valutaomvandlare med aktuella mittkurse
   • Fem kurskällor med automatiskt byte — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. och Frankfurter (ECB). Livekurserna stämmer med referenskurserna du ser i webbsökningar och på stora valutasajter. Om en leverantör ligger nere byter appen automatiskt till nästa och visar varifrån siffrorna kommer. De flesta omvandlare hänger på ett enda API och visar helt enkelt ingenting när det fallerar. Föredrar du en enda källa? Välj den i Inställningar — de andra finns kvar som reserv.
 
 
-  • Officiella centralbankskurser — välj en av 70+ centralbanker i inställningarna och se kursen som gäller i dag, med datum och exakt som banken publicerar den: för skatt, tull, fakturor och böter. Valutor som banken inte noterar räknas om till marknadskurs och är tydligt markerade.
+  • Officiella centralbankskurser — välj en av 70+ centralbanker i inställningarna och se kursen som gäller i dag, med datum och exakt som banken publicerar den: för skatt, tull, fakturor, böter, utlägg och traktamente. Valutor som banken inte noterar räknas om till marknadskurs och är tydligt markerade.
 
 
   • Fungerar offline — de senaste kurserna sparas på enheten, så appen fortsätter räkna utan uppkoppling. Och är kurserna äldre än ett dygn säger den det rakt ut i stället för att låtsas att de är färska.
@@ -68,7 +68,7 @@ description: 'FIXXE är en snabb och ren valutaomvandlare med aktuella mittkurse
   En av reservkällorna för kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Nytt: officiella centralbankskurser. Välj en av 70+ centralbanker under Inställningar → Kurskälla och se kursen som gäller i dag, exakt som banken publicerar den."
+whats_new: "Officiella kurser för 80+ länder: välj under Inställningar → Kurskälla en centralbank – eller skatte- och tullkursen för Storbritannien, USA, Japan, Indien, Schweiz – och se gällande kurs med datum. Landsökningen förstår alla stavningar och språk."
 landing:
   credit_prefix: "En av reservkällorna för kurser:"
   page_title: FIXXE — valutaomvandlare

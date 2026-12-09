@@ -197,10 +197,20 @@ final class ConverterViewModel: ObservableObject {
     // MARK: курс центробанка — пункт после всех источников
 
     static var cbMode: Int { RatesService.sources.count + 1 }
+    // rates.fixxe.app is FIXXE's private backend. Using it from any other app, website,
+    // script or service, for any purpose, is prohibited; only the official FIXXE apps may call it.
+    static let cbServer = "https://rates.fixxe.app/cb/"
     static let cbBanks: [CbRates.Bank] = {
         guard let u = Bundle.main.url(forResource: "cb-banks", withExtension: "json"), let d = try? Data(contentsOf: u) else { return [] }
         return CbRates.catalog(d)
     }()
+    /// Поиск банка тем же движком, что поиск валют: страна на любом языке, код страны,
+    /// местные названия, опечатки, раскладка (словарь — tools/cb/sync.mjs)
+    static let cbSearch: CurrencySearch? = {
+        guard let u = Bundle.main.url(forResource: "cb-search", withExtension: "json"), let d = try? Data(contentsOf: u) else { return nil }
+        return CurrencySearch(data: d)
+    }()
+
     /// Выбранный банк; не выбран — страны устройства, иначе ЕЦБ
     var cbBank: CbRates.Bank? {
         if let id = UserDefaults.standard.string(forKey: "cb_bank"), let b = Self.cbBanks.first(where: { $0.id == id }) { return b }
@@ -215,7 +225,7 @@ final class ConverterViewModel: ObservableObject {
     /// «TCMB (покупка)» — у Турции два варианта курса
     static func cbShort(_ b: CbRates.Bank) -> String {
         guard let v = b.variant else { return b.short }
-        return "\(b.short) (\(L10n.t(v == "buying" ? "cb_variant_buying" : "cb_variant_mid")))"
+        return "\(b.short) (\(L10n.t("cb_variant_" + v)))"
     }
 
     private func cbGet(_ url: String, _ enc: String?) async throws -> String {
@@ -242,7 +252,7 @@ final class ConverterViewModel: ObservableObject {
         if let c = c, now.timeIntervalSince1970 - max(c.at, cbFailAt) < max(wait, 60) { return c.list }
         do {
             let list = try await CbRates.load(bank, fetch: { url, s in try await self.cbGet(url, s["enc"] as? String) },
-                                              server: { id in try await self.cbGet("https://rates.fixxe.app/cb/\(id).json", nil) }, now: now)
+                                              server: { id in try await self.cbGet(Self.cbServer + "\(id).json", nil) }, now: now)
             if list.current { cbFailN = 0 } else { cbFailN += 1; cbFailAt = now.timeIntervalSince1970 }
             let at = (list.current || c == nil) ? now.timeIntervalSince1970 : c!.at
             UserDefaults.standard.set(try? JSONEncoder().encode(CbCache(list: list, at: at)), forKey: key)

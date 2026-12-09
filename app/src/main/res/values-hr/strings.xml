@@ -78,7 +78,7 @@
     <string name="version_label">Verzija %1$s</string>
     <string name="copied">Kopirano</string>
     <string name="source_cb">Tečaj središnje banke</string>
-    <string name="cb_choose_title">Središnja banka</string>
+    <string name="cb_choose_title">Odaberite središnju banku (država: %1$d)</string>
     <string name="cb_search_hint">Država ili banka</string>
     <string name="cb_rate_on">Tečaj %1$s za %2$s</string>
     <string name="cb_rate_old">⚠ Tečaj %1$s za %2$s — noviji nije moguće učitati</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">srednji</string>
     <string name="cb_variant_buying">kupovni</string>
     <string name="cb_info">Službeni tečaj: %1$s, vrijedi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom tečaju, što je označeno u retku.</string>
+    <string name="cb_variant_tax">porezni</string>
+    <string name="cb_variant_customs">carinski</string>
+    <string name="cb_variant_treasury">trezorski</string>
 </resources>

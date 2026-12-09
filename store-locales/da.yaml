@@ -12,7 +12,7 @@ description: 'FIXXE er en hurtig og ren valutaomregner med aktuelle middelkurser
   • Fem kurskilder med automatisk skift — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. og Frankfurter (ECB). Livekurserne svarer til de referencekurser, du ser i websøgning og på store valutasider. Hvis en udbyder er nede, skifter appen automatisk til den næste og viser, hvor tallene kommer fra. De fleste omregnere hænger på ét enkelt API og viser ganske enkelt intet, når det svigter. Foretrækker du én kilde? Vælg den i Indstillinger — de andre bliver som reserve.
 
 
-  • Officielle centralbankkurser — vælg en af 70+ centralbanker i indstillingerne og se den kurs, der gælder i dag, med dato og præcis som banken offentliggør den: til skat, told, fakturaer og bøder. Valutaer, som banken ikke noterer, omregnes til markedskurs og er tydeligt markeret.
+  • Officielle centralbankkurser — vælg en af 70+ centralbanker i indstillingerne og se den kurs, der gælder i dag, med dato og præcis som banken offentliggør den: til skat, told, fakturaer, bøder, udlæg og rejsegodtgørelse. Valutaer, som banken ikke noterer, omregnes til markedskurs og er tydeligt markeret.
 
 
   • Virker offline — de seneste kurser bliver på enheden, så appen regner videre uden forbindelse. Og er kurserne mere end et døgn gamle, siger den det ligeud i stedet for at lade dem gå for at være friske.
@@ -68,7 +68,7 @@ description: 'FIXXE er en hurtig og ren valutaomregner med aktuelle middelkurser
   En af reservekilderne til kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Nyt: officielle centralbankkurser. Vælg en af 70+ centralbanker under Indstillinger → Kurskilde og se den kurs, der gælder i dag, præcis som banken offentliggør den."
+whats_new: "Officielle kurser for 80+ lande: vælg under Indstillinger → Kurskilde en centralbank – eller skatte- og toldkursen for UK, USA, Japan, Indien, Schweiz – og se den gældende kurs med dato. Landesøgningen forstår enhver stavemåde og ethvert sprog."
 landing:
   credit_prefix: "En af reservekilderne til kurser:"
   page_title: FIXXE — valutaomregner

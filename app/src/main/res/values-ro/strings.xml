@@ -78,7 +78,7 @@
     <string name="version_label">Versiunea %1$s</string>
     <string name="copied">Copiat</string>
     <string name="source_cb">Curs banca centrală</string>
-    <string name="cb_choose_title">Banca centrală</string>
+    <string name="cb_choose_title">Alegeți o bancă centrală (țări: %1$d)</string>
     <string name="cb_search_hint">Țară sau bancă</string>
     <string name="cb_rate_on">Curs %1$s pentru %2$s</string>
     <string name="cb_rate_old">⚠ Curs %1$s pentru %2$s — nu s-a putut încărca unul mai nou</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">mediu</string>
     <string name="cb_variant_buying">cumpărare</string>
     <string name="cb_info">Curs oficial: %1$s, valabil pe %2$s. Valutele care nu sunt în lista sa se convertesc la cursul pieței, iar asta se vede pe rând.</string>
+    <string name="cb_variant_tax">fiscal</string>
+    <string name="cb_variant_customs">vamal</string>
+    <string name="cb_variant_treasury">al Trezoreriei</string>
 </resources>

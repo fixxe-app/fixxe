@@ -12,7 +12,7 @@ description: 'FIXXE on nopea ja selkeä valuuttamuunnin, jossa on ajantasaiset k
   • Viisi kurssilähdettä automaattisella vaihdolla — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. ja Frankfurter (EKP). Reaaliaikaiset kurssit vastaavat viitekursseja, jotka näet verkkohaussa ja suurilla valuuttasivustoilla. Jos palveluntarjoaja kaatuu, sovellus siirtyy automaattisesti seuraavaan ja näyttää, mistä luvut ovat peräisin. Useimmat muuntimet nojaavat yhteen ainoaan rajapintaan eivätkä näytä sen kaatuessa yhtään mitään. Suositko yhtä lähdettä? Valitse se asetuksista — muut jäävät varalle.
 
 
-  • Keskuspankkien viralliset kurssit — valitse asetuksista yksi yli 70 keskuspankista ja näe tänään voimassa oleva kurssi päivämäärineen juuri niin kuin pankki sen julkaisee: veroihin, tulliin, laskuihin ja sakkoihin. Valuutat, joita pankki ei noteeraa, muunnetaan markkinakurssilla ja merkitään selvästi.
+  • Keskuspankkien viralliset kurssit — valitse asetuksista yksi yli 70 keskuspankista ja näe tänään voimassa oleva kurssi päivämäärineen juuri niin kuin pankki sen julkaisee: veroihin, tulliin, laskuihin, sakkoihin, kulukorvauksiin ja päivärahoihin. Valuutat, joita pankki ei noteeraa, muunnetaan markkinakurssilla ja merkitään selvästi.
 
 
   • Toimii ilman verkkoa — viimeisimmät kurssit säilyvät laitteessa, joten sovellus laskee myös yhteydettä. Ja jos kurssit ovat yli vuorokauden vanhoja, se sanoo sen suoraan sen sijaan että esittäisi ne tuoreina.
@@ -68,7 +68,7 @@ description: 'FIXXE on nopea ja selkeä valuuttamuunnin, jossa on ajantasaiset k
   Yksi varakurssilähteistä: Rates By Exchange Rate API.
 
   '
-whats_new: "Uutta: keskuspankkien viralliset kurssit. Valitse yksi yli 70 keskuspankista kohdasta Asetukset → Kurssilähde ja näe tänään voimassa oleva kurssi juuri niin kuin pankki sen julkaisee."
+whats_new: "Viralliset kurssit yli 80 maalle: valitse kohdasta Asetukset → Kurssilähde keskuspankki – tai Ison-Britannian, Yhdysvaltain, Japanin, Intian tai Sveitsin vero- ja tullikurssi – ja näe voimassa oleva kurssi päivämäärineen. Maahaku ymmärtää kaikki kirjoitusasut ja kielet."
 landing:
   credit_prefix: "Yksi varakurssilähteistä:"
   page_title: FIXXE — valuuttamuunnin

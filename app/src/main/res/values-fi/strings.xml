@@ -78,7 +78,7 @@
     <string name="version_label">Versio %1$s</string>
     <string name="copied">Kopioitu</string>
     <string name="source_cb">Keskuspankin kurssi</string>
-    <string name="cb_choose_title">Keskuspankki</string>
+    <string name="cb_choose_title">Valitse keskuspankki (maita: %1$d)</string>
     <string name="cb_search_hint">Maa tai pankki</string>
     <string name="cb_rate_on">%1$s-kurssi %2$s</string>
     <string name="cb_rate_old">⚠ %1$s-kurssi %2$s — uudempaa ei saatu ladattua</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">keski</string>
     <string name="cb_variant_buying">osto</string>
     <string name="cb_info">Virallinen kurssi: %1$s, voimassa %2$s. Valuutat, joita ei ole sen listalla, lasketaan markkinakurssilla, ja se näkyy rivillä.</string>
+    <string name="cb_variant_tax">verokurssi</string>
+    <string name="cb_variant_customs">tullikurssi</string>
+    <string name="cb_variant_treasury">valtiovarainministeriön kurssi</string>
 </resources>

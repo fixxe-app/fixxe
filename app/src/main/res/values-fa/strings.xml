@@ -78,7 +78,7 @@
     <string name="version_label">نسخه %1$s</string>
     <string name="copied">کپی شد</string>
     <string name="source_cb">نرخ بانک مرکزی</string>
-    <string name="cb_choose_title">بانک مرکزی</string>
+    <string name="cb_choose_title">یک بانک مرکزی انتخاب کنید (کشورها: %1$d)</string>
     <string name="cb_search_hint">کشور یا بانک</string>
     <string name="cb_rate_on">نرخ %1$s برای %2$s</string>
     <string name="cb_rate_old">⚠ نرخ %1$s برای %2$s — نرخ جدیدتری دریافت نشد</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">میانگین</string>
     <string name="cb_variant_buying">خرید</string>
     <string name="cb_info">نرخ رسمی: %1$s، معتبر در %2$s. ارزهایی که در فهرست آن نیستند با نرخ بازار محاسبه می‌شوند و این در همان ردیف مشخص است.</string>
+    <string name="cb_variant_tax">نرخ مالیاتی</string>
+    <string name="cb_variant_customs">نرخ گمرکی</string>
+    <string name="cb_variant_treasury">نرخ خزانه‌داری</string>
 </resources>

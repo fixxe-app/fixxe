@@ -24,8 +24,8 @@ android {
         applicationId = "com.karpinity.fixxe"
         minSdk = 24
         targetSdk = 36
-        versionCode = 73
-        versionName = "1.73"
+        versionCode = 74
+        versionName = "1.74"
     }
 
     signingConfigs {
@@ -109,4 +109,13 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+}
+
+// Юнит-тесты читают общие проверки и словари вне исходников (tools/search, tools/cb,
+// assets). Gradle о них не знает и, если менялись только они, считал тесты
+// выполненными и пропускал — изменённая проверка не прогонялась вовсе.
+tasks.withType<Test>().configureEach {
+    inputs.dir("${rootDir}/tools/search").withPropertyName("searchCases")
+    inputs.dir("${rootDir}/tools/cb").withPropertyName("cbCases")
+    inputs.dir("${projectDir}/src/main/assets").withPropertyName("assets")
 }

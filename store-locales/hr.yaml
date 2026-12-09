@@ -12,7 +12,7 @@ description: 'FIXXE je brz i pregledan pretvarač valuta sa živim srednjim teč
   • Pet izvora tečaja s automatskom zamjenom — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. i Frankfurter (ESB). Tečajevi uživo podudaraju se s referentnim tečajevima koje vidite u internetskom pretraživanju i na velikim valutnim stranicama. Ako izvor padne, aplikacija automatski prelazi na sljedeći i pokazuje odakle su brojke. Većina pretvarača ovisi o jednom jedinom API-ju i, kad on zakaže, jednostavno ne prikazuje ništa. Više vam odgovara jedan izvor? Odaberite ga u postavkama — ostali ostaju kao pričuva.
 
 
-  • Službeni tečajevi središnjih banaka — u postavkama odaberite jednu od 70+ središnjih banaka i vidite tečaj koji vrijedi danas, s datumom i točno onako kako ga banka objavljuje: za poreze, carinu, račune i kazne. Valute kojih nema na tečajnoj listi banke preračunavaju se po tržišnom tečaju i jasno su označene.
+  • Službeni tečajevi središnjih banaka — u postavkama odaberite jednu od 70+ središnjih banaka i vidite tečaj koji vrijedi danas, s datumom i točno onako kako ga banka objavljuje: za poreze, carinu, račune, kazne, obračun naknada i dnevnica. Valute kojih nema na tečajnoj listi banke preračunavaju se po tržišnom tečaju i jasno su označene.
 
 
   • Radi bez interneta — posljednji tečajevi ostaju na uređaju, pa aplikacija računa i bez veze. A ako su ti tečajevi stariji od jednog dana, to otvoreno kaže umjesto da ih prikazuje kao svježe.
@@ -68,7 +68,7 @@ description: 'FIXXE je brz i pregledan pretvarač valuta sa živim srednjim teč
   Jedan od rezervnih izvora tečaja: Rates By Exchange Rate API.
 
   '
-whats_new: "Novo: službeni tečajevi središnjih banaka. Odaberite jednu od 70+ središnjih banaka u „Postavke → Izvor tečajeva“ i vidite tečaj koji vrijedi danas, točno onako kako ga banka objavljuje."
+whats_new: "Službeni tečajevi za 80+ zemalja: u „Postavke → Izvor tečajeva“ odaberite središnju banku — ili porezni i carinski tečaj Velike Britanije, SAD-a, Japana, Indije, Švicarske — i vidite važeći tečaj s datumom. Pretraga zemalja razumije svaki način pisanja i jezik."
 landing:
   credit_prefix: "Jedan od rezervnih izvora tečaja:"
   page_title: FIXXE — pretvarač valuta

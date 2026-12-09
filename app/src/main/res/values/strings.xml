@@ -86,7 +86,7 @@
     <string name="market_rate">Market rate</string>
     <!-- Курс центробанка: отдельный источник, официальный курс, действующий сегодня -->
     <string name="source_cb">Central bank rate</string>
-    <string name="cb_choose_title">Central bank</string>
+    <string name="cb_choose_title">Choose a central bank (countries: %1$d)</string>
     <string name="cb_search_hint">Country or bank</string>
     <string name="cb_rate_on">%1$s rate for %2$s</string>
     <string name="cb_rate_old">⚠ %1$s rate for %2$s — a newer one could not be loaded</string>
@@ -109,4 +109,7 @@
     <string name="amount_memory_hint">How long the amount you entered is kept after you leave the app. Then it is 1 again.</string>
     <string name="version_label">Version %1$s</string>
     <string name="copied">Copied</string>
+    <string name="cb_variant_tax">tax rate</string>
+    <string name="cb_variant_customs">customs rate</string>
+    <string name="cb_variant_treasury">Treasury rate</string>
 </resources>

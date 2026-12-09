@@ -12,7 +12,7 @@ description: 'FIXXE është një konvertues monedhash i shpejtë dhe i pastër m
   • Pesë burime kursesh me kalim automatik — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. dhe Frankfurter (BQE). Kurset live përputhen me kurset referuese që shihni në kërkimin në internet dhe në faqet kryesore të monedhave. Nëse një ofrues bie, aplikacioni kalon automatikisht te tjetri dhe tregon nga erdhën shifrat. Shumica e konvertuesve varen nga një API i vetëm dhe, kur ai dështon, thjesht nuk shfaqin asgjë. Preferoni një burim? Zgjidheni te cilësimet — të tjerët mbeten si rezervë.
 
 
-  • Kurset zyrtare të bankave qendrore — zgjidhni në cilësime njërën nga 70+ bankat qendrore dhe shihni kursin në fuqi sot, me datë dhe saktësisht siç e publikon banka: për taksa, doganë, fatura dhe gjoba. Monedhat që banka nuk i kuoton konvertohen me kursin e tregut dhe shënohen qartë.
+  • Kurset zyrtare të bankave qendrore — zgjidhni në cilësime njërën nga 70+ bankat qendrore dhe shihni kursin në fuqi sot, me datë dhe saktësisht siç e publikon banka: për taksa, doganë, fatura, gjoba, rimbursime shpenzimesh dhe dieta udhëtimi. Monedhat që banka nuk i kuoton konvertohen me kursin e tregut dhe shënohen qartë.
 
 
   • Punon pa internet — kurset e fundit ruhen në pajisje, kështu që aplikacioni vazhdon të llogarisë edhe pa lidhje. Dhe nëse ato kurse janë më të vjetra se një ditë, e thotë hapur në vend që t''i paraqesë si të freskëta.
@@ -68,7 +68,7 @@ description: 'FIXXE është një konvertues monedhash i shpejtë dhe i pastër m
   Një nga burimet rezervë të kurseve: Rates By Exchange Rate API.
 
   '
-whats_new: "E re: kurset zyrtare të bankave qendrore. Zgjidhni njërën nga 70+ bankat qendrore te Cilësimet → Burimi i kurseve dhe shihni kursin në fuqi sot, saktësisht siç e publikon banka."
+whats_new: "Kurse zyrtare për 80+ shtete: zgjidhni te Cilësimet → Burimi i kurseve një bankë qendrore — ose kursin tatimor dhe doganor të MB, SHBA, Japonisë, Indisë, Zvicrës — dhe shihni kursin në fuqi me datë. Kërkimi i shteteve kupton çdo shkrim dhe gjuhë."
 landing:
   credit_prefix: "Një nga burimet rezervë të kurseve:"
   page_title: FIXXE — konvertues monedhash

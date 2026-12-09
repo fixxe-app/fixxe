@@ -78,7 +78,7 @@
     <string name="version_label">Sürüm %1$s</string>
     <string name="copied">Kopyalandı</string>
     <string name="source_cb">Merkez bankası kuru</string>
-    <string name="cb_choose_title">Merkez bankası</string>
+    <string name="cb_choose_title">Merkez bankası seçin (ülke: %1$d)</string>
     <string name="cb_search_hint">Ülke veya banka</string>
     <string name="cb_rate_on">%1$s kuru, %2$s</string>
     <string name="cb_rate_old">⚠ %1$s kuru, %2$s — daha yenisi alınamadı</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">ortalama</string>
     <string name="cb_variant_buying">alış</string>
     <string name="cb_info">Resmî kur: %1$s, %2$s tarihinde geçerli. Listesinde olmayan para birimleri piyasa kuruyla çevrilir ve bu satırda belirtilir.</string>
+    <string name="cb_variant_tax">vergi kuru</string>
+    <string name="cb_variant_customs">gümrük kuru</string>
+    <string name="cb_variant_treasury">Hazine kuru</string>
 </resources>

@@ -78,7 +78,7 @@
     <string name="version_label">ვერსია %1$s</string>
     <string name="copied">დაკოპირდა</string>
     <string name="source_cb">ცენტრალური ბანკის კურსი</string>
-    <string name="cb_choose_title">ცენტრალური ბანკი</string>
+    <string name="cb_choose_title">აირჩიეთ ცენტრალური ბანკი (ქვეყნები: %1$d)</string>
     <string name="cb_search_hint">ქვეყანა ან ბანკი</string>
     <string name="cb_rate_on">%1$s-ის კურსი, %2$s</string>
     <string name="cb_rate_old">⚠ %1$s-ის კურსი, %2$s — უფრო ახალი ვერ ჩაიტვირთა</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">საშუალო</string>
     <string name="cb_variant_buying">ყიდვა</string>
     <string name="cb_info">ოფიციალური კურსი: %1$s, მოქმედებს %2$s. ვალუტები, რომლებიც მის სიაში არ არის, საბაზრო კურსით გადაითვლება და ეს ხაზში ჩანს.</string>
+    <string name="cb_variant_tax">საგადასახადო</string>
+    <string name="cb_variant_customs">საბაჟო</string>
+    <string name="cb_variant_treasury">ხაზინის</string>
 </resources>

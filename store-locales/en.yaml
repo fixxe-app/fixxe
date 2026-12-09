@@ -17,7 +17,7 @@ description: 'FIXXE is a fast, clean currency converter and currency calculator 
   • Five rate sources with automatic fallback — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. and Frankfurter (ECB). The live rates match the reference rates you see in web search and on major currency sites. If a provider is down, the app automatically switches to the next one and shows which source the numbers came from. Most converters depend on a single API and simply show nothing when it fails. Prefer one source? Pick it in Settings — the others stay as a backup.
 
 
-  • Official central bank rates — choose one of 70+ central banks in Settings and see the rate in force today, with its date, exactly as the bank publishes it: handy for taxes, customs, invoices and fines. Currencies the bank does not quote are converted at the market rate and clearly marked.
+  • Official central bank rates — choose one of 70+ central banks in Settings and see the rate in force today, with its date, exactly as the bank publishes it: for taxes, customs, invoices, fines, expense reimbursements and travel allowances. Currencies the bank does not quote are converted at the market rate and clearly marked.
 
 
   • Works offline — the last rates are kept on your device, so the app keeps converting with no connection. And if those rates are more than a day old, it says so plainly instead of pretending they are current.
@@ -73,7 +73,7 @@ description: 'FIXXE is a fast, clean currency converter and currency calculator 
   One of the backup rate sources: Rates By Exchange Rate API.
 
   '
-whats_new: "New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, exactly as the bank publishes it."
+whats_new: "Official rates for 80+ countries: choose a central bank — or the tax or customs rate of the UK, US, Japan, India or Switzerland — under Settings → Rate source, and see the rate in force with its date. Country search understands any spelling and language."
 landing:
   credit_prefix: "One of the backup rate sources:"
   page_title: FIXXE — currency converter

@@ -78,7 +78,7 @@
     <string name="version_label">Versjon %1$s</string>
     <string name="copied">Kopiert</string>
     <string name="source_cb">Sentralbankkurs</string>
-    <string name="cb_choose_title">Sentralbank</string>
+    <string name="cb_choose_title">Velg en sentralbank (land: %1$d)</string>
     <string name="cb_search_hint">Land eller bank</string>
     <string name="cb_rate_on">%1$s-kurs for %2$s</string>
     <string name="cb_rate_old">⚠ %1$s-kurs for %2$s — en nyere kunne ikke hentes</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">middel</string>
     <string name="cb_variant_buying">kjøp</string>
     <string name="cb_info">Offisiell kurs: %1$s, gjeldende %2$s. Valutaer som ikke er på listen, regnes om til markedskurs, og det står på linjen.</string>
+    <string name="cb_variant_tax">skattekurs</string>
+    <string name="cb_variant_customs">tollkurs</string>
+    <string name="cb_variant_treasury">finansdepartementets kurs</string>
 </resources>

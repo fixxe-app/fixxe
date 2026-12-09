@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.73';
+const APP_VERSION = '1.74';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -362,12 +362,22 @@ function sourcesWith(code){
 // Официальный курс, действующий сегодня: два источника запрашивает сам браузер,
 // третий — наш сборщик (server/cb-rates). Рыночными курсами не подменяется.
 const CB_MODE = SOURCES.length + 1;
+// rates.fixxe.app is FIXXE's private backend. Using it from any other app, website,
+// script or service, for any purpose, is prohibited; only the official FIXXE apps may call it.
 const CB_SERVER = 'https://rates.fixxe.app/cb/';
 let cbCatalog = null;
 async function loadCbCatalog(){
-  if (!cbCatalog){ const r = await fetch('cb-banks.json?v=1'); cbCatalog = (await r.json()).banks; }
+  if (!cbCatalog){ const r = await fetch('cb-banks.json?v=2'); cbCatalog = (await r.json()).banks; }
   return cbCatalog;
 }
+// Поиск банка тем же движком, что поиск валют (search.js): страна на любом из
+// языков приложения, код страны, местные названия банка, опечатки, раскладка
+let cbSearchIndex = null;
+async function loadCbSearch(){
+  if (!cbSearchIndex){ const r = await fetch('cb-search.json?v=1'); cbSearchIndex = FxSearch.build(await r.json()); }
+  return cbSearchIndex;
+}
+const cbKey = id => id.replace(/-/g, '').toUpperCase();
 async function cbFetchText(url, s){
   const ctrl = new AbortController();
   const to = setTimeout(()=>ctrl.abort(), 8000);
@@ -390,7 +400,13 @@ function cbDay(iso){
 }
 const cbSelected = () => cbBank(cbBankId) || (cbCatalog && cbDefault(cbCatalog));
 const cbBank = id => (cbCatalog || []).find(b => b.id === id);
-const cbShort = b => b ? b.short + (b.variant ? ` (${t(b.variant === 'buying' ? 'cb_variant_buying' : 'cb_variant_mid')})` : '') : '';
+// «TCMB (покупка)», «ESTV (налоговый)»: у некоторых стран несколько вариантов курса
+const cbShort = b => b ? b.short + (b.variant ? ` (${t('cb_variant_' + b.variant)})` : '') : '';
+// «8 дек.» у дневного курса, «1 дек. – 31 дек.» у курса на срок (месяц, неделя, квартал)
+function cbPeriod(id, date){
+  const b = cbBank(id), to = b && FxCb.validTo(b, date);
+  return to ? `${cbDay(date)} – ${cbDay(to)}` : cbDay(date);
+}
 // Курс ЦБ меняется раз в день: пока запомненный лист действует, источники не
 // трогаем вовсе (иначе каждый пользователь дёргал бы сайт банка раз в полчаса).
 // Новый запрос — когда по расписанию банка пора выйти следующему листу, или
@@ -574,7 +590,7 @@ function render(){
     el.classList.toggle('adj', adjusted() && !stale && !fromCache);
     if (cbInfo){
       // у курса ЦБ важна дата, с которой он действует, а не время загрузки
-      const day = cbDay(cbInfo.date), name = cbShort(cbBank(cbInfo.id)) || cbInfo.id.toUpperCase();
+      const day = cbPeriod(cbInfo.id, cbInfo.date), name = cbShort(cbBank(cbInfo.id)) || cbInfo.id.toUpperCase();
       const old = !cbInfo.current;
       setStatus(tidy(t(old ? 'cb_rate_old' : 'cb_rate_on', name, day) + (fromCache ? ' · ' + t('offline_short') : '')));
       el.style.color = old ? 'var(--stale)' : fromCache ? 'var(--offline)' : '';
@@ -971,7 +987,7 @@ function showInfo(){
   modal(`<div class="modal">
     <h3>${t('source_info_title')}</h3>
     ${adj}
-    <div class="msg">${cbInfo && cbBank(cbInfo.id) ? t('cb_info', cbBank(cbInfo.id).name, cbDay(cbInfo.date)) : t('source_info_message')}</div>
+    <div class="msg">${cbInfo && cbBank(cbInfo.id) ? t('cb_info', cbBank(cbInfo.id).name, cbPeriod(cbInfo.id, cbInfo.date)) : t('source_info_message')}</div>
     <div class="actions"><button data-x>${t('ok')}</button></div>
   </div>`);
   $('#modal-root [data-x]').onclick = closeModal;
@@ -1167,23 +1183,34 @@ async function showCbPicker(){
   const banks = await loadCbCatalog();
   let names;
   try { names = new Intl.DisplayNames([resolveLang()], {type:'region'}); } catch(e){ names = null; }
-  const country = b => (names && names.of(b.country)) || b.country;
+  // своё название, если задано в каталоге (Македония — без «Северной»), иначе из справочника стран
+  const country = b => (b.names && b.names[resolveLang()]) || (names && names.of(b.country)) || b.country;
   const sorted = banks.slice().sort((a,b)=> country(a).localeCompare(country(b), resolveLang()) || (a.variant==='buying') - (b.variant==='buying'));
   const sel = (cbBank(cbBankId) || cbDefault(banks)).id;
-  const m = modal(`<div class="modal cb-pick">
-    <h3>${t('cb_choose_title')}</h3>
-    <div class="search-box">🔍<input class="search" placeholder="${t('cb_search_hint')}" autocomplete="off"></div>
-    <div class="list-choice cb-list"></div>
+  // Вид — как у «Добавить валюту»: поиск сверху, строки «флаг · код валюты · страна»,
+  // под страной — банк; выбранный отмечен галочкой, как уже добавленная валюта
+  const m = modal(`<div class="modal pick-modal cb-pick">
+    <div class="search-box">🔍<input class="search" placeholder="${t('cb_choose_title', new Set(banks.map(b => b.country)).size)}" autocomplete="off"></div>
+    <div class="pick-list cb-list"></div>
     <div class="actions"><button data-x>${t('back')}</button></div>
   </div>`);
   const listBox = m.querySelector('.cb-list'), inp = m.querySelector('.search');
+  const idx = await loadCbSearch().catch(()=>null);
+  const byKey = Object.fromEntries(banks.map(b => [cbKey(b.id), b]));
   const draw = ()=>{
-    const q = inp.value.trim().toLowerCase();
-    listBox.innerHTML = sorted.filter(b => !q || [country(b), b.short, b.name, b.cur, b.country].some(x => x.toLowerCase().includes(q)))
-      .map(b => `<button class="choice ${b.id===sel?'sel':''}" data-id="${b.id}"><span class="radio">${b.id===sel?'◉':'○'}</span>`+
-        `<span class="flag">${cFlag(b.cur)}</span><span class="cb-txt"><span>${country(b)}</span>`+
-        `<small>${cbShort(b)} · ${b.cur}</small></span></button>`).join('');
-    listBox.querySelectorAll('.choice').forEach(x => x.onclick = ()=>{
+    const q = inp.value.trim();
+    // без запроса — по алфавиту стран; с запросом — по совпадению, с подсказкой «почему нашлось»
+    const found = !q ? sorted.map(b => ({ b }))
+      : idx ? FxSearch.search(idx, q, sorted.map(b => cbKey(b.id))).map(x => ({ b: byKey[x.code], hint: x.hint })).filter(x => x.b)
+      : sorted.filter(b => [country(b), b.short, b.name, b.cur].some(x => x.toLowerCase().includes(q.toLowerCase()))).map(b => ({ b }));
+    listBox.innerHTML = found.map(({ b, hint }) => {
+      // подсказка не нужна, если и так видно: страна в строке совпадает с найденным
+      const why = hint && FxSearch.skel(hint) !== FxSearch.skel(country(b)) ? `<small class="why">${esc(hint)} → ${b.short}</small>` : '';
+      return `<div class="pick-row${b.id===sel?' sel':''}" data-id="${b.id}">`+
+        `<span class="pf">${cFlag(b.cur)}</span><span class="pc">${b.cur}</span>`+
+        `<span class="pn"><span class="cb-country">${esc(country(b))}</span><small class="cb-bank">${esc(cbShort(b))}</small>${why}</span>`+
+        `${b.id===sel?'<span class="added-tag">✓</span>':''}</div>`; }).join('');
+    listBox.querySelectorAll('.pick-row').forEach(x => x.onclick = ()=>{
       cbBankId = x.dataset.id; store.set('cb_bank', cbBankId);
       sourceMode = CB_MODE; store.set('source', sourceMode);
       closeModal(); refresh(true);
@@ -1193,6 +1220,7 @@ async function showCbPicker(){
   m.querySelector('[data-x]').onclick = showSource;
   draw();
   listBox.querySelector('.sel')?.scrollIntoView({block:'center'});   // выбранный банк сразу на виду
+  setTimeout(()=>inp.focus({preventScroll:true}), 50);
 }
 function showLanguage(){
   const items = [t('language_system'), ...LANGUAGES.map(l=>l[1])];

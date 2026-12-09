@@ -78,7 +78,7 @@
     <string name="version_label">Верзија %1$s</string>
     <string name="copied">Копирано</string>
     <string name="source_cb">Курс централне банке</string>
-    <string name="cb_choose_title">Централна банка</string>
+    <string name="cb_choose_title">Изаберите централну банку (земаља: %1$d)</string>
     <string name="cb_search_hint">Држава или банка</string>
     <string name="cb_rate_on">Курс %1$s за %2$s</string>
     <string name="cb_rate_old">⚠ Курс %1$s за %2$s — новији није могуће учитати</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">средњи</string>
     <string name="cb_variant_buying">куповни</string>
     <string name="cb_info">Званични курс: %1$s, важи на дан %2$s. Валуте којих нема на његовој листи прерачунавају се по тржишном курсу, што је назначено у реду.</string>
+    <string name="cb_variant_tax">порески</string>
+    <string name="cb_variant_customs">царински</string>
+    <string name="cb_variant_treasury">трезорски</string>
 </resources>

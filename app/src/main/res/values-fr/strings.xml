@@ -78,7 +78,7 @@
     <string name="version_label">Version %1$s</string>
     <string name="copied">Copié</string>
     <string name="source_cb">Cours de la banque centrale</string>
-    <string name="cb_choose_title">Banque centrale</string>
+    <string name="cb_choose_title">Choisissez une banque centrale (pays : %1$d)</string>
     <string name="cb_search_hint">Pays ou banque</string>
     <string name="cb_rate_on">Cours %1$s du %2$s</string>
     <string name="cb_rate_old">⚠ Cours %1$s du %2$s — impossible d\'obtenir un cours plus récent</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">moyen</string>
     <string name="cb_variant_buying">achat</string>
     <string name="cb_info">Cours officiel : %1$s, en vigueur le %2$s. Les devises absentes de sa liste sont converties au cours du marché, ce qui est indiqué sur la ligne.</string>
+    <string name="cb_variant_tax">cours fiscal</string>
+    <string name="cb_variant_customs">cours douanier</string>
+    <string name="cb_variant_treasury">cours du Trésor</string>
 </resources>

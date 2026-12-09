@@ -78,7 +78,7 @@
     <string name="version_label">Phiên bản %1$s</string>
     <string name="copied">Đã sao chép</string>
     <string name="source_cb">Tỷ giá ngân hàng trung ương</string>
-    <string name="cb_choose_title">Ngân hàng trung ương</string>
+    <string name="cb_choose_title">Chọn ngân hàng trung ương (quốc gia: %1$d)</string>
     <string name="cb_search_hint">Quốc gia hoặc ngân hàng</string>
     <string name="cb_rate_on">Tỷ giá %1$s ngày %2$s</string>
     <string name="cb_rate_old">⚠ Tỷ giá %1$s ngày %2$s — không tải được tỷ giá mới hơn</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">trung bình</string>
     <string name="cb_variant_buying">mua</string>
     <string name="cb_info">Tỷ giá chính thức: %1$s, áp dụng ngày %2$s. Các đồng tiền không có trong bảng được quy đổi theo tỷ giá thị trường, và điều này được ghi ở dòng đó.</string>
+    <string name="cb_variant_tax">tỷ giá thuế</string>
+    <string name="cb_variant_customs">tỷ giá hải quan</string>
+    <string name="cb_variant_treasury">tỷ giá Bộ Tài chính</string>
 </resources>

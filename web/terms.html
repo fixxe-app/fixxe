@@ -82,18 +82,66 @@ and no advertising. Nothing is collected about you — see the
   <li><strong>Wise</strong> — <a href="https://wise.com">wise.com</a>, Android and iOS only, used only when
       you choose it in the settings. This source is experimental (beta) and may stop working at
       any time.</li>
-  <li><strong>Central banks</strong> — official exchange rates of the central bank you choose under
-      “Central bank rate” (for example the European Central Bank, the National Bank of Serbia or
-      the Bank of Russia), taken from the bank’s website, from public mirrors of its rates
-      (kurs.resenje.org, cbr-xml-daily.ru, Frankfurter) or from FIXXE’s own server that collects
-      them. The bank is named in the settings, and the date the rate is in force is shown on
-      screen. Currencies the bank does not quote are converted at the market rate and marked as such.
-      For tax, customs or other legal use, check the bank’s own publication.</li>
+  <li><strong>Central banks</strong> — official rates of the central bank you choose; see
+      <a href="#central-bank-rates">Central bank rates</a> below.</li>
 </ul>
 <p>By default the app picks the source automatically and falls back to the next one when a
 source is unavailable; you can also choose a source yourself. The app always shows which
 source the current rates come from. FIXXE is not affiliated with, endorsed by, or operated by
 any of these providers, nor by the European Central Bank or any other central bank.</p>
+
+<h2 id="central-bank-rates">Central bank rates</h2>
+<p>If you choose “Central bank rate” under Rate source in the settings, the app shows the official
+exchange rates of the central bank you pick instead of market rates. More than 70 central banks are
+available, for example:</p>
+<ul>
+  <li><strong>Europe</strong> — the European Central Bank (for the euro area and for countries that
+      use the euro, such as Montenegro), the National Bank of Serbia, Narodowy Bank Polski,
+      the Czech National Bank, Magyar Nemzeti Bank, the National Bank of Romania, Danmarks
+      Nationalbank, Sveriges Riksbank, Norges Bank, the Central Bank of Iceland, the National Bank of
+      North Macedonia, the Central Bank of Bosnia and Herzegovina, the National Bank of Moldova;</li>
+  <li><strong>Eastern Europe, the Caucasus and Central Asia</strong> — the Bank of Russia, the National
+      Bank of Ukraine, the National Bank of the Republic of Belarus, the National Bank of Georgia, the
+      Central Bank of Armenia, the Central Bank of the Republic of Azerbaijan, the National Bank of
+      Kazakhstan, the National Bank of the Kyrgyz Republic, the Central Bank of Uzbekistan, the National
+      Bank of Tajikistan;</li>
+  <li><strong>Middle East and Africa</strong> — the Central Bank of the Republic of Türkiye (as two
+      options: middle rate and buying rate), the Bank of Israel, the Central Bank of Egypt, the South
+      African Reserve Bank, Bank Al-Maghrib, the Central Bank of Nigeria and others;</li>
+  <li><strong>Asia, the Pacific and the Americas</strong> — the central parity of the China Foreign
+      Exchange Trade System, the Monetary Authority of Singapore, the Bank of Thailand, Bank Indonesia,
+      Bangko Sentral ng Pilipinas, Bank Negara Malaysia, the Reserve Bank of Australia, the Bank of
+      Canada, Banco Central do Brasil, Banco de México and others.</li>
+</ul>
+<p>The full, current list is in the app. Banks are added and removed as their publications allow.</p>
+<p><strong>Which rate is shown.</strong> The rate in force today in the bank’s own time zone — not
+simply the latest one published. Some banks publish the next day’s rate in the afternoon (for example
+the Bank of Russia and the National Bank of Ukraine); it is not shown as today’s. On weekends and
+public holidays the last rate set stays in force. The status line names the bank and the date the rate
+is in force; if a newer rate should exist but could not be obtained, the line says so and is
+highlighted.</p>
+<p><strong>How it is displayed.</strong> Each currency shows the bank’s own quotation, with the bank’s
+units and decimals (for example “100 JPY = 51.7822 RUB”). Amounts between two other currencies are
+cross rates calculated through the bank’s currency. Currencies the bank does not quote are converted
+at the market rate and marked as “market rate, not &lt;bank&gt;”. If a rate adjustment is set, the
+amounts are adjusted and marked as described above.</p>
+<p><strong>Where the rates come from.</strong> The app first asks the bank’s own website or public
+mirrors of its rates (such as kurs.resenje.org for the National Bank of Serbia, cbr-xml-daily.ru for
+the Bank of Russia, and Frankfurter at frankfurter.dev). If none of them answers, it asks FIXXE’s own
+server, which collects the same rates from several of these places, compares them and keeps the
+result. Rates are shown as published; FIXXE does not change them.</p>
+<p><strong>FIXXE’s server is for the FIXXE apps only.</strong> It is a private backend of the official
+FIXXE apps and web version, not a public service. Using it from any other app, website, script or
+service, for any purpose, is prohibited, and access that does not come from the FIXXE apps may be
+limited or blocked. The app’s source code is open under GPL-3.0, but that licence covers the code,
+not the use of this server.</p>
+<p><strong>The banks’ terms.</strong> Each bank’s data is used under that bank’s own terms. The bank
+providing the rate is named in the settings, under Rate source. FIXXE is not affiliated with, endorsed
+by, or operated by any central bank.</p>
+<p><strong>Legal use.</strong> The rates are provided for information. Which date’s rate applies to a
+given transaction depends on local rules — for example, some tax rules use the rate of the previous
+business day. For tax, customs, accounting or contracts, check the bank’s own publication and the
+rules that apply to you. The “No warranty” section above applies to these rates as well.</p>
 
 <h2>Using the app</h2>
 <p>You may use FIXXE on any number of your devices, personally or at work.</p>

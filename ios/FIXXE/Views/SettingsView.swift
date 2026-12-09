@@ -226,44 +226,60 @@ struct CbPickerPage: View {
     var done: () -> Void
     @State private var query = ""
     private var loc: Locale { Locale(identifier: L10n.resolved()) }
-    private func country(_ b: CbRates.Bank) -> String { loc.localizedString(forRegionCode: b.country) ?? b.name }
-    private var banks: [CbRates.Bank] {
+    /// своё название, если задано в каталоге (Македония — без «Северной»), иначе из справочника стран
+    private func country(_ b: CbRates.Bank) -> String {
+        (b.o["names"] as? [String: String])?[L10n.resolved()] ?? loc.localizedString(forRegionCode: b.country) ?? b.name
+    }
+    private static func key(_ id: String) -> String { id.replacingOccurrences(of: "-", with: "").uppercased() }
+    /// без запроса — по алфавиту стран; с запросом — по совпадению, с подсказкой «почему нашлось»
+    private var found: [(bank: CbRates.Bank, hint: String?)] {
         let all = ConverterViewModel.cbBanks.sorted {
             let a = country($0), b = country($1)
             return a != b ? a.compare(b, locale: loc) == .orderedAscending : ($0.variant != "buying" && $1.variant == "buying")
         }
-        let q = query.trimmingCharacters(in: .whitespaces).lowercased()
-        return q.isEmpty ? all : all.filter { b in [country(b), b.short, b.name, b.cur, b.country].contains { $0.lowercased().contains(q) } }
+        let q = query.trimmingCharacters(in: .whitespaces)
+        if q.isEmpty { return all.map { ($0, nil) } }
+        guard let idx = ConverterViewModel.cbSearch else {
+            return all.filter { b in [country(b), b.short, b.name, b.cur].contains { $0.lowercased().contains(q.lowercased()) } }.map { ($0, nil) }
+        }
+        let byKey = Dictionary(uniqueKeysWithValues: all.map { (Self.key($0.id), $0) })
+        return idx.search(q, codes: all.map { Self.key($0.id) }).compactMap { h in byKey[h.code].map { ($0, h.hint) } }
     }
+    // Вид — как у «Добавить валюту»: поиск в шапке, строки «флаг · код валюты · страна»,
+    // под страной — банк и почему нашёлся; выбранный — с зелёной галочкой
     var body: some View {
         let sel = vm.cbBank?.id
         ScrollViewReader { proxy in
-            List {
-                TextField(L10n.t("cb_search_hint"), text: $query)
-                    .disableAutocorrection(true)
-                    .accessibilityIdentifier("cb-search")
-                ForEach(banks, id: \.id) { b in
-                    Button {
-                        vm.selectCbBank(b.id)
-                        done()
-                    } label: {
-                        HStack(spacing: 10) {
-                            Text(CurrencyData.flag(b.cur))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(country(b)).foregroundColor(b.id == sel ? .brandBlue : .primary)
-                                Text("\(ConverterViewModel.cbShort(b)) · \(b.cur)").font(.caption).foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            if b.id == sel { Image(systemName: "checkmark").foregroundColor(.brandBlue) }
+            List(found, id: \.bank.id) { item in
+                let b = item.bank
+                // подсказка не нужна, если страна в строке и есть то, что нашлось
+                let why = item.hint.flatMap { CurrencySearch.skel($0) == CurrencySearch.skel(country(b)) ? nil : "\($0) → \(b.short)" }
+                Button {
+                    vm.selectCbBank(b.id)
+                    done()
+                } label: {
+                    HStack(spacing: 10) {
+                        FlagView(code: b.cur, size: 21)
+                        Text(b.cur).font(.subheadline.bold()).frame(width: 54, alignment: .leading)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(country(b)).font(.footnote).foregroundColor(.primary).lineLimit(1)
+                            Text(ConverterViewModel.cbShort(b)).font(.caption2).foregroundColor(.secondary).lineLimit(1)
+                            if let why = why { Text(why).font(.caption2).foregroundColor(.brandBlue).lineLimit(1) }
                         }
+                        Spacer()
+                        if b.id == sel { Image(systemName: "checkmark").foregroundColor(Color.addedGreen).font(.footnote.bold()) }
                     }
-                    .id(b.id)
-                    .accessibilityIdentifier("cb-" + b.id)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .id(b.id)
+                .accessibilityIdentifier("cb-" + b.id)
             }
+            .listStyle(.plain)
             .onAppear { if let s = sel { proxy.scrollTo(s, anchor: .center) } }   // выбранный банк сразу на виду
         }
-        .navigationTitle(L10n.t("cb_choose_title"))
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.t("cb_search_hint"))
+        .navigationTitle(L10n.t("cb_choose_title", Set(ConverterViewModel.cbBanks.map(\.country)).count))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

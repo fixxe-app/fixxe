@@ -38,9 +38,30 @@ final class CbRatesTests: XCTestCase {
             XCTAssertEqual(CbRates.zoned(now, b.tz).date, c["today"] as? String, "\(b.id) \(c["now"]!): сегодня")
             XCTAssertEqual(CbRates.expectedMin(b, now), c["expectedMin"] as? String, "\(b.id) \(c["now"]!): действующий не раньше")
         }
+        for c in cases["valid"] as! [[String: Any]] {
+            let b = bank(c["bank"] as! String), d = c["date"] as! String
+            if c.keys.contains("to") { XCTAssertEqual(CbRates.validTo(b, d), c["to"] as? String, "срок \(b.id) \(d)") }
+            if let cur = c["current"] as? Bool {
+                XCTAssertEqual(CbRates.isCurrent(b, CbRates.CbList(date: d, rates: [:], inv: false), date(c["now"] as! String)), cur, "срок \(b.id) \(d) на \(c["now"]!)")
+            }
+        }
         for c in cases["urls"] as! [[String: Any]] {
             let b = bank(c["bank"] as! String)
             XCTAssertEqual(CbRates.fillUrl(spec(b.id, c["src"] as! String)["url"] as! String, b, date(c["now"] as! String)), c["url"] as? String)
+        }
+    }
+
+    func testBankSearch() throws {
+        let url = root.appendingPathComponent("../../ios/FIXXE/Resources/cb-search.json")
+        let data = try Data(contentsOf: url)
+        let idx = try XCTUnwrap(CurrencySearch(data: data))
+        let keys = ((try JSONSerialization.jsonObject(with: data) as! [String: Any])["c"] as! [String: Any]).keys.sorted {
+            Array($0.utf16).lexicographicallyPrecedes(Array($1.utf16)) }
+        for c in cases["search"] as! [[String: Any]] {
+            let q = c["q"] as! String
+            let r = idx.search(q, codes: keys).first
+            XCTAssertEqual(r?.code, c["first"] as? String, "поиск «\(q)»")
+            XCTAssertEqual(r?.hint, c["hint"] as? String, "поиск «\(q)»: подсказка")
         }
     }
 

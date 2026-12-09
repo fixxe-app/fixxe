@@ -7,6 +7,7 @@
 <meta charset="utf-8">
 <title>cb</title>
 <script src="/web/cb.js"></script>
+<script src="/web/search.js"></script>
 <pre id="result">RUNNING</pre>
 <script>
 (async () => {
@@ -35,6 +36,11 @@
       if (C.zoned(now, b.tz).date !== c.today) bad.push(`${c.bank} ${c.now}: сегодня ${C.zoned(now, b.tz).date}, ждали ${c.today}`);
       if (C.expectedMin(b, now) !== c.expectedMin) bad.push(`${c.bank} ${c.now}: не раньше ${C.expectedMin(b, now)}, ждали ${c.expectedMin}`);
     }
+    for (const c of cases.valid) {
+      const b = bank(c.bank);
+      if ('to' in c && C.validTo(b, c.date) !== c.to) bad.push(`срок ${c.bank} ${c.date}: до ${C.validTo(b, c.date)}, ждали ${c.to}`);
+      if ('current' in c && C.isCurrent(b, { date: c.date }, new Date(c.now)) !== c.current) bad.push(`срок ${c.bank} ${c.date} на ${c.now}: действует=${!c.current}`);
+    }
     for (const c of cases.urls) {
       const u = C.fillUrl(spec(c.bank, c.src).url, bank(c.bank), new Date(c.now));
       if (u !== c.url) bad.push(`адрес ${c.bank}: ${u}`);
@@ -47,6 +53,14 @@
         got = { date: l.date, src: l.src, current: l.current };
       } catch (e) { got = { error: true }; }
       if (JSON.stringify(got) !== JSON.stringify(c.expect)) bad.push(`цепочка «${c.name}»: ${JSON.stringify(got)}`);
+    }
+    // поиск банка в окне выбора
+    const sdata = await fetch('/web/cb-search.json').then(r => r.json());
+    const sidx = FxSearch.build(sdata), skeys = Object.keys(sdata.c).sort();
+    for (const c of cases.search) {
+      const r = FxSearch.search(sidx, c.q, skeys);
+      if (r[0]?.code !== c.first) bad.push(`поиск «${c.q}»: первым ${r[0]?.code}, ждали ${c.first}`);
+      else if ((r[0].hint ?? null) !== c.hint) bad.push(`поиск «${c.q}»: подсказка «${r[0].hint}», ждали «${c.hint}»`);
     }
     out.textContent = bad.length ? 'FAIL\n' + bad.join('\n') : 'PASS';
   } catch (e) { out.textContent = 'FAIL\n' + (e.stack || e.message); }

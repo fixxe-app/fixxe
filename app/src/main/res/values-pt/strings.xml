@@ -78,7 +78,7 @@
     <string name="version_label">Versão %1$s</string>
     <string name="copied">Copiado</string>
     <string name="source_cb">Câmbio do banco central</string>
-    <string name="cb_choose_title">Banco central</string>
+    <string name="cb_choose_title">Escolha um banco central (países: %1$d)</string>
     <string name="cb_search_hint">País ou banco</string>
     <string name="cb_rate_on">Câmbio %1$s de %2$s</string>
     <string name="cb_rate_old">⚠ Câmbio %1$s de %2$s — não foi possível obter um mais recente</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">médio</string>
     <string name="cb_variant_buying">compra</string>
     <string name="cb_info">Câmbio oficial: %1$s, em vigor em %2$s. As moedas que não constam da sua lista são convertidas ao câmbio de mercado, e isso aparece na linha.</string>
+    <string name="cb_variant_tax">câmbio fiscal</string>
+    <string name="cb_variant_customs">câmbio aduaneiro</string>
+    <string name="cb_variant_treasury">câmbio do Tesouro</string>
 </resources>

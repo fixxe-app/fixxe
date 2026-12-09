@@ -12,7 +12,7 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   • Cinco fuentes de tipos con relevo automático: Coinbase, FXRatesAPI, ExchangeRate-API, F.A. y Frankfurter (BCE). Los tipos en vivo coinciden con los tipos de referencia que ves en los buscadores y en los grandes sitios de divisas. Si un proveedor se cae, la aplicación pasa automáticamente al siguiente y muestra de dónde salen las cifras. La mayoría de los conversores dependen de una sola API y, cuando falla, simplemente no muestran nada. ¿Prefieres una sola fuente? Elígela en Ajustes — las demás quedan de reserva.
 
 
-  • Tipos oficiales de los bancos centrales: elija en Ajustes uno de los 70+ bancos centrales y vea el tipo vigente hoy, con su fecha y tal como lo publica el banco: para impuestos, aduanas, facturas y multas. Las monedas que el banco no cotiza se convierten al tipo de mercado y se marcan claramente.
+  • Tipos oficiales de los bancos centrales: elija en Ajustes uno de los 70+ bancos centrales y vea el tipo vigente hoy, con su fecha y tal como lo publica el banco: para impuestos, aduanas, facturas, multas, reembolsos de gastos y dietas de viaje. Las monedas que el banco no cotiza se convierten al tipo de mercado y se marcan claramente.
 
 
   • Funciona sin conexión: los últimos tipos se guardan en el dispositivo, así que la aplicación sigue calculando sin red. Y si esos tipos tienen más de un día, lo dice claramente en vez de hacerlos pasar por actuales.
@@ -68,7 +68,7 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   Una de las fuentes de tipos de respaldo: Rates By Exchange Rate API.
 
   '
-whats_new: "Novedad: tipos oficiales de los bancos centrales. Elija uno de los 70+ bancos centrales en Ajustes → Fuente de tipos y vea el tipo vigente hoy, tal como lo publica el banco."
+whats_new: "Tipos oficiales para 80+ países: elija en Ajustes → Fuente de tipos un banco central —o el tipo fiscal y aduanero de Reino Unido, EE. UU., Japón, India, Suiza— y vea el tipo vigente con su fecha. La búsqueda de países entiende cualquier grafía e idioma."
 landing:
   credit_prefix: "Una de las fuentes de tipos de respaldo:"
   page_title: FIXXE — conversor de divisas

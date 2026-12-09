@@ -78,7 +78,7 @@
     <string name="version_label">Versión %1$s</string>
     <string name="copied">Copiado</string>
     <string name="source_cb">Tipo del banco central</string>
-    <string name="cb_choose_title">Banco central</string>
+    <string name="cb_choose_title">Elija un banco central (países: %1$d)</string>
     <string name="cb_search_hint">País o banco</string>
     <string name="cb_rate_on">Tipo %1$s del %2$s</string>
     <string name="cb_rate_old">⚠ Tipo %1$s del %2$s — no se pudo obtener uno más reciente</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">medio</string>
     <string name="cb_variant_buying">compra</string>
     <string name="cb_info">Tipo oficial: %1$s, vigente el %2$s. Las monedas que no figuran en su lista se convierten al tipo de mercado, y así se indica en la fila.</string>
+    <string name="cb_variant_tax">tipo fiscal</string>
+    <string name="cb_variant_customs">tipo aduanero</string>
+    <string name="cb_variant_treasury">tipo del Tesoro</string>
 </resources>

@@ -12,7 +12,7 @@ description: 'FIXXE est un convertisseur de devises rapide et épuré, avec des 
   • Cinq sources de taux avec bascule automatique — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. et Frankfurter (BCE). Les taux en direct correspondent aux taux de référence que vous voyez dans les moteurs de recherche et sur les grands sites de change. Si un fournisseur tombe, l''application passe automatiquement au suivant et indique d''où viennent les chiffres. La plupart des convertisseurs dépendent d''une seule API et n''affichent plus rien dès qu''elle flanche. Vous préférez une source ? Choisissez-la dans les Paramètres — les autres restent en secours.
 
 
-  • Cours officiels des banques centrales — choisissez dans les réglages l’une des 70+ banques centrales et voyez le cours en vigueur aujourd’hui, avec sa date, exactement tel que la banque le publie : pour les impôts, la douane, les factures et les amendes. Les devises que la banque ne cote pas sont converties au cours du marché et clairement signalées.
+  • Cours officiels des banques centrales — choisissez l’une des 70+ banques centrales et voyez le cours en vigueur aujourd’hui, daté, tel que la banque le publie : impôts, douane, factures, amendes, notes de frais et indemnités de mission. Les devises non cotées par la banque sont converties au cours du marché et signalées.
 
 
   • Fonctionne hors ligne — les derniers taux restent sur votre appareil, l''application continue donc de convertir sans connexion. Et si ces taux datent de plus d''une journée, elle le dit clairement au lieu de les faire passer pour récents.
@@ -68,7 +68,7 @@ description: 'FIXXE est un convertisseur de devises rapide et épuré, avec des 
   L’une des sources de taux de secours : Rates By Exchange Rate API.
 
   '
-whats_new: "Nouveau : cours officiels des banques centrales. Choisissez l’une des 70+ banques centrales dans Réglages → Source des cours et voyez le cours en vigueur aujourd’hui, exactement tel que la banque le publie."
+whats_new: "Cours officiels pour 80+ pays : choisissez dans Réglages → Source des cours une banque centrale — ou le cours fiscal et douanier du Royaume-Uni, des États-Unis, du Japon, de l’Inde, de la Suisse — et voyez le cours en vigueur, daté. La recherche de pays comprend toute graphie et toute langue."
 landing:
   credit_prefix: "L’une des sources de taux de secours :"
   page_title: FIXXE — convertisseur de devises

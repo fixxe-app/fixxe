@@ -389,6 +389,45 @@
     "JPY": 2.2359999999999998,
     "GBP": 466.91
    }
+  },
+  {
+   "bank": "hmrc",
+   "src": "hmrc-api",
+   "file": "hmrc.json",
+   "date": "2026-12-01",
+   "count": 141,
+   "check": {
+    "USD": 0.7599939200486395,
+    "EUR": 0.8331250520703158,
+    "JPY": 0.00476811239013077,
+    "CHF": 0.9017132551848512
+   }
+  },
+  {
+   "bank": "bazg",
+   "src": "bazg",
+   "file": "bazg.xml",
+   "date": "2026-12-09",
+   "count": 72,
+   "check": {
+    "USD": 0.86169,
+    "EUR": 0.93617,
+    "JPY": 0.0053725,
+    "GBP": 1.1191
+   }
+  },
+  {
+   "bank": "bcra",
+   "src": "bcra",
+   "file": "bcra.json",
+   "date": "2026-12-04",
+   "count": 36,
+   "check": {
+    "USD": 1621,
+    "EUR": 1755.0567,
+    "JPY": 10.087747,
+    "GBP": 2105.8411
+   }
   }
  ],
  "dates": [
@@ -933,6 +972,84 @@
    "expectedMin": "2026-12-08"
   }
  ],
+ "valid": [
+  {
+   "bank": "hmrc",
+   "date": "2026-12-01",
+   "to": "2026-12-31"
+  },
+  {
+   "bank": "hmrc",
+   "date": "2026-02-01",
+   "to": "2026-02-28"
+  },
+  {
+   "bank": "ust",
+   "date": "2026-09-30",
+   "to": "2026-12-31"
+  },
+  {
+   "bank": "ust",
+   "date": "2026-10-15",
+   "to": "2026-12-31"
+  },
+  {
+   "bank": "ust",
+   "date": "2026-12-31",
+   "to": "2027-03-31"
+  },
+  {
+   "bank": "jpc",
+   "date": "2026-12-06",
+   "to": "2026-12-12"
+  },
+  {
+   "bank": "cbic",
+   "date": "2026-12-04",
+   "to": "2026-12-20"
+  },
+  {
+   "bank": "nbs",
+   "date": "2026-12-08",
+   "to": null
+  },
+  {
+   "bank": "hmrc",
+   "date": "2026-12-01",
+   "now": "2026-12-31T20:00:00Z",
+   "current": true
+  },
+  {
+   "bank": "hmrc",
+   "date": "2026-12-01",
+   "now": "2027-01-01T10:00:00Z",
+   "current": false
+  },
+  {
+   "bank": "ust",
+   "date": "2026-09-30",
+   "now": "2026-11-15T10:00:00Z",
+   "current": true
+  },
+  {
+   "bank": "ust",
+   "date": "2026-09-30",
+   "now": "2027-01-02T10:00:00Z",
+   "current": false
+  },
+  {
+   "bank": "jpc",
+   "date": "2026-12-06",
+   "now": "2026-12-12T10:00:00Z",
+   "current": true
+  },
+  {
+   "bank": "jpc",
+   "date": "2026-12-06",
+   "now": "2026-12-13T10:00:00Z",
+   "current": false
+  }
+ ],
  "urls": [
   {
    "bank": "cbr",
@@ -1017,6 +1134,18 @@
    "src": "cnb-api",
    "now": "2026-12-31T23:30:00Z",
    "url": "https://api.cnb.cz/cnbapi/exrates/daily?date=2027-01-01&lang=EN"
+  },
+  {
+   "bank": "hmrc",
+   "src": "hmrc-api",
+   "now": "2026-12-08T22:30:00Z",
+   "url": "https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/2026-12?filter%5Btype%5D=monthly"
+  },
+  {
+   "bank": "hmrc",
+   "src": "hmrc-api",
+   "now": "2026-12-31T23:30:00Z",
+   "url": "https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/2026-12?filter%5Btype%5D=monthly"
   }
  ],
  "load": [
@@ -1122,6 +1251,83 @@
     "src": "server",
     "current": false
    }
+  }
+ ],
+ "search": [
+  {
+   "q": "tur",
+   "first": "TCMB",
+   "hint": "Türkiye"
+  },
+  {
+   "q": "türk",
+   "first": "TCMB",
+   "hint": null
+  },
+  {
+   "q": "Турция",
+   "first": "TCMB",
+   "hint": "Турция"
+  },
+  {
+   "q": "merkez",
+   "first": "TCMB",
+   "hint": "Merkez Bankası"
+  },
+  {
+   "q": "черногория",
+   "first": "ECB",
+   "hint": "Черногория"
+  },
+  {
+   "q": "montenegro",
+   "first": "ECB",
+   "hint": "Montenegro"
+  },
+  {
+   "q": "MNE",
+   "first": "ECB",
+   "hint": "Montenegro"
+  },
+  {
+   "q": "DE",
+   "first": "ECB",
+   "hint": "Germany"
+  },
+  {
+   "q": "srb",
+   "first": "NBS",
+   "hint": "Serbia"
+  },
+  {
+   "q": "срб",
+   "first": "NBS",
+   "hint": "Serbia"
+  },
+  {
+   "q": "србија",
+   "first": "NBS",
+   "hint": "Србија"
+  },
+  {
+   "q": "цб рф",
+   "first": "CBR",
+   "hint": "ЦБ РФ"
+  },
+  {
+   "q": "kazakstan",
+   "first": "NBK",
+   "hint": "Kazakstan"
+  },
+  {
+   "q": "izrail",
+   "first": "BOI",
+   "hint": "Израиль"
+  },
+  {
+   "q": "еврозона",
+   "first": "ECB",
+   "hint": "еврозона"
   }
  ]
 }

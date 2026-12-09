@@ -12,7 +12,7 @@ description: 'A FIXXE gyors, letisztult valutaváltó élő középárfolyamokka
   • Öt árfolyamforrás automatikus váltással — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. és Frankfurter (EKB). Az élő árfolyamok megegyeznek azokkal a referencia-árfolyamokkal, amelyeket a webes keresőkben és a nagy devizaoldalakon lát. Ha egy szolgáltató kiesik, az alkalmazás automatikusan a következőre vált, és megmutatja, honnan származnak a számok. A legtöbb váltó egyetlen API-ra támaszkodik, és annak kiesésekor egyszerűen semmit sem mutat. Egy forrást részesít előnyben? Válassza ki a Beállításokban — a többi tartalékként megmarad.
 
 
-  • Hivatalos jegybanki árfolyamok — a beállításokban válasszon a 70+ jegybank közül, és lássa a ma érvényes árfolyamot dátummal, pontosan úgy, ahogy a bank közzéteszi: adóhoz, vámhoz, számlákhoz és bírságokhoz. A bank által nem jegyzett devizákat piaci árfolyamon számolja, és ezt egyértelműen jelöli.
+  • Hivatalos jegybanki árfolyamok — a beállításokban válasszon a 70+ jegybank közül, és lássa a ma érvényes árfolyamot dátummal, pontosan úgy, ahogy a bank közzéteszi: adóhoz, vámhoz, számlákhoz, bírságokhoz, költségtérítéshez és napidíjhoz. A bank által nem jegyzett devizákat piaci árfolyamon számolja, és ezt egyértelműen jelöli.
 
 
   • Offline is működik — az utolsó árfolyamok a készüléken maradnak, így az alkalmazás kapcsolat nélkül is számol. Ha pedig ezek az árfolyamok egy napnál régebbiek, ezt kereken kimondja, ahelyett hogy frissnek tüntetné fel őket.
@@ -68,7 +68,7 @@ description: 'A FIXXE gyors, letisztult valutaváltó élő középárfolyamokka
   Az egyik tartalék árfolyamforrás: Rates By Exchange Rate API.
 
   '
-whats_new: "Újdonság: hivatalos jegybanki árfolyamok. Válasszon a 70+ jegybank közül a Beállítások → Árfolyamforrás menüben, és lássa a ma érvényes árfolyamot pontosan úgy, ahogy a bank közzéteszi."
+whats_new: "Hivatalos árfolyamok 80+ országra: a Beállítások → Árfolyamforrás menüben válasszon jegybankot – vagy az Egyesült Királyság, az USA, Japán, India, Svájc adó- és vámárfolyamát –, és lássa az érvényes árfolyamot dátummal. Az országkeresés minden írásmódot és nyelvet ért."
 landing:
   credit_prefix: "Az egyik tartalék árfolyamforrás:"
   page_title: FIXXE — valutaváltó

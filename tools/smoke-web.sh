@@ -136,7 +136,7 @@ for page in ("terms", "privacy"):
     miss = [n for n in sorted(names) if ALIAS.get(n, n) not in text]
     if miss: bad.append(f"  нет в {page}.html: " + ", ".join(miss))
 # курс центробанка: в Privacy — что ходим на свой сервер, в Terms — что это за курсы
-if "rates.fixxe.app" not in pathlib.Path("web/privacy.html").read_text(): bad.append("  privacy.html не называет rates.fixxe.app")
+if "FIXXE’s own server" not in pathlib.Path("web/privacy.html").read_text(): bad.append("  privacy.html не говорит о собственном сервере FIXXE")
 if "Central banks" not in pathlib.Path("web/terms.html").read_text(): bad.append("  terms.html не говорит о курсах центробанков")
 if bad: sys.exit("\n".join(bad))
 print("  ✓ все " + str(len(names)) + ": " + ", ".join(sorted(names)) + ", курс центробанка")

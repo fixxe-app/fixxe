@@ -74,7 +74,7 @@
   }
   function fmtDate(iso, fmt) {
     const [y, mo, d] = iso.split('-');
-    return fmt.replace('yyyy', y).replace('MM', mo).replace('dd', d);
+    return fmt.replace('yyyy', y).replace('yy', y.slice(2)).replace('MM', mo).replace('dd', d);
   }
   // дата и время в поясе банка: {date:'YYYY-MM-DD', min: минут с полуночи, dow: 1..7 (пн..вс)}
   function zoned(now, tz) {
@@ -124,7 +124,9 @@
   function unitOf(get, f) {
     if (!f.unit) return f.unitConst || 1;
     const u = get(f.unit);
-    return u == null || u === '' ? 1 : num(u);
+    if (u == null || u === '') return 1;
+    const m = String(u).match(/^\s*([\d.,\s\u00a0]*\d)/);   // «1 USD», «100 JPY» → число в начале
+    return m ? num(m[1]) : NaN;
   }
 
   // → { date, rates: {CODE: [значение, за сколько единиц]} } в направлении,
@@ -189,12 +191,39 @@
   // адрес источника на сегодня по поясу банка; {1} — найденное предварительным запросом
   function fillUrl(tpl, bank, now, found) {
     const today = zoned(now, bank.tz).date;
-    return tpl.replace(/\{d:([^}]+)\}/g, (_, f) => fmtDate(today, f)).replace('{1}', found ?? '');
+    // {ws:…}/{we:…} — первый и последний день недели (вс–сб), как у таможни Японии
+    const ws = addDays(today, -(dow(today) % 7));
+    return tpl.replace(/\{d:([^}]+)\}/g, (_, f) => fmtDate(today, f))
+      .replace(/\{ws:([^}]+)\}/g, (_, f) => fmtDate(ws, f)).replace(/\{we:([^}]+)\}/g, (_, f) => fmtDate(addDays(ws, 6), f))
+      .replace('{1}', found ?? '');
   }
 
   // Действует ли лист сегодня: не из будущего и не старше ожидаемого
+  // Последний день, когда лист действует, у курсов на срок (не на день):
+  // month — до конца месяца; week — 7 дней; fortnight — до следующего листа
+  // (обычно 2 недели); quarter — лист на конец квартала действует весь
+  // следующий квартал, поправка внутри квартала — до его конца. У дневных — null.
+  function validTo(bank, date) {
+    const [y, m] = date.split('-').map(Number);
+    const endOfMonth = (yy, mm) => { const d = new Date(Date.UTC(yy, mm, 0)); return d.toISOString().slice(0, 10); };
+    switch (bank.period) {
+      case 'month': return endOfMonth(y, m);
+      case 'week': return addDays(date, 6);
+      case 'fortnight': return addDays(date, 16);
+      case 'quarter': {
+        const qEnd = mm => Math.ceil(mm / 3) * 3;
+        const isQEnd = date === endOfMonth(y, qEnd(m)) && m === qEnd(m);
+        const em = isQEnd ? qEnd(m) + 3 : qEnd(m);
+        return em > 12 ? endOfMonth(y + 1, em - 12) : endOfMonth(y, em);
+      }
+      default: return null;
+    }
+  }
+
   function isCurrent(bank, list, now) {
     const today = zoned(now, bank.tz).date;
+    const to = validTo(bank, list.date);
+    if (to) return list.date <= today && today <= to;
     return list.date <= today && list.date >= expectedMin(bank, now);
   }
 
@@ -232,7 +261,7 @@
     throw new Error('no rates');
   }
 
-  const api = { parseXml, parseDate, fmtDate, zoned, expectedMin, extract, localPerOne, fillUrl, isCurrent,
+  const api = { parseXml, parseDate, fmtDate, zoned, expectedMin, validTo, num, extract, localPerOne, fillUrl, isCurrent,
     clientSources, load, addDays, dow };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FxCb = api;

@@ -50,9 +50,26 @@ class CbRatesTest {
             assertEquals("${b.id} ${c["now"].asString}: сегодня", c["today"].asString, CbRates.zoned(now, b.tz).date)
             assertEquals("${b.id} ${c["now"].asString}: действующий не раньше", c["expectedMin"].asString, CbRates.expectedMin(b, now))
         }
+        for (c in cases.getAsJsonArray("valid").map { it.asJsonObject }) {
+            val b = bank(c["bank"].asString); val d = c["date"].asString
+            if (c.has("to")) assertEquals("срок ${b.id} $d", c["to"].takeIf { !it.isJsonNull }?.asString, CbRates.validTo(b, d))
+            if (c.has("current")) assertEquals("срок ${b.id} $d на ${c["now"].asString}", c["current"].asBoolean,
+                CbRates.isCurrent(b, CbRates.CbList(d, emptyMap(), false), date(c["now"].asString)))
+        }
         for (c in cases.getAsJsonArray("urls").map { it.asJsonObject }) {
             val b = bank(c["bank"].asString)
             assertEquals(c["url"].asString, CbRates.fillUrl(spec(b.id, c["src"].asString)["url"].asString, b, date(c["now"].asString)))
+        }
+    }
+
+    @Test fun bankSearch() {
+        val idx = CurrencySearch(File(root, "app/src/main/assets/cb-search.json").readText())
+        val keys = Gson().fromJson(File(root, "app/src/main/assets/cb-search.json").readText(), JsonObject::class.java)
+            .getAsJsonObject("c").keySet().sorted()
+        for (c in cases.getAsJsonArray("search").map { it.asJsonObject }) {
+            val r = idx.search(c["q"].asString, keys).firstOrNull()
+            assertEquals("поиск «${c["q"].asString}»", c["first"].asString, r?.code)
+            assertEquals("поиск «${c["q"].asString}»: подсказка", c["hint"]?.takeIf { !it.isJsonNull }?.asString, r?.hint)
         }
     }
 

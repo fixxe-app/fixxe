@@ -138,6 +138,13 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     val cbBanks: List<CbRates.Bank> by lazy {
         CbRates.catalog(getApplication<Application>().assets.open("cb-banks.json").bufferedReader().readText())
     }
+    /** Поиск банка тем же движком, что поиск валют: страна на любом языке, код страны,
+     *  местные названия, опечатки, раскладка (словарь — tools/cb/sync.mjs) */
+    val cbSearch: com.example.currencyconverter.data.CurrencySearch? by lazy {
+        try { com.example.currencyconverter.data.CurrencySearch(
+            getApplication<Application>().assets.open("cb-search.json").bufferedReader().readText()) } catch (_: Exception) { null }
+    }
+
     /** Выбранный банк; не выбран — страны устройства, иначе ЕЦБ */
     fun cbBank(): CbRates.Bank {
         prefs.getString("cb_bank", null)?.let { id -> cbBanks.firstOrNull { it.id == id }?.let { return it } }
@@ -404,7 +411,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
         if (c != null && now.time - maxOf(c.at, cbFailAt) < maxOf(wait, 60_000L)) return c.list
         return try {
             val list = CbRates.load(bank, { url, s -> cbGet(url, s["enc"]?.asString) },
-                { id -> cbGet("https://rates.fixxe.app/cb/$id.json", null) }, now)
+                { id -> cbGet("$CB_SERVER$id.json", null) }, now)
             if (list.current) cbFailN = 0 else { cbFailN++; cbFailAt = now.time }
             prefs.edit().putString(key, com.google.gson.Gson().toJson(
                 CbCache(list, if (list.current || c == null) now.time else c.at))).apply()
@@ -653,6 +660,9 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** «Курс центробанка» — пункт после всех источников */
         val CB_MODE = CurrencyRepository.SOURCES.size + 1
+        // rates.fixxe.app is FIXXE's private backend. Using it from any other app, website,
+        // script or service, for any purpose, is prohibited; only the official FIXXE apps may call it.
+        private const val CB_SERVER = "https://rates.fixxe.app/cb/"
         private val CB_BACKOFF_MIN = longArrayOf(2, 5, 15, 30)
         /** Курсы обновляются раз в сутки, чаще раза в 10 секунд дёргать API незачем. */
         private const val MIN_FETCH_INTERVAL_MS = 10_000L

@@ -78,7 +78,7 @@
     <string name="version_label">Έκδοση %1$s</string>
     <string name="copied">Αντιγράφηκε</string>
     <string name="source_cb">Ισοτιμία κεντρικής τράπεζας</string>
-    <string name="cb_choose_title">Κεντρική τράπεζα</string>
+    <string name="cb_choose_title">Επιλέξτε κεντρική τράπεζα (χώρες: %1$d)</string>
     <string name="cb_search_hint">Χώρα ή τράπεζα</string>
     <string name="cb_rate_on">Ισοτιμία %1$s για %2$s</string>
     <string name="cb_rate_old">⚠ Ισοτιμία %1$s για %2$s — δεν ήταν δυνατή η λήψη νεότερης</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">μέση</string>
     <string name="cb_variant_buying">αγορά</string>
     <string name="cb_info">Επίσημη ισοτιμία: %1$s, ισχύει στις %2$s. Τα νομίσματα που δεν είναι στη λίστα της μετατρέπονται με την ισοτιμία αγοράς, και αυτό φαίνεται στη γραμμή.</string>
+    <string name="cb_variant_tax">φορολογική</string>
+    <string name="cb_variant_customs">τελωνειακή</string>
+    <string name="cb_variant_treasury">του Υπουργείου Οικονομικών</string>
 </resources>

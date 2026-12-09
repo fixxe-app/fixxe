@@ -71,7 +71,7 @@ struct ContentView: View {
             // процент в тексте справки изолирован слева направо (U+2066…U+2069): в арабском
             // и иврите знак «+» иначе уезжает за число
             SourceInfoView(adjustLabel: vm.adjusted ? "\u{2066}" + RateAdjust.label(vm.adjustPct) + "\u{2069}" : nil,
-                           cbText: vm.cb.map { L10n.t("cb_info", $0.name, Self.cbDay($0.date)) }) {
+                           cbText: vm.cb.map { L10n.t("cb_info", $0.name, Self.cbPeriod($0.id, $0.date)) }) {
                 showInfo = false
                 // второй лист можно открыть, только когда первый закрылся
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showAdjust = true }
@@ -122,6 +122,11 @@ struct ContentView: View {
         s.replacingOccurrences(of: " · ", with: "\u{00A0}· ")
     }
 
+    /// «8 дек.» у дневного курса, «1 дек. – 31 дек.» у курса на срок
+    static func cbPeriod(_ id: String, _ date: String) -> String {
+        guard let b = ConverterViewModel.cbBanks.first(where: { $0.id == id }), let to = CbRates.validTo(b, date) else { return cbDay(date) }
+        return "\(cbDay(date)) – \(cbDay(to))"
+    }
     /// «8 дек.» — дата курса ЦБ на языке приложения
     static func cbDay(_ iso: String) -> String {
         let p = DateFormatter(); p.dateFormat = "yyyy-MM-dd"; p.timeZone = TimeZone(identifier: "UTC")
@@ -178,7 +183,7 @@ struct ContentView: View {
                     else if vm.lastUpdated.isEmpty { Text(L10n.t("loading")).foregroundColor(.secondary) }
                     else if let cb = vm.cb {
                         // у курса ЦБ важна дата, с которой он действует, а не время загрузки
-                        (Text(tidy(L10n.t(cb.current ? "cb_rate_on" : "cb_rate_old", cb.short, Self.cbDay(cb.date))
+                        (Text(tidy(L10n.t(cb.current ? "cb_rate_on" : "cb_rate_old", cb.short, Self.cbPeriod(cb.id, cb.date))
                                    + (vm.fromCache ? " · " + L10n.t("offline_short") : ""))) + infoMark)
                             .foregroundColor(!cb.current ? Color.staleRed : vm.fromCache ? Color.staleBrown : .secondary)
                     }

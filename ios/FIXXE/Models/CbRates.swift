@@ -15,6 +15,8 @@ enum CbRates {
         var tz: String { o["tz"] as! String }
         var days: String { o["days"] as? String ?? "12345" }
         var pub: String { o["pub"] as? String ?? "00:00" }
+        /// month / week / fortnight / quarter — курс на срок; nil — дневной
+        var period: String? { o["period"] as? String }
         var src: [[String: Any]] { o["src"] as? [[String: Any]] ?? [] }
     }
 
@@ -188,8 +190,31 @@ enum CbRates {
         while i < 7 && !bank.days.contains(String(dow(d))) { d = addDays(d, -1); i += 1 }
         return d
     }
+    /// Последний день действия у курсов на срок (см. web/cb.js validTo); у дневных — nil
+    static func validTo(_ bank: Bank, _ date: String) -> String? {
+        let p = date.split(separator: "-").compactMap { Int($0) }
+        let y = p[0], m = p[1]
+        func endOfMonth(_ yy: Int, _ mm: Int) -> String {
+            let d = utcCal.range(of: .day, in: .month, for: utcCal.date(from: DateComponents(year: yy, month: mm, day: 1, hour: 12))!)!.count
+            return "\(yy)-\(p2(mm))-\(p2(d))"
+        }
+        switch bank.period {
+        case "month": return endOfMonth(y, m)
+        case "week": return addDays(date, 6)
+        case "fortnight": return addDays(date, 16)
+        case "quarter":
+            let qEnd = ((m + 2) / 3) * 3
+            let isQEnd = m == qEnd && date == endOfMonth(y, qEnd)
+            let em = isQEnd ? qEnd + 3 : qEnd
+            return em > 12 ? endOfMonth(y + 1, em - 12) : endOfMonth(y, em)
+        default: return nil
+        }
+    }
+
     static func isCurrent(_ bank: Bank, _ list: CbList, _ now: Date) -> Bool {
-        list.date <= zoned(now, bank.tz).date && list.date >= expectedMin(bank, now)
+        let today = zoned(now, bank.tz).date
+        if let to = validTo(bank, list.date) { return list.date <= today && today <= to }
+        return list.date <= today && list.date >= expectedMin(bank, now)
     }
 
     // MARK: - разбор ответа
@@ -211,8 +236,11 @@ enum CbRates {
     }
     private static func unitOf(_ get: (String) -> String?, _ f: [String: Any]) -> Double {
         guard let unit = f["unit"] as? String else { return (f["unitConst"] as? NSNumber)?.doubleValue ?? 1 }
-        let u = get(unit)
-        return (u == nil || u!.isEmpty) ? 1 : num(u)
+        guard let u = get(unit), !u.isEmpty else { return 1 }
+        // «1 USD», «100 JPY» → число в начале
+        let re = try! NSRegularExpression(pattern: "^\\s*([\\d.,\\s\u{00a0}]*\\d)"), ns = u as NSString
+        guard let m = re.firstMatch(in: u, range: NSRange(location: 0, length: ns.length)) else { return .nan }
+        return num(ns.substring(with: m.range(at: 1)))
     }
 
     struct Bad: Error { let what: String }
@@ -293,7 +321,7 @@ enum CbRates {
         Array(bank.src.filter { ($0[where_] as? Bool) == true }.prefix(2))
     }
 
-    /// Ответ нашего сервера (rates.fixxe.app/cb/<id>.json)
+    /// Ответ нашего сервера (rates.fixxe.app/cb/<id>.json — private backend, only the official FIXXE apps may use it)
     static func fromServer(_ text: String) throws -> CbList {
         guard let o = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any],
               let date = o["date"] as? String, let r = o["rates"] as? [String: [Double]] else { throw Bad(what: "server") }

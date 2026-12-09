@@ -12,7 +12,7 @@ description: 'FIXXE là ứng dụng quy đổi tiền tệ nhanh và gọn gàn
   • Năm nguồn tỷ giá tự động chuyển đổi — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. và Frankfurter (ECB). Tỷ giá trực tiếp trùng khớp với tỷ giá tham chiếu bạn thấy khi tìm kiếm trên web và trên các trang tiền tệ lớn. Nếu một nhà cung cấp gặp sự cố, ứng dụng tự động chuyển sang nguồn kế tiếp và cho biết các con số đến từ đâu. Phần lớn ứng dụng quy đổi chỉ dựa vào một API duy nhất và chẳng hiển thị gì khi nó hỏng. Muốn dùng một nguồn? Hãy chọn trong phần Cài đặt — các nguồn khác vẫn làm dự phòng.
 
 
-  • Tỷ giá chính thức của ngân hàng trung ương — chọn một trong hơn 70 ngân hàng trung ương trong Cài đặt và xem tỷ giá có hiệu lực hôm nay, kèm ngày, đúng như ngân hàng công bố: cho thuế, hải quan, hóa đơn và tiền phạt. Các đồng tiền ngân hàng không niêm yết được quy đổi theo tỷ giá thị trường và đánh dấu rõ ràng.
+  • Tỷ giá chính thức của ngân hàng trung ương — chọn một trong hơn 70 ngân hàng trung ương trong Cài đặt và xem tỷ giá có hiệu lực hôm nay, kèm ngày, đúng như ngân hàng công bố: cho thuế, hải quan, hóa đơn, tiền phạt, hoàn ứng chi phí và công tác phí. Các đồng tiền ngân hàng không niêm yết được quy đổi theo tỷ giá thị trường và đánh dấu rõ ràng.
 
 
   • Hoạt động ngoại tuyến — tỷ giá mới nhất được giữ trên máy, nên ứng dụng vẫn tính được khi mất kết nối. Và nếu tỷ giá đó đã quá một ngày, ứng dụng nói thẳng thay vì làm như chúng còn mới.
@@ -68,7 +68,7 @@ description: 'FIXXE là ứng dụng quy đổi tiền tệ nhanh và gọn gàn
   Một trong các nguồn tỷ giá dự phòng: Rates By Exchange Rate API.
 
   '
-whats_new: "Mới: tỷ giá chính thức của ngân hàng trung ương. Chọn một trong hơn 70 ngân hàng trung ương tại Cài đặt → Nguồn tỷ giá và xem tỷ giá có hiệu lực hôm nay, đúng như ngân hàng công bố."
+whats_new: "Tỷ giá chính thức cho hơn 80 quốc gia: chọn ngân hàng trung ương tại Cài đặt → Nguồn tỷ giá — hoặc tỷ giá thuế và hải quan của Anh, Mỹ, Nhật, Ấn Độ, Thụy Sĩ — và xem tỷ giá có hiệu lực kèm ngày. Tìm quốc gia hiểu mọi cách viết và ngôn ngữ."
 landing:
   credit_prefix: "Một trong các nguồn tỷ giá dự phòng:"
   page_title: FIXXE — ứng dụng quy đổi tiền tệ

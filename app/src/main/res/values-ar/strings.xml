@@ -78,7 +78,7 @@
     <string name="version_label">الإصدار %1$s</string>
     <string name="copied">تم النسخ</string>
     <string name="source_cb">سعر البنك المركزي</string>
-    <string name="cb_choose_title">البنك المركزي</string>
+    <string name="cb_choose_title">اختر بنكًا مركزيًا (عدد الدول: %1$d)</string>
     <string name="cb_search_hint">البلد أو البنك</string>
     <string name="cb_rate_on">سعر %1$s ليوم %2$s</string>
     <string name="cb_rate_old">⚠ سعر %1$s ليوم %2$s — تعذّر الحصول على سعر أحدث</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">متوسط</string>
     <string name="cb_variant_buying">شراء</string>
     <string name="cb_info">السعر الرسمي: %1$s، ساري المفعول في %2$s. العملات غير المدرجة في نشرته تُحسب بسعر السوق، ويظهر ذلك في السطر.</string>
+    <string name="cb_variant_tax">سعر الضرائب</string>
+    <string name="cb_variant_customs">سعر الجمارك</string>
+    <string name="cb_variant_treasury">سعر الخزانة</string>
 </resources>

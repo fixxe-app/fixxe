@@ -1,3 +1,3 @@
-• New: official central bank rates. Choose one of 70+ central banks under Settings → Rate source and see the rate in force today, with its date, exactly as the bank publishes it.
-• Currencies the chosen bank does not quote are converted at the market rate and clearly marked.
-• The backup ECB source now uses the newer Frankfurter API.
+• Official rates for 80+ countries: besides central banks, you can now pick the tax or customs rate of the UK (HMRC, monthly), the US (Treasury, quarterly), Japan and India (customs) and Switzerland (tax and customs), and the central banks of Argentina, Paraguay, Tunisia and DR Congo.
+• Rates valid for a month, week or quarter show their period.
+• The bank list looks like Add currency and its search understands country names in any language, spelling or keyboard layout.

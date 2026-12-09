@@ -78,7 +78,7 @@
     <string name="version_label">Verze %1$s</string>
     <string name="copied">Zkopírováno</string>
     <string name="source_cb">Kurz centrální banky</string>
-    <string name="cb_choose_title">Centrální banka</string>
+    <string name="cb_choose_title">Vyberte centrální banku (zemí: %1$d)</string>
     <string name="cb_search_hint">Země nebo banka</string>
     <string name="cb_rate_on">Kurz %1$s k %2$s</string>
     <string name="cb_rate_old">⚠ Kurz %1$s k %2$s — novější se nepodařilo načíst</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">střední</string>
     <string name="cb_variant_buying">nákup</string>
     <string name="cb_info">Oficiální kurz: %1$s, platný k %2$s. Měny, které nejsou v jeho kurzovním lístku, se přepočítávají tržním kurzem, což je v řádku vyznačeno.</string>
+    <string name="cb_variant_tax">daňový</string>
+    <string name="cb_variant_customs">celní</string>
+    <string name="cb_variant_treasury">kurz ministerstva financí</string>
 </resources>

@@ -78,7 +78,7 @@
     <string name="version_label">Versi %1$s</string>
     <string name="copied">Disalin</string>
     <string name="source_cb">Kurs bank sentral</string>
-    <string name="cb_choose_title">Bank sentral</string>
+    <string name="cb_choose_title">Pilih bank sentral (negara: %1$d)</string>
     <string name="cb_search_hint">Negara atau bank</string>
     <string name="cb_rate_on">Kurs %1$s untuk %2$s</string>
     <string name="cb_rate_old">⚠ Kurs %1$s untuk %2$s — kurs yang lebih baru tidak dapat dimuat</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">tengah</string>
     <string name="cb_variant_buying">beli</string>
     <string name="cb_info">Kurs resmi: %1$s, berlaku pada %2$s. Mata uang yang tidak ada di daftarnya dihitung dengan kurs pasar, dan ini ditandai di barisnya.</string>
+    <string name="cb_variant_tax">kurs pajak</string>
+    <string name="cb_variant_customs">kurs bea cukai</string>
+    <string name="cb_variant_treasury">kurs Departemen Keuangan</string>
 </resources>

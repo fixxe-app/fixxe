@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// rates.fixxe.app is FIXXE's private backend. Using it from any other app, website,
+// script or service, for any purpose, is prohibited; only the official FIXXE apps may call it.
 // Сборщик курсов центробанков для FIXXE: третий, последний шаг после двух
 // источников, которые запрашивает сам телефон или браузер. Запускается таймером
 // раз в 30 минут; банк в окне публикации опрашивается при каждом запуске, вне
@@ -50,7 +52,68 @@ async function get(url, s = {}) {
   } finally { clearTimeout(to); }
 }
 
+// ---- источники, которые разбираются только здесь (на клиентах их нет) ----
+const cells = tr => [...tr.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)]
+  .map(m => m[1].replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim());
+const CUSTOM = {
+  // таблица на сайте банка: номера ячеек кода, единиц и курса; дата — первое совпадение dateRe
+  async html(bank, s, now) {
+    const t = await get(CB.fillUrl(s.url, bank, now), s);
+    const rates = {};
+    for (const [tr] of t.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)) {
+      const c = cells(tr), code = c[s.code];
+      if (!/^[A-Z]{3}$/.test(code || '') || rates[code]) continue;   // первая таблица на странице — основная
+      const v = CB.num(c[s.value]), u = s.unit != null ? CB.num(c[s.unit]) : 1;
+      if (v > 0 && u > 0) rates[code] = [v, u];
+    }
+    const m = t.match(new RegExp(s.dateRe));
+    if (!m) throw new Error('no date');
+    return { date: CB.parseDate(m[1], s.dateFmt), rates, inv: false };
+  },
+  // таможня Японии: CSV на неделю (вс–сб), иена за 1 или за 100 единиц
+  async jpc(bank, s, now) {
+    const t = await get(CB.fillUrl(s.url, bank, now), s);
+    const rates = {};
+    for (const line of t.split(/\r?\n/)) {
+      const c = line.split(',');
+      if (!/^[A-Z]{3}$/.test(c[3] || '')) continue;
+      const one = CB.num(c[4]), hundred = CB.num(c[5]);
+      if (one > 0) rates[c[3]] = [one, 1]; else if (hundred > 0) rates[c[3]] = [hundred, 100];
+    }
+    if (!Object.keys(rates).length) throw new Error('no rates');
+    const z = CB.zoned(now, bank.tz).date;
+    return { date: CB.addDays(z, -(CB.dow(z) % 7)), rates, inv: false };
+  },
+  // таможня Индии (ICEGATE): последнее уведомление, курсы ввоза
+  async cbic(bank, s) {
+    const H = { 'Content-Type': 'application/json', Accept: 'application/json' };
+    const list = JSON.parse(await get(s.url + 'getnotdetails', { post: '{}', headers: H }));
+    const n = list[0]?.notificationNumber;
+    if (!n) throw new Error('no notification');
+    const d = JSON.parse(await get(s.url + 'igexratepublishnot', { post: JSON.stringify({ notNum: n }), headers: H }));
+    const rates = {};
+    for (const r of d.currencyDetail || []) if (r.cbicImport > 0) rates[r.currencyCode] = [r.cbicImport, CB.num(r.units) || 1];
+    return { date: CB.parseDate(d.notPublishDate, 'dd-MM-yyyy'), rates, inv: false };
+  },
+  // налоговая Швейцарии (ICTax): сессия, csrf-токен, курсы на последний рабочий день
+  async ictax(bank, s) {
+    const r = await fetch(s.url + 'authentication/session.json', { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+    const cookie = (r.headers.getSetCookie?.() || []).map(c => c.split(';')[0]).join('; ');
+    const tok = (await r.json()).data?.csrfToken;
+    const H = { Accept: 'application/json', cookie };
+    const codes = JSON.parse(await get(s.url + 'coreGadget/currencies.json', { headers: H })).data.map(x => x.currency.shortName);
+    const year = CB.zoned(new Date(), bank.tz).date.slice(0, 4);
+    const day = JSON.parse(await get(s.url + `coreGadget/getLastWorkingDay/${year}.json`, { headers: H })).data.valueDate;
+    const d = JSON.parse(await get(s.url + 'coreGadget/exchangeRates.json', { headers: { ...H, 'Content-Type': 'application/json', 'X-CSRF-TOKEN': tok },
+      post: JSON.stringify({ from: 0, size: 1000, sort: [], referenceDate: day, currencies: codes }) }));
+    const rates = {};
+    for (const x of d.data.currencies || []) if (x.value > 0) rates[x.currency.shortName] = [x.value, x.denomination || 1];
+    return { date: CB.zoned(new Date(day), bank.tz).date, rates, inv: false };
+  },
+};
+
 async function fromSource(bank, s, now) {
+  if (s.custom) return CUSTOM[s.custom](bank, s, now);
   let found;
   if (s.pre) {
     const m = (await get(CB.fillUrl(s.pre.url, bank, now), s)).match(new RegExp(s.pre.re));
@@ -67,7 +130,17 @@ async function fromFrankfurter(bank, st) {
   const key = bank.fk.toLowerCase();
   const head = JSON.parse(await get(`${FK}/providers/${key}/rates?base=${bank.cur}`));
   if (!head.length) throw new Error('empty');
-  const date = head.map(x => x.date).sort().at(-1);
+  // у курсов на срок (Казначейство США) поправки идут отдельными датами — берём основной лист
+  const count = {}; for (const x of head) count[x.date] = (count[x.date] || 0) + 1;
+  const date = bank.period ? Object.keys(count).sort((a, b) => count[b] - count[a] || (a < b ? 1 : -1))[0]
+                           : head.map(x => x.date).sort().at(-1);
+  // банк публикует «чужой валюты за свою» (HMRC, Казначейство): этот запрос и есть точные цифры
+  if (bank.fkInv) {
+    const rates = {};
+    for (const x of head) if (x.date === date && x.rate > 0 && /^[A-Z]{3}$/.test(x.quote)) rates[x.quote] = [x.rate, 1];
+    if (!Object.keys(rates).length) throw new Error('no rates');
+    return { date, rates, inv: true };
+  }
   if (st.fk && st.fk.date === date) return st.fk;
   const rates = {};
   for (const q of head.filter(x => x.date === date).map(x => x.quote)) {

@@ -12,7 +12,7 @@ description: 'FIXXE ist ein schneller, aufgeräumter Währungsrechner mit aktuel
   • Fünf Kursquellen mit automatischem Wechsel — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. und Frankfurter (EZB). Die Live-Kurse entsprechen den Referenzkursen, die Sie in der Websuche und auf großen Währungsseiten sehen. Fällt ein Anbieter aus, wechselt die App automatisch zum nächsten und zeigt, woher die Zahlen stammen. Die meisten Rechner hängen an einer einzigen API und zeigen bei Ausfall schlicht nichts an. Lieber eine bestimmte Quelle? Wählen Sie sie in den Einstellungen — die anderen bleiben als Reserve.
 
 
-  • Amtliche Zentralbankkurse — wählen Sie in den Einstellungen eine von 70+ Zentralbanken und sehen Sie den heute gültigen Kurs mit Datum, genau so, wie die Bank ihn veröffentlicht: für Steuern, Zoll, Rechnungen und Bußgelder. Währungen, die die Bank nicht notiert, werden zum Marktkurs umgerechnet und deutlich gekennzeichnet.
+  • Amtliche Zentralbankkurse — wählen Sie in den Einstellungen eine von 70+ Zentralbanken und sehen Sie den heute gültigen Kurs mit Datum, genau so, wie die Bank ihn veröffentlicht: für Steuern, Zoll, Rechnungen, Bußgelder, Spesenabrechnungen und Reisekosten. Währungen, die die Bank nicht notiert, werden zum Marktkurs umgerechnet und deutlich gekennzeichnet.
 
 
   • Funktioniert offline — die letzten Kurse bleiben auf dem Gerät, die App rechnet also auch ohne Verbindung weiter. Und sind diese Kurse älter als einen Tag, sagt sie das deutlich, statt sie als aktuell auszugeben.
@@ -68,7 +68,7 @@ description: 'FIXXE ist ein schneller, aufgeräumter Währungsrechner mit aktuel
   Eine der Reserve-Kursquellen: Rates By Exchange Rate API.
 
   '
-whats_new: "Neu: amtliche Zentralbankkurse. Wählen Sie unter Einstellungen → Kursquelle eine von 70+ Zentralbanken und sehen Sie den heute gültigen Kurs, genau so, wie die Bank ihn veröffentlicht."
+whats_new: "Amtliche Kurse für 80+ Länder: Wählen Sie unter Einstellungen → Kursquelle eine Zentralbank – oder den Steuer- und Zollkurs von UK, USA, Japan, Indien, der Schweiz – und sehen Sie den gültigen Kurs mit Datum. Die Ländersuche versteht jede Schreibweise und Sprache."
 landing:
   credit_prefix: "Eine der Reserve-Kursquellen:"
   page_title: FIXXE — Währungsrechner

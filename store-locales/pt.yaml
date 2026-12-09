@@ -12,7 +12,7 @@ description: 'O FIXXE é um conversor de moedas rápido e limpo, com taxas médi
   • Cinco fontes de taxas com troca automática — Coinbase, FXRatesAPI, ExchangeRate-API, F.A. e Frankfurter (BCE). As taxas ao vivo coincidem com as taxas de referência que você vê na pesquisa na web e nos grandes sites de câmbio. Se um fornecedor cair, a aplicação passa automaticamente para o seguinte e mostra de onde vieram os números. A maioria dos conversores depende de uma única API e, quando ela falha, simplesmente não mostra nada. Prefere uma só fonte? Escolha-a nas Configurações — as outras ficam como reserva.
 
 
-  • Câmbio oficial dos bancos centrais — escolha nas definições um dos 70+ bancos centrais e veja o câmbio em vigor hoje, com a data e exatamente como o banco o publica: para impostos, alfândega, faturas e multas. As moedas que o banco não cota são convertidas ao câmbio de mercado e claramente assinaladas.
+  • Câmbio oficial dos bancos centrais — escolha nas definições um dos 70+ bancos centrais e veja o câmbio em vigor hoje, com a data e exatamente como o banco o publica: para impostos, alfândega, faturas, multas, reembolsos de despesas e ajudas de custo de viagem. As moedas que o banco não cota são convertidas ao câmbio de mercado e claramente assinaladas.
 
 
   • Funciona offline — as últimas taxas ficam no seu dispositivo, por isso a aplicação continua a converter sem ligação. E se essas taxas tiverem mais de um dia, di-lo com todas as letras em vez de as fazer passar por atuais.
@@ -68,7 +68,7 @@ description: 'O FIXXE é um conversor de moedas rápido e limpo, com taxas médi
   Uma das fontes de taxas de reserva: Rates By Exchange Rate API.
 
   '
-whats_new: "Novidade: câmbio oficial dos bancos centrais. Escolha um dos 70+ bancos centrais em Definições → Fonte do câmbio e veja o câmbio em vigor hoje, exatamente como o banco o publica."
+whats_new: "Câmbio oficial para 80+ países: escolha em Definições → Fonte do câmbio um banco central — ou o câmbio fiscal e aduaneiro do Reino Unido, EUA, Japão, Índia, Suíça — e veja o câmbio em vigor com a data. A pesquisa de países entende qualquer grafia e idioma."
 landing:
   credit_prefix: "Uma das fontes de taxas de reserva:"
   page_title: FIXXE — conversor de moedas

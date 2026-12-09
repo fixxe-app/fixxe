@@ -24,6 +24,8 @@ object CbRates {
         val variant: String? = o["variant"]?.asString
         val tz: String = o["tz"].asString
         val days: String = o["days"]?.asString ?: "12345"
+        /** month / week / fortnight / quarter — курс на срок; null — дневной */
+        val period: String? = o["period"]?.asString
         val pub: String = o["pub"]?.asString ?: "00:00"
         val src: List<JsonObject> = o.getAsJsonArray("src")?.map { it.asJsonObject } ?: emptyList()
     }
@@ -172,8 +174,30 @@ object CbRates {
         while (i < 7 && !bank.days.contains(dow(d).toString())) { d = addDays(d, -1); i++ }
         return d
     }
+    /** Последний день действия у курсов на срок (см. web/cb.js validTo); у дневных — null */
+    fun validTo(bank: Bank, date: String): String? {
+        val (y, m) = date.split('-').map { it.toInt() }
+        fun endOfMonth(yy: Int, mm: Int): String {
+            val c = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { clear(); set(yy, mm - 1, 1, 12, 0) }
+            return "$yy-${p2(mm)}-${p2(c.getActualMaximum(Calendar.DAY_OF_MONTH))}"
+        }
+        return when (bank.period) {
+            "month" -> endOfMonth(y, m)
+            "week" -> addDays(date, 6)
+            "fortnight" -> addDays(date, 16)
+            "quarter" -> {
+                val qEnd = ((m + 2) / 3) * 3
+                val isQEnd = m == qEnd && date == endOfMonth(y, qEnd)
+                val em = if (isQEnd) qEnd + 3 else qEnd
+                if (em > 12) endOfMonth(y + 1, em - 12) else endOfMonth(y, em)
+            }
+            else -> null
+        }
+    }
+
     fun isCurrent(bank: Bank, list: CbList, now: Date): Boolean {
         val today = zoned(now, bank.tz).date
+        validTo(bank, list.date)?.let { return list.date <= today && today <= it }
         return list.date <= today && list.date >= expectedMin(bank, now)
     }
 
@@ -195,7 +219,9 @@ object CbRates {
     private fun unitOf(get: (String) -> String?, f: JsonObject): Double {
         val unit = f["unit"]?.asString ?: return f["unitConst"]?.asDouble ?: 1.0
         val u = get(unit)
-        return if (u.isNullOrEmpty()) 1.0 else num(u)
+        if (u.isNullOrEmpty()) return 1.0
+        val m = Regex("^\\s*([\\d.,\\s\u00a0]*\\d)").find(u) ?: return Double.NaN   // «1 USD», «100 JPY»
+        return num(m.groupValues[1])
     }
 
     private class Row(val code: String?, val v: Double, val u: Double, val d: String?)
@@ -262,7 +288,7 @@ object CbRates {
 
     fun clientSources(bank: Bank, where: String = "app") = bank.src.filter { it[where]?.asBoolean == true }.take(2)
 
-    /** Ответ нашего сервера (rates.fixxe.app/cb/<id>.json) */
+    /** Ответ нашего сервера (rates.fixxe.app/cb/<id>.json — private backend, only the official FIXXE apps may use it) */
     fun fromServer(text: String): CbList {
         val o = Gson().fromJson(text, JsonObject::class.java)
         val rates = LinkedHashMap<String, DoubleArray>()

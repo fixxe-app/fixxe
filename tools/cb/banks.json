@@ -592,7 +592,49 @@
       "rowDate": "datum"
      }
     }
-   ]
+   ],
+   "names": {
+    "en": "Macedonia",
+    "ru": "Македония",
+    "sr": "Македонија",
+    "bs": "Makedonija",
+    "hr": "Makedonija",
+    "mk": "Македонија",
+    "bg": "Македония",
+    "sl": "Makedonija",
+    "cs": "Makedonie",
+    "sk": "Macedónsko",
+    "pl": "Macedonia",
+    "de": "Mazedonien",
+    "nl": "Macedonië",
+    "da": "Makedonien",
+    "nb": "Makedonia",
+    "sv": "Makedonien",
+    "fi": "Makedonia",
+    "et": "Makedoonia",
+    "lv": "Maķedonija",
+    "lt": "Makedonija",
+    "fr": "Macédoine",
+    "es": "Macedonia",
+    "pt": "Macedônia",
+    "it": "Macedonia",
+    "ro": "Macedonia",
+    "hu": "Macedónia",
+    "el": "Βόρεια Μακεδονία",
+    "sq": "Maqedonia",
+    "tr": "Makedonya",
+    "ka": "მაკედონია",
+    "ar": "مقدونيا",
+    "he": "מקדוניה",
+    "fa": "مقدونیه",
+    "hi": "मैसेडोनिया",
+    "th": "มาซิโดเนีย",
+    "vi": "Macedonia",
+    "id": "Makedonia",
+    "ja": "マケドニア",
+    "ko": "마케도니아",
+    "zh": "马其顿"
+   }
   },
   {
    "id": "cbbh",
@@ -1361,6 +1403,223 @@
    "pub": "00:00",
    "fk": "BCV",
    "src": []
+  },
+  {
+   "id": "hmrc",
+   "country": "GB",
+   "cur": "GBP",
+   "name": "HM Revenue & Customs",
+   "short": "HMRC",
+   "variant": "customs",
+   "period": "month",
+   "tz": "Europe/London",
+   "days": "12345",
+   "pub": "00:00",
+   "fk": "HMRC",
+   "fkInv": true,
+   "src": [
+    {
+     "id": "hmrc-api",
+     "web": true,
+     "app": true,
+     "inv": true,
+     "url": "https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates/{d:yyyy-MM}?filter%5Btype%5D=monthly",
+     "json": {
+      "rows": "included",
+      "code": "attributes.currency_code",
+      "value": "attributes.rate",
+      "rowDate": "attributes.validity_start_date"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ust",
+   "country": "US",
+   "cur": "USD",
+   "name": "U.S. Department of the Treasury",
+   "short": "Treasury",
+   "variant": "treasury",
+   "period": "quarter",
+   "tz": "America/New_York",
+   "days": "12345",
+   "pub": "00:00",
+   "fk": "UST",
+   "fkInv": true,
+   "src": []
+  },
+  {
+   "id": "jpc",
+   "country": "JP",
+   "cur": "JPY",
+   "name": "Japan Customs",
+   "short": "Japan Customs",
+   "variant": "customs",
+   "period": "week",
+   "tz": "Asia/Tokyo",
+   "days": "7",
+   "pub": "00:00",
+   "fk": "JPC",
+   "src": [],
+   "srv": [
+    {
+     "id": "jpc-csv",
+     "custom": "jpc",
+     "url": "https://www.customs.go.jp/tetsuzuki/kawase/csv/{ws:yyMMdd}-{we:yyMMdd}.csv",
+     "enc": "shift_jis"
+    }
+   ]
+  },
+  {
+   "id": "cbic",
+   "country": "IN",
+   "cur": "INR",
+   "name": "Central Board of Indirect Taxes and Customs",
+   "short": "CBIC",
+   "variant": "customs",
+   "period": "fortnight",
+   "tz": "Asia/Kolkata",
+   "days": "1234567",
+   "pub": "00:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "cbic",
+     "custom": "cbic",
+     "url": "https://foservices.icegate.gov.in/cbu/icegateapi/"
+    }
+   ]
+  },
+  {
+   "id": "estv",
+   "country": "CH",
+   "cur": "CHF",
+   "name": "Swiss Federal Tax Administration",
+   "short": "ESTV",
+   "variant": "tax",
+   "tz": "Europe/Zurich",
+   "days": "12345",
+   "pub": "12:00",
+   "fk": "ESTV",
+   "src": [],
+   "srv": [
+    {
+     "id": "ictax",
+     "custom": "ictax",
+     "url": "https://www.ictax.admin.ch/extern/api/"
+    }
+   ]
+  },
+  {
+   "id": "bazg",
+   "country": "CH",
+   "cur": "CHF",
+   "name": "Federal Office for Customs and Border Security",
+   "short": "BAZG",
+   "variant": "customs",
+   "tz": "Europe/Zurich",
+   "days": "12345",
+   "pub": "00:00",
+   "src": [],
+   "srv": [
+    {
+     "id": "bazg",
+     "url": "https://www.backend-rates.bazg.admin.ch/api/xmldaily?d=today&locale=en",
+     "xml": {
+      "row": "devise",
+      "code": "@code",
+      "value": "kurs",
+      "unit": "waehrung",
+      "date": "gueltigkeit",
+      "dateFmt": "dd.MM.yyyy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bcra",
+   "country": "AR",
+   "cur": "ARS",
+   "name": "Banco Central de la República Argentina",
+   "short": "BCRA",
+   "tz": "America/Argentina/Buenos_Aires",
+   "days": "12345",
+   "pub": "18:00",
+   "fk": "BCRA",
+   "src": [
+    {
+     "id": "bcra",
+     "web": true,
+     "app": true,
+     "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones",
+     "json": {
+      "rows": "results.detalle",
+      "code": "codigoMoneda",
+      "value": "tipoCotizacion",
+      "date": "results.fecha"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bcp",
+   "country": "PY",
+   "cur": "PYG",
+   "name": "Banco Central del Paraguay",
+   "short": "BCP",
+   "tz": "America/Asuncion",
+   "days": "12345",
+   "pub": "00:00",
+   "fk": "BCP",
+   "src": []
+  },
+  {
+   "id": "bct",
+   "country": "TN",
+   "cur": "TND",
+   "name": "Banque Centrale de Tunisie",
+   "short": "BCT",
+   "tz": "Africa/Tunis",
+   "days": "12345",
+   "pub": "12:00",
+   "fk": "BCT",
+   "src": [],
+   "srv": [
+    {
+     "id": "bct-html",
+     "custom": "html",
+     "url": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
+     "enc": "iso-8859-1",
+     "code": 1,
+     "unit": 2,
+     "value": 3,
+     "dateRe": "(\\d{2}/\\d{2}/\\d{4})",
+     "dateFmt": "dd/MM/yyyy"
+    }
+   ]
+  },
+  {
+   "id": "bcc",
+   "country": "CD",
+   "cur": "CDF",
+   "name": "Banque Centrale du Congo",
+   "short": "BCC",
+   "tz": "Africa/Kinshasa",
+   "days": "12345",
+   "pub": "12:00",
+   "fk": "BCCCD",
+   "src": [],
+   "srv": [
+    {
+     "id": "bcc-html",
+     "custom": "html",
+     "url": "https://www.bcc.cd/marche-des-changes/cours-de-change",
+     "code": 0,
+     "value": 2,
+     "dateRe": "(\\d{2}/\\d{2}/\\d{4})",
+     "dateFmt": "dd/MM/yyyy"
+    }
+   ]
   }
  ]
 }

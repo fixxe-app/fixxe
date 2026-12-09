@@ -66,7 +66,7 @@ const I18N = {
 "adjust_undo": "Restore",
 "market_rate": "Market rate",
 "source_cb": "Central bank rate",
-"cb_choose_title": "Central bank",
+"cb_choose_title": "Choose a central bank (countries: %1$d)",
 "cb_search_hint": "Country or bank",
 "cb_rate_on": "%1$s rate for %2$s",
 "cb_rate_old": "⚠ %1$s rate for %2$s — a newer one could not be loaded",
@@ -88,7 +88,10 @@ const I18N = {
 "amount_memory_forever": "Always",
 "amount_memory_hint": "How long the amount you entered is kept after you leave the app. Then it is 1 again.",
 "version_label": "Version %1$s",
-"copied": "Copied"
+"copied": "Copied",
+"cb_variant_tax": "tax rate",
+"cb_variant_customs": "customs rate",
+"cb_variant_treasury": "Treasury rate"
 },
 "ar": {
 "app_name": "FIXXE",
@@ -168,7 +171,7 @@ const I18N = {
 "version_label": "الإصدار %1$s",
 "copied": "تم النسخ",
 "source_cb": "سعر البنك المركزي",
-"cb_choose_title": "البنك المركزي",
+"cb_choose_title": "اختر بنكًا مركزيًا (عدد الدول: %1$d)",
 "cb_search_hint": "البلد أو البنك",
 "cb_rate_on": "سعر %1$s ليوم %2$s",
 "cb_rate_old": "⚠ سعر %1$s ليوم %2$s — تعذّر الحصول على سعر أحدث",
@@ -178,7 +181,10 @@ const I18N = {
 "offline_short": "غير متصل",
 "cb_variant_mid": "متوسط",
 "cb_variant_buying": "شراء",
-"cb_info": "السعر الرسمي: %1$s، ساري المفعول في %2$s. العملات غير المدرجة في نشرته تُحسب بسعر السوق، ويظهر ذلك في السطر."
+"cb_info": "السعر الرسمي: %1$s، ساري المفعول في %2$s. العملات غير المدرجة في نشرته تُحسب بسعر السوق، ويظهر ذلك في السطر.",
+"cb_variant_tax": "سعر الضرائب",
+"cb_variant_customs": "سعر الجمارك",
+"cb_variant_treasury": "سعر الخزانة"
 },
 "he": {
 "app_name": "FIXXE",
@@ -258,7 +264,7 @@ const I18N = {
 "version_label": "גרסה %1$s",
 "copied": "הועתק",
 "source_cb": "שער בנק מרכזי",
-"cb_choose_title": "בנק מרכזי",
+"cb_choose_title": "בחרו בנק מרכזי (מדינות: %1$d)",
 "cb_search_hint": "מדינה או בנק",
 "cb_rate_on": "שער %1$s ליום %2$s",
 "cb_rate_old": "⚠ שער %1$s ליום %2$s — לא ניתן לקבל שער עדכני יותר",
@@ -268,7 +274,10 @@ const I18N = {
 "offline_short": "לא מקוון",
 "cb_variant_mid": "אמצע",
 "cb_variant_buying": "קנייה",
-"cb_info": "שער רשמי: %1$s, בתוקף ליום %2$s. מטבעות שאינם בטבלה שלו מחושבים לפי שער השוק, וזה מצוין בשורה."
+"cb_info": "שער רשמי: %1$s, בתוקף ליום %2$s. מטבעות שאינם בטבלה שלו מחושבים לפי שער השוק, וזה מצוין בשורה.",
+"cb_variant_tax": "שער מס",
+"cb_variant_customs": "שער מכס",
+"cb_variant_treasury": "שער האוצר"
 },
 "id": {
 "app_name": "FIXXE",
@@ -348,7 +357,7 @@ const I18N = {
 "version_label": "Versi %1$s",
 "copied": "Disalin",
 "source_cb": "Kurs bank sentral",
-"cb_choose_title": "Bank sentral",
+"cb_choose_title": "Pilih bank sentral (negara: %1$d)",
 "cb_search_hint": "Negara atau bank",
 "cb_rate_on": "Kurs %1$s untuk %2$s",
 "cb_rate_old": "⚠ Kurs %1$s untuk %2$s — kurs yang lebih baru tidak dapat dimuat",
@@ -358,7 +367,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "tengah",
 "cb_variant_buying": "beli",
-"cb_info": "Kurs resmi: %1$s, berlaku pada %2$s. Mata uang yang tidak ada di daftarnya dihitung dengan kurs pasar, dan ini ditandai di barisnya."
+"cb_info": "Kurs resmi: %1$s, berlaku pada %2$s. Mata uang yang tidak ada di daftarnya dihitung dengan kurs pasar, dan ini ditandai di barisnya.",
+"cb_variant_tax": "kurs pajak",
+"cb_variant_customs": "kurs bea cukai",
+"cb_variant_treasury": "kurs Departemen Keuangan"
 },
 "bg": {
 "app_name": "FIXXE",
@@ -438,7 +450,7 @@ const I18N = {
 "version_label": "Версия %1$s",
 "copied": "Копирано",
 "source_cb": "Курс на централната банка",
-"cb_choose_title": "Централна банка",
+"cb_choose_title": "Изберете централна банка (държави: %1$d)",
 "cb_search_hint": "Държава или банка",
 "cb_rate_on": "Курс на %1$s за %2$s",
 "cb_rate_old": "⚠ Курс на %1$s за %2$s — не успяхме да заредим по-нов",
@@ -448,7 +460,10 @@ const I18N = {
 "offline_short": "Офлайн",
 "cb_variant_mid": "среден",
 "cb_variant_buying": "купува",
-"cb_info": "Официален курс: %1$s, валиден за %2$s. Валутите, които ги няма в неговия курс, се преизчисляват по пазарен курс и това се вижда в реда."
+"cb_info": "Официален курс: %1$s, валиден за %2$s. Валутите, които ги няма в неговия курс, се преизчисляват по пазарен курс и това се вижда в реда.",
+"cb_variant_tax": "данъчен",
+"cb_variant_customs": "митнически",
+"cb_variant_treasury": "на Министерството на финансите"
 },
 "bs": {
 "app_name": "FIXXE",
@@ -528,7 +543,7 @@ const I18N = {
 "version_label": "Verzija %1$s",
 "copied": "Kopirano",
 "source_cb": "Kurs centralne banke",
-"cb_choose_title": "Centralna banka",
+"cb_choose_title": "Odaberite centralnu banku (država: %1$d)",
 "cb_search_hint": "Država ili banka",
 "cb_rate_on": "Kurs %1$s za %2$s",
 "cb_rate_old": "⚠ Kurs %1$s za %2$s — noviji nije moguće učitati",
@@ -538,7 +553,10 @@ const I18N = {
 "offline_short": "Van mreže",
 "cb_variant_mid": "srednji",
 "cb_variant_buying": "kupovni",
-"cb_info": "Zvanični kurs: %1$s, važi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom kursu, što je naznačeno u redu."
+"cb_info": "Zvanični kurs: %1$s, važi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom kursu, što je naznačeno u redu.",
+"cb_variant_tax": "poreski",
+"cb_variant_customs": "carinski",
+"cb_variant_treasury": "trezorski"
 },
 "cs": {
 "app_name": "FIXXE",
@@ -618,7 +636,7 @@ const I18N = {
 "version_label": "Verze %1$s",
 "copied": "Zkopírováno",
 "source_cb": "Kurz centrální banky",
-"cb_choose_title": "Centrální banka",
+"cb_choose_title": "Vyberte centrální banku (zemí: %1$d)",
 "cb_search_hint": "Země nebo banka",
 "cb_rate_on": "Kurz %1$s k %2$s",
 "cb_rate_old": "⚠ Kurz %1$s k %2$s — novější se nepodařilo načíst",
@@ -628,7 +646,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "střední",
 "cb_variant_buying": "nákup",
-"cb_info": "Oficiální kurz: %1$s, platný k %2$s. Měny, které nejsou v jeho kurzovním lístku, se přepočítávají tržním kurzem, což je v řádku vyznačeno."
+"cb_info": "Oficiální kurz: %1$s, platný k %2$s. Měny, které nejsou v jeho kurzovním lístku, se přepočítávají tržním kurzem, což je v řádku vyznačeno.",
+"cb_variant_tax": "daňový",
+"cb_variant_customs": "celní",
+"cb_variant_treasury": "kurz ministerstva financí"
 },
 "da": {
 "app_name": "FIXXE",
@@ -708,7 +729,7 @@ const I18N = {
 "version_label": "Version %1$s",
 "copied": "Kopieret",
 "source_cb": "Centralbankkurs",
-"cb_choose_title": "Centralbank",
+"cb_choose_title": "Vælg en centralbank (lande: %1$d)",
 "cb_search_hint": "Land eller bank",
 "cb_rate_on": "%1$s-kurs for %2$s",
 "cb_rate_old": "⚠ %1$s-kurs for %2$s — en nyere kunne ikke hentes",
@@ -718,7 +739,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "middel",
 "cb_variant_buying": "køb",
-"cb_info": "Officiel kurs: %1$s, gældende %2$s. Valutaer, der ikke er på dens liste, omregnes til markedskurs, og det står på linjen."
+"cb_info": "Officiel kurs: %1$s, gældende %2$s. Valutaer, der ikke er på dens liste, omregnes til markedskurs, og det står på linjen.",
+"cb_variant_tax": "skattekurs",
+"cb_variant_customs": "toldkurs",
+"cb_variant_treasury": "finansministeriets kurs"
 },
 "de": {
 "app_name": "FIXXE",
@@ -798,7 +822,7 @@ const I18N = {
 "version_label": "Version %1$s",
 "copied": "Kopiert",
 "source_cb": "Zentralbankkurs",
-"cb_choose_title": "Zentralbank",
+"cb_choose_title": "Zentralbank wählen (Länder: %1$d)",
 "cb_search_hint": "Land oder Bank",
 "cb_rate_on": "%1$s-Kurs für %2$s",
 "cb_rate_old": "⚠ %1$s-Kurs für %2$s — ein neuerer konnte nicht geladen werden",
@@ -808,7 +832,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "Mittelkurs",
 "cb_variant_buying": "Ankauf",
-"cb_info": "Amtlicher Kurs: %1$s, gültig am %2$s. Währungen, die nicht in ihrer Liste stehen, werden zum Marktkurs umgerechnet; das ist in der Zeile vermerkt."
+"cb_info": "Amtlicher Kurs: %1$s, gültig am %2$s. Währungen, die nicht in ihrer Liste stehen, werden zum Marktkurs umgerechnet; das ist in der Zeile vermerkt.",
+"cb_variant_tax": "Steuerkurs",
+"cb_variant_customs": "Zollkurs",
+"cb_variant_treasury": "Kurs des Finanzministeriums"
 },
 "el": {
 "app_name": "FIXXE",
@@ -888,7 +915,7 @@ const I18N = {
 "version_label": "Έκδοση %1$s",
 "copied": "Αντιγράφηκε",
 "source_cb": "Ισοτιμία κεντρικής τράπεζας",
-"cb_choose_title": "Κεντρική τράπεζα",
+"cb_choose_title": "Επιλέξτε κεντρική τράπεζα (χώρες: %1$d)",
 "cb_search_hint": "Χώρα ή τράπεζα",
 "cb_rate_on": "Ισοτιμία %1$s για %2$s",
 "cb_rate_old": "⚠ Ισοτιμία %1$s για %2$s — δεν ήταν δυνατή η λήψη νεότερης",
@@ -898,7 +925,10 @@ const I18N = {
 "offline_short": "Εκτός σύνδεσης",
 "cb_variant_mid": "μέση",
 "cb_variant_buying": "αγορά",
-"cb_info": "Επίσημη ισοτιμία: %1$s, ισχύει στις %2$s. Τα νομίσματα που δεν είναι στη λίστα της μετατρέπονται με την ισοτιμία αγοράς, και αυτό φαίνεται στη γραμμή."
+"cb_info": "Επίσημη ισοτιμία: %1$s, ισχύει στις %2$s. Τα νομίσματα που δεν είναι στη λίστα της μετατρέπονται με την ισοτιμία αγοράς, και αυτό φαίνεται στη γραμμή.",
+"cb_variant_tax": "φορολογική",
+"cb_variant_customs": "τελωνειακή",
+"cb_variant_treasury": "του Υπουργείου Οικονομικών"
 },
 "es": {
 "app_name": "FIXXE",
@@ -978,7 +1008,7 @@ const I18N = {
 "version_label": "Versión %1$s",
 "copied": "Copiado",
 "source_cb": "Tipo del banco central",
-"cb_choose_title": "Banco central",
+"cb_choose_title": "Elija un banco central (países: %1$d)",
 "cb_search_hint": "País o banco",
 "cb_rate_on": "Tipo %1$s del %2$s",
 "cb_rate_old": "⚠ Tipo %1$s del %2$s — no se pudo obtener uno más reciente",
@@ -988,7 +1018,10 @@ const I18N = {
 "offline_short": "Sin conexión",
 "cb_variant_mid": "medio",
 "cb_variant_buying": "compra",
-"cb_info": "Tipo oficial: %1$s, vigente el %2$s. Las monedas que no figuran en su lista se convierten al tipo de mercado, y así se indica en la fila."
+"cb_info": "Tipo oficial: %1$s, vigente el %2$s. Las monedas que no figuran en su lista se convierten al tipo de mercado, y así se indica en la fila.",
+"cb_variant_tax": "tipo fiscal",
+"cb_variant_customs": "tipo aduanero",
+"cb_variant_treasury": "tipo del Tesoro"
 },
 "et": {
 "app_name": "FIXXE",
@@ -1068,7 +1101,7 @@ const I18N = {
 "version_label": "Versioon %1$s",
 "copied": "Kopeeritud",
 "source_cb": "Keskpanga kurss",
-"cb_choose_title": "Keskpank",
+"cb_choose_title": "Vali keskpank (riike: %1$d)",
 "cb_search_hint": "Riik või pank",
 "cb_rate_on": "%1$s kurss %2$s",
 "cb_rate_old": "⚠ %1$s kurss %2$s — uuemat ei õnnestunud laadida",
@@ -1078,7 +1111,10 @@ const I18N = {
 "offline_short": "Võrguühenduseta",
 "cb_variant_mid": "keskmine",
 "cb_variant_buying": "ost",
-"cb_info": "Ametlik kurss: %1$s, kehtib %2$s. Valuutad, mida tema nimekirjas pole, arvutatakse turukursiga ja see on real näha."
+"cb_info": "Ametlik kurss: %1$s, kehtib %2$s. Valuutad, mida tema nimekirjas pole, arvutatakse turukursiga ja see on real näha.",
+"cb_variant_tax": "maksukurss",
+"cb_variant_customs": "tollikurss",
+"cb_variant_treasury": "rahandusministeeriumi kurss"
 },
 "fa": {
 "app_name": "FIXXE",
@@ -1158,7 +1194,7 @@ const I18N = {
 "version_label": "نسخه %1$s",
 "copied": "کپی شد",
 "source_cb": "نرخ بانک مرکزی",
-"cb_choose_title": "بانک مرکزی",
+"cb_choose_title": "یک بانک مرکزی انتخاب کنید (کشورها: %1$d)",
 "cb_search_hint": "کشور یا بانک",
 "cb_rate_on": "نرخ %1$s برای %2$s",
 "cb_rate_old": "⚠ نرخ %1$s برای %2$s — نرخ جدیدتری دریافت نشد",
@@ -1168,7 +1204,10 @@ const I18N = {
 "offline_short": "آفلاین",
 "cb_variant_mid": "میانگین",
 "cb_variant_buying": "خرید",
-"cb_info": "نرخ رسمی: %1$s، معتبر در %2$s. ارزهایی که در فهرست آن نیستند با نرخ بازار محاسبه می‌شوند و این در همان ردیف مشخص است."
+"cb_info": "نرخ رسمی: %1$s، معتبر در %2$s. ارزهایی که در فهرست آن نیستند با نرخ بازار محاسبه می‌شوند و این در همان ردیف مشخص است.",
+"cb_variant_tax": "نرخ مالیاتی",
+"cb_variant_customs": "نرخ گمرکی",
+"cb_variant_treasury": "نرخ خزانه‌داری"
 },
 "fi": {
 "app_name": "FIXXE",
@@ -1248,7 +1287,7 @@ const I18N = {
 "version_label": "Versio %1$s",
 "copied": "Kopioitu",
 "source_cb": "Keskuspankin kurssi",
-"cb_choose_title": "Keskuspankki",
+"cb_choose_title": "Valitse keskuspankki (maita: %1$d)",
 "cb_search_hint": "Maa tai pankki",
 "cb_rate_on": "%1$s-kurssi %2$s",
 "cb_rate_old": "⚠ %1$s-kurssi %2$s — uudempaa ei saatu ladattua",
@@ -1258,7 +1297,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "keski",
 "cb_variant_buying": "osto",
-"cb_info": "Virallinen kurssi: %1$s, voimassa %2$s. Valuutat, joita ei ole sen listalla, lasketaan markkinakurssilla, ja se näkyy rivillä."
+"cb_info": "Virallinen kurssi: %1$s, voimassa %2$s. Valuutat, joita ei ole sen listalla, lasketaan markkinakurssilla, ja se näkyy rivillä.",
+"cb_variant_tax": "verokurssi",
+"cb_variant_customs": "tullikurssi",
+"cb_variant_treasury": "valtiovarainministeriön kurssi"
 },
 "fr": {
 "app_name": "FIXXE",
@@ -1338,7 +1380,7 @@ const I18N = {
 "version_label": "Version %1$s",
 "copied": "Copié",
 "source_cb": "Cours de la banque centrale",
-"cb_choose_title": "Banque centrale",
+"cb_choose_title": "Choisissez une banque centrale (pays : %1$d)",
 "cb_search_hint": "Pays ou banque",
 "cb_rate_on": "Cours %1$s du %2$s",
 "cb_rate_old": "⚠ Cours %1$s du %2$s — impossible d'obtenir un cours plus récent",
@@ -1348,7 +1390,10 @@ const I18N = {
 "offline_short": "Hors ligne",
 "cb_variant_mid": "moyen",
 "cb_variant_buying": "achat",
-"cb_info": "Cours officiel : %1$s, en vigueur le %2$s. Les devises absentes de sa liste sont converties au cours du marché, ce qui est indiqué sur la ligne."
+"cb_info": "Cours officiel : %1$s, en vigueur le %2$s. Les devises absentes de sa liste sont converties au cours du marché, ce qui est indiqué sur la ligne.",
+"cb_variant_tax": "cours fiscal",
+"cb_variant_customs": "cours douanier",
+"cb_variant_treasury": "cours du Trésor"
 },
 "hi": {
 "app_name": "FIXXE",
@@ -1428,7 +1473,7 @@ const I18N = {
 "version_label": "संस्करण %1$s",
 "copied": "कॉपी हो गया",
 "source_cb": "केंद्रीय बैंक दर",
-"cb_choose_title": "केंद्रीय बैंक",
+"cb_choose_title": "केंद्रीय बैंक चुनें (देश: %1$d)",
 "cb_search_hint": "देश या बैंक",
 "cb_rate_on": "%2$s के लिए %1$s दर",
 "cb_rate_old": "⚠ %2$s के लिए %1$s दर — नई दर लोड नहीं हो सकी",
@@ -1438,7 +1483,10 @@ const I18N = {
 "offline_short": "ऑफ़लाइन",
 "cb_variant_mid": "मध्य",
 "cb_variant_buying": "ख़रीद",
-"cb_info": "आधिकारिक दर: %1$s, %2$s को लागू। जो मुद्राएँ इसकी सूची में नहीं हैं, उन्हें बाज़ार दर से बदला जाता है, और यह पंक्ति में दिखता है।"
+"cb_info": "आधिकारिक दर: %1$s, %2$s को लागू। जो मुद्राएँ इसकी सूची में नहीं हैं, उन्हें बाज़ार दर से बदला जाता है, और यह पंक्ति में दिखता है।",
+"cb_variant_tax": "कर दर",
+"cb_variant_customs": "सीमा शुल्क दर",
+"cb_variant_treasury": "ट्रेज़री दर"
 },
 "hr": {
 "app_name": "FIXXE",
@@ -1518,7 +1566,7 @@ const I18N = {
 "version_label": "Verzija %1$s",
 "copied": "Kopirano",
 "source_cb": "Tečaj središnje banke",
-"cb_choose_title": "Središnja banka",
+"cb_choose_title": "Odaberite središnju banku (država: %1$d)",
 "cb_search_hint": "Država ili banka",
 "cb_rate_on": "Tečaj %1$s za %2$s",
 "cb_rate_old": "⚠ Tečaj %1$s za %2$s — noviji nije moguće učitati",
@@ -1528,7 +1576,10 @@ const I18N = {
 "offline_short": "Izvan mreže",
 "cb_variant_mid": "srednji",
 "cb_variant_buying": "kupovni",
-"cb_info": "Službeni tečaj: %1$s, vrijedi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom tečaju, što je označeno u retku."
+"cb_info": "Službeni tečaj: %1$s, vrijedi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom tečaju, što je označeno u retku.",
+"cb_variant_tax": "porezni",
+"cb_variant_customs": "carinski",
+"cb_variant_treasury": "trezorski"
 },
 "hu": {
 "app_name": "FIXXE",
@@ -1608,7 +1659,7 @@ const I18N = {
 "version_label": "Verzió: %1$s",
 "copied": "Másolva",
 "source_cb": "Jegybanki árfolyam",
-"cb_choose_title": "Jegybank",
+"cb_choose_title": "Válasszon jegybankot (országok: %1$d)",
 "cb_search_hint": "Ország vagy bank",
 "cb_rate_on": "%1$s árfolyam, %2$s",
 "cb_rate_old": "⚠ %1$s árfolyam, %2$s — frissebbet nem sikerült betölteni",
@@ -1618,7 +1669,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "közép",
 "cb_variant_buying": "vételi",
-"cb_info": "Hivatalos árfolyam: %1$s, érvényes: %2$s. A listáján nem szereplő devizákat piaci árfolyamon számoljuk, ez a sorban látszik."
+"cb_info": "Hivatalos árfolyam: %1$s, érvényes: %2$s. A listáján nem szereplő devizákat piaci árfolyamon számoljuk, ez a sorban látszik.",
+"cb_variant_tax": "adóárfolyam",
+"cb_variant_customs": "vámárfolyam",
+"cb_variant_treasury": "pénzügyminisztériumi"
 },
 "it": {
 "app_name": "FIXXE",
@@ -1698,7 +1752,7 @@ const I18N = {
 "version_label": "Versione %1$s",
 "copied": "Copiato",
 "source_cb": "Cambio della banca centrale",
-"cb_choose_title": "Banca centrale",
+"cb_choose_title": "Scegli una banca centrale (paesi: %1$d)",
 "cb_search_hint": "Paese o banca",
 "cb_rate_on": "Cambio %1$s del %2$s",
 "cb_rate_old": "⚠ Cambio %1$s del %2$s — impossibile caricarne uno più recente",
@@ -1708,7 +1762,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "medio",
 "cb_variant_buying": "acquisto",
-"cb_info": "Cambio ufficiale: %1$s, in vigore il %2$s. Le valute assenti dal suo listino sono convertite al cambio di mercato, come indicato nella riga."
+"cb_info": "Cambio ufficiale: %1$s, in vigore il %2$s. Le valute assenti dal suo listino sono convertite al cambio di mercato, come indicato nella riga.",
+"cb_variant_tax": "cambio fiscale",
+"cb_variant_customs": "cambio doganale",
+"cb_variant_treasury": "cambio del Tesoro"
 },
 "ja": {
 "app_name": "FIXXE",
@@ -1788,7 +1845,7 @@ const I18N = {
 "version_label": "バージョン %1$s",
 "copied": "コピーしました",
 "source_cb": "中央銀行レート",
-"cb_choose_title": "中央銀行",
+"cb_choose_title": "中央銀行を選択（国数：%1$d）",
 "cb_search_hint": "国または銀行",
 "cb_rate_on": "%1$sレート（%2$s）",
 "cb_rate_old": "⚠ %1$sレート（%2$s）— 新しいレートを取得できませんでした",
@@ -1798,7 +1855,10 @@ const I18N = {
 "offline_short": "オフライン",
 "cb_variant_mid": "仲値",
 "cb_variant_buying": "買値",
-"cb_info": "公式レート: %1$s、%2$s適用。一覧にない通貨は市場レートで換算され、その旨が行に表示されます。"
+"cb_info": "公式レート: %1$s、%2$s適用。一覧にない通貨は市場レートで換算され、その旨が行に表示されます。",
+"cb_variant_tax": "税務レート",
+"cb_variant_customs": "税関レート",
+"cb_variant_treasury": "財務省レート"
 },
 "ka": {
 "app_name": "FIXXE",
@@ -1878,7 +1938,7 @@ const I18N = {
 "version_label": "ვერსია %1$s",
 "copied": "დაკოპირდა",
 "source_cb": "ცენტრალური ბანკის კურსი",
-"cb_choose_title": "ცენტრალური ბანკი",
+"cb_choose_title": "აირჩიეთ ცენტრალური ბანკი (ქვეყნები: %1$d)",
 "cb_search_hint": "ქვეყანა ან ბანკი",
 "cb_rate_on": "%1$s-ის კურსი, %2$s",
 "cb_rate_old": "⚠ %1$s-ის კურსი, %2$s — უფრო ახალი ვერ ჩაიტვირთა",
@@ -1888,7 +1948,10 @@ const I18N = {
 "offline_short": "ოფლაინ",
 "cb_variant_mid": "საშუალო",
 "cb_variant_buying": "ყიდვა",
-"cb_info": "ოფიციალური კურსი: %1$s, მოქმედებს %2$s. ვალუტები, რომლებიც მის სიაში არ არის, საბაზრო კურსით გადაითვლება და ეს ხაზში ჩანს."
+"cb_info": "ოფიციალური კურსი: %1$s, მოქმედებს %2$s. ვალუტები, რომლებიც მის სიაში არ არის, საბაზრო კურსით გადაითვლება და ეს ხაზში ჩანს.",
+"cb_variant_tax": "საგადასახადო",
+"cb_variant_customs": "საბაჟო",
+"cb_variant_treasury": "ხაზინის"
 },
 "ko": {
 "app_name": "FIXXE",
@@ -1968,7 +2031,7 @@ const I18N = {
 "version_label": "버전 %1$s",
 "copied": "복사됨",
 "source_cb": "중앙은행 환율",
-"cb_choose_title": "중앙은행",
+"cb_choose_title": "중앙은행 선택(국가: %1$d)",
 "cb_search_hint": "국가 또는 은행",
 "cb_rate_on": "%1$s 환율(%2$s)",
 "cb_rate_old": "⚠ %1$s 환율(%2$s) — 최신 환율을 불러오지 못했습니다",
@@ -1978,7 +2041,10 @@ const I18N = {
 "offline_short": "오프라인",
 "cb_variant_mid": "중간",
 "cb_variant_buying": "매입",
-"cb_info": "공식 환율: %1$s, %2$s 적용. 목록에 없는 통화는 시장 환율로 환산되며 해당 줄에 표시됩니다."
+"cb_info": "공식 환율: %1$s, %2$s 적용. 목록에 없는 통화는 시장 환율로 환산되며 해당 줄에 표시됩니다.",
+"cb_variant_tax": "세무 환율",
+"cb_variant_customs": "관세 환율",
+"cb_variant_treasury": "재무부 환율"
 },
 "lt": {
 "app_name": "FIXXE",
@@ -2058,7 +2124,7 @@ const I18N = {
 "version_label": "Versija %1$s",
 "copied": "Nukopijuota",
 "source_cb": "Centrinio banko kursas",
-"cb_choose_title": "Centrinis bankas",
+"cb_choose_title": "Pasirinkite centrinį banką (šalių: %1$d)",
 "cb_search_hint": "Šalis arba bankas",
 "cb_rate_on": "%1$s kursas %2$s",
 "cb_rate_old": "⚠ %1$s kursas %2$s — naujesnio gauti nepavyko",
@@ -2068,7 +2134,10 @@ const I18N = {
 "offline_short": "Neprisijungus",
 "cb_variant_mid": "vidutinis",
 "cb_variant_buying": "pirkimo",
-"cb_info": "Oficialus kursas: %1$s, galioja %2$s. Valiutos, kurių nėra jo sąraše, perskaičiuojamos rinkos kursu, ir tai matyti eilutėje."
+"cb_info": "Oficialus kursas: %1$s, galioja %2$s. Valiutos, kurių nėra jo sąraše, perskaičiuojamos rinkos kursu, ir tai matyti eilutėje.",
+"cb_variant_tax": "mokesčių",
+"cb_variant_customs": "muitinės",
+"cb_variant_treasury": "iždo"
 },
 "lv": {
 "app_name": "FIXXE",
@@ -2148,7 +2217,7 @@ const I18N = {
 "version_label": "Versija %1$s",
 "copied": "Nokopēts",
 "source_cb": "Centrālās bankas kurss",
-"cb_choose_title": "Centrālā banka",
+"cb_choose_title": "Izvēlieties centrālo banku (valstis: %1$d)",
 "cb_search_hint": "Valsts vai banka",
 "cb_rate_on": "%1$s kurss %2$s",
 "cb_rate_old": "⚠ %1$s kurss %2$s — jaunāku neizdevās ielādēt",
@@ -2158,7 +2227,10 @@ const I18N = {
 "offline_short": "Bezsaistē",
 "cb_variant_mid": "vidējais",
 "cb_variant_buying": "pirkšanas",
-"cb_info": "Oficiālais kurss: %1$s, spēkā %2$s. Valūtas, kuru nav tās sarakstā, pārrēķina pēc tirgus kursa, un tas redzams rindā."
+"cb_info": "Oficiālais kurss: %1$s, spēkā %2$s. Valūtas, kuru nav tās sarakstā, pārrēķina pēc tirgus kursa, un tas redzams rindā.",
+"cb_variant_tax": "nodokļu",
+"cb_variant_customs": "muitas",
+"cb_variant_treasury": "valsts kases"
 },
 "mk": {
 "app_name": "FIXXE",
@@ -2238,7 +2310,7 @@ const I18N = {
 "version_label": "Верзија %1$s",
 "copied": "Копирано",
 "source_cb": "Курс на централната банка",
-"cb_choose_title": "Централна банка",
+"cb_choose_title": "Изберете централна банка (држави: %1$d)",
 "cb_search_hint": "Држава или банка",
 "cb_rate_on": "Курс на %1$s за %2$s",
 "cb_rate_old": "⚠ Курс на %1$s за %2$s — понов не може да се вчита",
@@ -2248,7 +2320,10 @@ const I18N = {
 "offline_short": "Офлајн",
 "cb_variant_mid": "среден",
 "cb_variant_buying": "куповен",
-"cb_info": "Официјален курс: %1$s, важи на %2$s. Валутите што ги нема на неговата листа се пресметуваат по пазарен курс и тоа се гледа во редот."
+"cb_info": "Официјален курс: %1$s, важи на %2$s. Валутите што ги нема на неговата листа се пресметуваат по пазарен курс и тоа се гледа во редот.",
+"cb_variant_tax": "даночен",
+"cb_variant_customs": "царински",
+"cb_variant_treasury": "на Министерството за финансии"
 },
 "nb": {
 "app_name": "FIXXE",
@@ -2328,7 +2403,7 @@ const I18N = {
 "version_label": "Versjon %1$s",
 "copied": "Kopiert",
 "source_cb": "Sentralbankkurs",
-"cb_choose_title": "Sentralbank",
+"cb_choose_title": "Velg en sentralbank (land: %1$d)",
 "cb_search_hint": "Land eller bank",
 "cb_rate_on": "%1$s-kurs for %2$s",
 "cb_rate_old": "⚠ %1$s-kurs for %2$s — en nyere kunne ikke hentes",
@@ -2338,7 +2413,10 @@ const I18N = {
 "offline_short": "Frakoblet",
 "cb_variant_mid": "middel",
 "cb_variant_buying": "kjøp",
-"cb_info": "Offisiell kurs: %1$s, gjeldende %2$s. Valutaer som ikke er på listen, regnes om til markedskurs, og det står på linjen."
+"cb_info": "Offisiell kurs: %1$s, gjeldende %2$s. Valutaer som ikke er på listen, regnes om til markedskurs, og det står på linjen.",
+"cb_variant_tax": "skattekurs",
+"cb_variant_customs": "tollkurs",
+"cb_variant_treasury": "finansdepartementets kurs"
 },
 "nl": {
 "app_name": "FIXXE",
@@ -2418,7 +2496,7 @@ const I18N = {
 "version_label": "Versie %1$s",
 "copied": "Gekopieerd",
 "source_cb": "Centralebankkoers",
-"cb_choose_title": "Centrale bank",
+"cb_choose_title": "Kies een centrale bank (landen: %1$d)",
 "cb_search_hint": "Land of bank",
 "cb_rate_on": "%1$s-koers voor %2$s",
 "cb_rate_old": "⚠ %1$s-koers voor %2$s — een nieuwere kon niet worden geladen",
@@ -2428,7 +2506,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "middenkoers",
 "cb_variant_buying": "aankoop",
-"cb_info": "Officiële koers: %1$s, geldig op %2$s. Valuta die niet op de lijst staan, worden tegen de marktkoers omgerekend; dat staat in de regel."
+"cb_info": "Officiële koers: %1$s, geldig op %2$s. Valuta die niet op de lijst staan, worden tegen de marktkoers omgerekend; dat staat in de regel.",
+"cb_variant_tax": "belastingkoers",
+"cb_variant_customs": "douanekoers",
+"cb_variant_treasury": "koers van het ministerie van Financiën"
 },
 "pl": {
 "app_name": "FIXXE",
@@ -2508,7 +2589,7 @@ const I18N = {
 "version_label": "Wersja %1$s",
 "copied": "Skopiowano",
 "source_cb": "Kurs banku centralnego",
-"cb_choose_title": "Bank centralny",
+"cb_choose_title": "Wybierz bank centralny (krajów: %1$d)",
 "cb_search_hint": "Kraj lub bank",
 "cb_rate_on": "Kurs %1$s na %2$s",
 "cb_rate_old": "⚠ Kurs %1$s na %2$s — nie udało się pobrać nowszego",
@@ -2518,7 +2599,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "średni",
 "cb_variant_buying": "kupna",
-"cb_info": "Kurs oficjalny: %1$s, obowiązuje %2$s. Waluty spoza jego tabeli są przeliczane po kursie rynkowym, co widać w wierszu."
+"cb_info": "Kurs oficjalny: %1$s, obowiązuje %2$s. Waluty spoza jego tabeli są przeliczane po kursie rynkowym, co widać w wierszu.",
+"cb_variant_tax": "kurs podatkowy",
+"cb_variant_customs": "kurs celny",
+"cb_variant_treasury": "kurs Departamentu Skarbu"
 },
 "pt": {
 "app_name": "FIXXE",
@@ -2598,7 +2682,7 @@ const I18N = {
 "version_label": "Versão %1$s",
 "copied": "Copiado",
 "source_cb": "Câmbio do banco central",
-"cb_choose_title": "Banco central",
+"cb_choose_title": "Escolha um banco central (países: %1$d)",
 "cb_search_hint": "País ou banco",
 "cb_rate_on": "Câmbio %1$s de %2$s",
 "cb_rate_old": "⚠ Câmbio %1$s de %2$s — não foi possível obter um mais recente",
@@ -2608,7 +2692,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "médio",
 "cb_variant_buying": "compra",
-"cb_info": "Câmbio oficial: %1$s, em vigor em %2$s. As moedas que não constam da sua lista são convertidas ao câmbio de mercado, e isso aparece na linha."
+"cb_info": "Câmbio oficial: %1$s, em vigor em %2$s. As moedas que não constam da sua lista são convertidas ao câmbio de mercado, e isso aparece na linha.",
+"cb_variant_tax": "câmbio fiscal",
+"cb_variant_customs": "câmbio aduaneiro",
+"cb_variant_treasury": "câmbio do Tesouro"
 },
 "ro": {
 "app_name": "FIXXE",
@@ -2688,7 +2775,7 @@ const I18N = {
 "version_label": "Versiunea %1$s",
 "copied": "Copiat",
 "source_cb": "Curs banca centrală",
-"cb_choose_title": "Banca centrală",
+"cb_choose_title": "Alegeți o bancă centrală (țări: %1$d)",
 "cb_search_hint": "Țară sau bancă",
 "cb_rate_on": "Curs %1$s pentru %2$s",
 "cb_rate_old": "⚠ Curs %1$s pentru %2$s — nu s-a putut încărca unul mai nou",
@@ -2698,7 +2785,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "mediu",
 "cb_variant_buying": "cumpărare",
-"cb_info": "Curs oficial: %1$s, valabil pe %2$s. Valutele care nu sunt în lista sa se convertesc la cursul pieței, iar asta se vede pe rând."
+"cb_info": "Curs oficial: %1$s, valabil pe %2$s. Valutele care nu sunt în lista sa se convertesc la cursul pieței, iar asta se vede pe rând.",
+"cb_variant_tax": "fiscal",
+"cb_variant_customs": "vamal",
+"cb_variant_treasury": "al Trezoreriei"
 },
 "ru": {
 "app_name": "FIXXE",
@@ -2778,7 +2868,7 @@ const I18N = {
 "version_label": "Версия %1$s",
 "copied": "Скопировано",
 "source_cb": "Курс центробанка",
-"cb_choose_title": "Центробанк",
+"cb_choose_title": "Выберите центробанк (стран: %1$d)",
 "cb_search_hint": "Страна или банк",
 "cb_rate_on": "Курс %1$s на %2$s",
 "cb_rate_old": "⚠ Курс %1$s на %2$s — более свежий получить не удалось",
@@ -2788,7 +2878,10 @@ const I18N = {
 "offline_short": "Офлайн",
 "cb_variant_mid": "средний",
 "cb_variant_buying": "покупка",
-"cb_info": "Официальный курс: %1$s, действует на %2$s. Валюты, которых нет в его курсе, пересчитываются по рыночному курсу, и это видно в строке."
+"cb_info": "Официальный курс: %1$s, действует на %2$s. Валюты, которых нет в его курсе, пересчитываются по рыночному курсу, и это видно в строке.",
+"cb_variant_tax": "налоговый",
+"cb_variant_customs": "таможенный",
+"cb_variant_treasury": "казначейский"
 },
 "sk": {
 "app_name": "FIXXE",
@@ -2868,7 +2961,7 @@ const I18N = {
 "version_label": "Verzia %1$s",
 "copied": "Skopírované",
 "source_cb": "Kurz centrálnej banky",
-"cb_choose_title": "Centrálna banka",
+"cb_choose_title": "Vyberte centrálnu banku (krajín: %1$d)",
 "cb_search_hint": "Krajina alebo banka",
 "cb_rate_on": "Kurz %1$s k %2$s",
 "cb_rate_old": "⚠ Kurz %1$s k %2$s — novší sa nepodarilo načítať",
@@ -2878,7 +2971,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "stredný",
 "cb_variant_buying": "nákup",
-"cb_info": "Oficiálny kurz: %1$s, platný k %2$s. Meny, ktoré nie sú v jeho kurzovom lístku, sa prepočítavajú trhovým kurzom, čo je v riadku vyznačené."
+"cb_info": "Oficiálny kurz: %1$s, platný k %2$s. Meny, ktoré nie sú v jeho kurzovom lístku, sa prepočítavajú trhovým kurzom, čo je v riadku vyznačené.",
+"cb_variant_tax": "daňový",
+"cb_variant_customs": "colný",
+"cb_variant_treasury": "kurz ministerstva financií"
 },
 "sl": {
 "app_name": "FIXXE",
@@ -2958,7 +3054,7 @@ const I18N = {
 "version_label": "Različica %1$s",
 "copied": "Kopirano",
 "source_cb": "Tečaj centralne banke",
-"cb_choose_title": "Centralna banka",
+"cb_choose_title": "Izberite centralno banko (držav: %1$d)",
 "cb_search_hint": "Država ali banka",
 "cb_rate_on": "Tečaj %1$s za %2$s",
 "cb_rate_old": "⚠ Tečaj %1$s za %2$s — novejšega ni bilo mogoče naložiti",
@@ -2968,7 +3064,10 @@ const I18N = {
 "offline_short": "Brez povezave",
 "cb_variant_mid": "srednji",
 "cb_variant_buying": "nakupni",
-"cb_info": "Uradni tečaj: %1$s, velja na dan %2$s. Valute, ki jih ni na njegovi tečajnici, se preračunajo po tržnem tečaju, kar je označeno v vrstici."
+"cb_info": "Uradni tečaj: %1$s, velja na dan %2$s. Valute, ki jih ni na njegovi tečajnici, se preračunajo po tržnem tečaju, kar je označeno v vrstici.",
+"cb_variant_tax": "davčni",
+"cb_variant_customs": "carinski",
+"cb_variant_treasury": "zakladniški"
 },
 "sq": {
 "app_name": "FIXXE",
@@ -3048,7 +3147,7 @@ const I18N = {
 "version_label": "Versioni %1$s",
 "copied": "U kopjua",
 "source_cb": "Kursi i bankës qendrore",
-"cb_choose_title": "Banka qendrore",
+"cb_choose_title": "Zgjidhni një bankë qendrore (shtete: %1$d)",
 "cb_search_hint": "Shteti ose banka",
 "cb_rate_on": "Kursi %1$s për %2$s",
 "cb_rate_old": "⚠ Kursi %1$s për %2$s — nuk u arrit të merret një më i ri",
@@ -3058,7 +3157,10 @@ const I18N = {
 "offline_short": "Jashtë linje",
 "cb_variant_mid": "mesatar",
 "cb_variant_buying": "blerje",
-"cb_info": "Kursi zyrtar: %1$s, në fuqi më %2$s. Monedhat që nuk janë në listën e saj konvertohen me kursin e tregut, dhe kjo shihet në rresht."
+"cb_info": "Kursi zyrtar: %1$s, në fuqi më %2$s. Monedhat që nuk janë në listën e saj konvertohen me kursin e tregut, dhe kjo shihet në rresht.",
+"cb_variant_tax": "kurs tatimor",
+"cb_variant_customs": "kurs doganor",
+"cb_variant_treasury": "kurs i Thesarit"
 },
 "sr": {
 "app_name": "FIXXE",
@@ -3138,7 +3240,7 @@ const I18N = {
 "version_label": "Верзија %1$s",
 "copied": "Копирано",
 "source_cb": "Курс централне банке",
-"cb_choose_title": "Централна банка",
+"cb_choose_title": "Изаберите централну банку (земаља: %1$d)",
 "cb_search_hint": "Држава или банка",
 "cb_rate_on": "Курс %1$s за %2$s",
 "cb_rate_old": "⚠ Курс %1$s за %2$s — новији није могуће учитати",
@@ -3148,7 +3250,10 @@ const I18N = {
 "offline_short": "Ван мреже",
 "cb_variant_mid": "средњи",
 "cb_variant_buying": "куповни",
-"cb_info": "Званични курс: %1$s, важи на дан %2$s. Валуте којих нема на његовој листи прерачунавају се по тржишном курсу, што је назначено у реду."
+"cb_info": "Званични курс: %1$s, важи на дан %2$s. Валуте којих нема на његовој листи прерачунавају се по тржишном курсу, што је назначено у реду.",
+"cb_variant_tax": "порески",
+"cb_variant_customs": "царински",
+"cb_variant_treasury": "трезорски"
 },
 "sv": {
 "app_name": "FIXXE",
@@ -3228,7 +3333,7 @@ const I18N = {
 "version_label": "Version %1$s",
 "copied": "Kopierat",
 "source_cb": "Centralbankskurs",
-"cb_choose_title": "Centralbank",
+"cb_choose_title": "Välj en centralbank (länder: %1$d)",
 "cb_search_hint": "Land eller bank",
 "cb_rate_on": "%1$s-kurs för %2$s",
 "cb_rate_old": "⚠ %1$s-kurs för %2$s — en nyare kunde inte hämtas",
@@ -3238,7 +3343,10 @@ const I18N = {
 "offline_short": "Offline",
 "cb_variant_mid": "mitt",
 "cb_variant_buying": "köp",
-"cb_info": "Officiell kurs: %1$s, gäller %2$s. Valutor som inte finns på listan räknas om till marknadskurs, och det syns på raden."
+"cb_info": "Officiell kurs: %1$s, gäller %2$s. Valutor som inte finns på listan räknas om till marknadskurs, och det syns på raden.",
+"cb_variant_tax": "skattekurs",
+"cb_variant_customs": "tullkurs",
+"cb_variant_treasury": "finansdepartementets kurs"
 },
 "th": {
 "app_name": "FIXXE",
@@ -3318,7 +3426,7 @@ const I18N = {
 "version_label": "เวอร์ชัน %1$s",
 "copied": "คัดลอกแล้ว",
 "source_cb": "อัตราธนาคารกลาง",
-"cb_choose_title": "ธนาคารกลาง",
+"cb_choose_title": "เลือกธนาคารกลาง (ประเทศ: %1$d)",
 "cb_search_hint": "ประเทศหรือธนาคาร",
 "cb_rate_on": "อัตรา %1$s วันที่ %2$s",
 "cb_rate_old": "⚠ อัตรา %1$s วันที่ %2$s — โหลดอัตราที่ใหม่กว่าไม่ได้",
@@ -3328,7 +3436,10 @@ const I18N = {
 "offline_short": "ออฟไลน์",
 "cb_variant_mid": "กลาง",
 "cb_variant_buying": "ซื้อ",
-"cb_info": "อัตราทางการ: %1$s มีผลวันที่ %2$s สกุลเงินที่ไม่มีในรายการจะคำนวณด้วยอัตราตลาด และระบุไว้ในแถว"
+"cb_info": "อัตราทางการ: %1$s มีผลวันที่ %2$s สกุลเงินที่ไม่มีในรายการจะคำนวณด้วยอัตราตลาด และระบุไว้ในแถว",
+"cb_variant_tax": "อัตราภาษี",
+"cb_variant_customs": "อัตราศุลกากร",
+"cb_variant_treasury": "อัตรากระทรวงการคลัง"
 },
 "tr": {
 "app_name": "FIXXE",
@@ -3408,7 +3519,7 @@ const I18N = {
 "version_label": "Sürüm %1$s",
 "copied": "Kopyalandı",
 "source_cb": "Merkez bankası kuru",
-"cb_choose_title": "Merkez bankası",
+"cb_choose_title": "Merkez bankası seçin (ülke: %1$d)",
 "cb_search_hint": "Ülke veya banka",
 "cb_rate_on": "%1$s kuru, %2$s",
 "cb_rate_old": "⚠ %1$s kuru, %2$s — daha yenisi alınamadı",
@@ -3418,7 +3529,10 @@ const I18N = {
 "offline_short": "Çevrimdışı",
 "cb_variant_mid": "ortalama",
 "cb_variant_buying": "alış",
-"cb_info": "Resmî kur: %1$s, %2$s tarihinde geçerli. Listesinde olmayan para birimleri piyasa kuruyla çevrilir ve bu satırda belirtilir."
+"cb_info": "Resmî kur: %1$s, %2$s tarihinde geçerli. Listesinde olmayan para birimleri piyasa kuruyla çevrilir ve bu satırda belirtilir.",
+"cb_variant_tax": "vergi kuru",
+"cb_variant_customs": "gümrük kuru",
+"cb_variant_treasury": "Hazine kuru"
 },
 "vi": {
 "app_name": "FIXXE",
@@ -3498,7 +3612,7 @@ const I18N = {
 "version_label": "Phiên bản %1$s",
 "copied": "Đã sao chép",
 "source_cb": "Tỷ giá ngân hàng trung ương",
-"cb_choose_title": "Ngân hàng trung ương",
+"cb_choose_title": "Chọn ngân hàng trung ương (quốc gia: %1$d)",
 "cb_search_hint": "Quốc gia hoặc ngân hàng",
 "cb_rate_on": "Tỷ giá %1$s ngày %2$s",
 "cb_rate_old": "⚠ Tỷ giá %1$s ngày %2$s — không tải được tỷ giá mới hơn",
@@ -3508,7 +3622,10 @@ const I18N = {
 "offline_short": "Ngoại tuyến",
 "cb_variant_mid": "trung bình",
 "cb_variant_buying": "mua",
-"cb_info": "Tỷ giá chính thức: %1$s, áp dụng ngày %2$s. Các đồng tiền không có trong bảng được quy đổi theo tỷ giá thị trường, và điều này được ghi ở dòng đó."
+"cb_info": "Tỷ giá chính thức: %1$s, áp dụng ngày %2$s. Các đồng tiền không có trong bảng được quy đổi theo tỷ giá thị trường, và điều này được ghi ở dòng đó.",
+"cb_variant_tax": "tỷ giá thuế",
+"cb_variant_customs": "tỷ giá hải quan",
+"cb_variant_treasury": "tỷ giá Bộ Tài chính"
 },
 "zh": {
 "app_name": "FIXXE",
@@ -3588,7 +3705,7 @@ const I18N = {
 "version_label": "版本 %1$s",
 "copied": "已复制",
 "source_cb": "央行汇率",
-"cb_choose_title": "中央银行",
+"cb_choose_title": "选择中央银行（国家：%1$d）",
 "cb_search_hint": "国家或银行",
 "cb_rate_on": "%1$s汇率（%2$s）",
 "cb_rate_old": "⚠ %1$s汇率（%2$s）— 无法获取更新的汇率",
@@ -3598,6 +3715,9 @@ const I18N = {
 "offline_short": "离线",
 "cb_variant_mid": "中间价",
 "cb_variant_buying": "买入价",
-"cb_info": "官方汇率：%1$s，%2$s适用。牌价中没有的货币按市场汇率换算，并在该行注明。"
+"cb_info": "官方汇率：%1$s，%2$s适用。牌价中没有的货币按市场汇率换算，并在该行注明。",
+"cb_variant_tax": "税务汇率",
+"cb_variant_customs": "海关汇率",
+"cb_variant_treasury": "财政部汇率"
 }
 };

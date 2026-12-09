@@ -78,7 +78,7 @@
     <string name="version_label">संस्करण %1$s</string>
     <string name="copied">कॉपी हो गया</string>
     <string name="source_cb">केंद्रीय बैंक दर</string>
-    <string name="cb_choose_title">केंद्रीय बैंक</string>
+    <string name="cb_choose_title">केंद्रीय बैंक चुनें (देश: %1$d)</string>
     <string name="cb_search_hint">देश या बैंक</string>
     <string name="cb_rate_on">%2$s के लिए %1$s दर</string>
     <string name="cb_rate_old">⚠ %2$s के लिए %1$s दर — नई दर लोड नहीं हो सकी</string>
@@ -89,4 +89,7 @@
     <string name="cb_variant_mid">मध्य</string>
     <string name="cb_variant_buying">ख़रीद</string>
     <string name="cb_info">आधिकारिक दर: %1$s, %2$s को लागू। जो मुद्राएँ इसकी सूची में नहीं हैं, उन्हें बाज़ार दर से बदला जाता है, और यह पंक्ति में दिखता है।</string>
+    <string name="cb_variant_tax">कर दर</string>
+    <string name="cb_variant_customs">सीमा शुल्क दर</string>
+    <string name="cb_variant_treasury">ट्रेज़री दर</string>
 </resources>
