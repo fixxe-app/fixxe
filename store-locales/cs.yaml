@@ -68,7 +68,7 @@ description: 'FIXXE je rychlý a přehledný převodník měn s aktuálními st�
   Jeden ze záložních zdrojů kurzů: Rates By Exchange Rate API.
 
   '
-whats_new: "Oficiální kurzy nyní pro 100+ zemí: přibyly Jižní Korea, SAE, Saúdská Arábie, Katar, Uruguay, Peru, Alžírsko, Mongolsko a další. Vyhledávání najde zemi i podle hlavního města, velkých měst nebo běžného názvu — Londýn, Dubaj, Soul."
+whats_new: "Widgety na plochu a zamčenou obrazovku (iOS 17 a novější): vaše měny v aktuálním kurzu, se zdrojem a časem. Měny a částku vyberete přímo ve widgetu; kurzy se na pozadí obnovují každé 4 hodiny. Argentina: kromě oficiálního kurzu i neoficiální „modrý“ dolar — střední, když kupujete pesa a když prodáváte pesa."
 landing:
   credit_prefix: "Jeden ze záložních zdrojů kurzů:"
   page_title: FIXXE — převodník měn

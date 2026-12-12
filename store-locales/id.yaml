@@ -68,7 +68,7 @@ description: 'FIXXE adalah konverter mata uang yang cepat dan rapi dengan kurs t
   Salah satu sumber kurs cadangan: Rates By Exchange Rate API.
 
   '
-whats_new: "Kurs resmi kini mencakup 100+ negara: ditambahkan Korea Selatan, UEA, Arab Saudi, Qatar, Uruguay, Peru, Aljazair, Mongolia, dan lainnya. Pencarian menemukan negara lewat ibu kota, kota besar, atau nama umumnya — London, Dubai, Seoul."
+whats_new: "Widget untuk Layar Utama dan Layar Terkunci (iOS 17 atau lebih baru): mata uang Anda dengan kurs saat ini, lengkap dengan sumber dan waktu. Pilih mata uang dan jumlah langsung di widget; kurs diperbarui di latar belakang setiap 4 jam. Argentina: selain kurs resmi, ada dolar “biru” tidak resmi — kurs tengah, saat Anda membeli peso dan saat menjual peso."
 landing:
   credit_prefix: "Salah satu sumber kurs cadangan:"
   page_title: FIXXE — konverter mata uang

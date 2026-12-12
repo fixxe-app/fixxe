@@ -68,7 +68,7 @@ description: 'FIXXE je brz i pregledan pretvarač valuta sa živim srednjim teč
   Jedan od rezervnih izvora tečaja: Rates By Exchange Rate API.
 
   '
-whats_new: "Službeni tečajevi sada za 100+ zemalja: dodane su Južna Koreja, UAE, Saudijska Arabija, Katar, Urugvaj, Peru, Alžir, Mongolija i druge. Pretraživanje pronalazi zemlju i po glavnom gradu, velikim gradovima ili uobičajenom nazivu — London, Dubai, Seul."
+whats_new: "Widgeti za početni i zaključani zaslon (iOS 17 i noviji): vaše valute po trenutačnom tečaju, s izvorom i vremenom. Valute i iznos birate izravno u widgetu; tečajevi se osvježavaju u pozadini svaka 4 sata. Argentina: uz službeni tečaj i neslužbeni „plavi” dolar — srednji, kad kupujete pezose i kad prodajete pezose."
 landing:
   credit_prefix: "Jedan od rezervnih izvora tečaja:"
   page_title: FIXXE — pretvarač valuta

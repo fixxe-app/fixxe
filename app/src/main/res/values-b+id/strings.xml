@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">kurs pajak</string>
     <string name="cb_variant_customs">kurs bea cukai</string>
     <string name="cb_variant_treasury">kurs Departemen Keuangan</string>
+    <string name="cb_variant_informal">tidak resmi, kurs tengah</string>
+    <string name="cb_variant_informal_buy">tidak resmi, Anda membeli peso</string>
+    <string name="cb_variant_informal_sell">tidak resmi, Anda menjual peso</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Mata uang Anda dengan kurs saat ini</string>
+    <string name="widget_no_data">Buka FIXXE untuk memuat kurs</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Mata uang pertama dari daftar aplikasi</string>
+    <string name="widget_choose">Pilih mata uang</string>
+    <string name="widget_choose_hint">Hingga 6. Yang pertama adalah dasar.</string>
+    <string name="widget_amount">Jumlah mata uang dasar</string>
+    <string name="widget_save">Simpan</string>
 </resources>

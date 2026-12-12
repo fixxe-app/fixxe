@@ -68,7 +68,7 @@ description: 'FIXXE è un convertitore di valute rapido e pulito, con tassi medi
   Una delle fonti di tassi di riserva: Rates By Exchange Rate API.
 
   '
-whats_new: "I cambi ufficiali coprono ora oltre 100 paesi: aggiunti Corea del Sud, Emirati Arabi Uniti, Arabia Saudita, Qatar, Uruguay, Perù, Algeria, Mongolia e altri. La ricerca trova un paese per capitale, grandi città o nome comune: Londra, Dubai, Seul."
+whats_new: "Widget per la schermata Home e la schermata di blocco (iOS 17 e successivi): le tue valute al cambio attuale, con fonte e ora. Scegli valute e importo direttamente nel widget; i cambi si aggiornano in background ogni 4 ore. Argentina: oltre al cambio ufficiale, il dollaro “blue” informale — medio, quando compri pesos e quando vendi pesos."
 landing:
   credit_prefix: "Una delle fonti di tassi di riserva:"
   page_title: FIXXE — convertitore di valute

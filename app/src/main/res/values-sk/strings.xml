@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">daňový</string>
     <string name="cb_variant_customs">colný</string>
     <string name="cb_variant_treasury">kurz ministerstva financií</string>
+    <string name="cb_variant_informal">neoficiálny, stredný</string>
+    <string name="cb_variant_informal_buy">neoficiálny, kupujete pesá</string>
+    <string name="cb_variant_informal_sell">neoficiálny, predávate pesá</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Vaše meny v aktuálnom kurze</string>
+    <string name="widget_no_data">Otvorte FIXXE a načítajte kurzy</string>
+    <string name="widget_config_title">Miniaplikácia</string>
+    <string name="widget_from_app">Prvé meny zo zoznamu v aplikácii</string>
+    <string name="widget_choose">Vybrať meny</string>
+    <string name="widget_choose_hint">Až 6. Prvá je základná.</string>
+    <string name="widget_amount">Suma v základnej mene</string>
+    <string name="widget_save">Uložiť</string>
 </resources>

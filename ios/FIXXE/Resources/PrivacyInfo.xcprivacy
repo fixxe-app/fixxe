@@ -10,7 +10,8 @@
     <!-- Данные не собираются -->
     <key>NSPrivacyCollectedDataTypes</key>
     <array/>
-    <!-- Required-reason API: UserDefaults только для настроек самого приложения -->
+    <!-- Required-reason API: UserDefaults — настройки самого приложения (CA92.1)
+         и снимок курсов в общей группе для его виджета (1C8F.1) -->
     <key>NSPrivacyAccessedAPITypes</key>
     <array>
         <dict>
@@ -19,6 +20,7 @@
             <key>NSPrivacyAccessedAPITypeReasons</key>
             <array>
                 <string>CA92.1</string>
+                <string>1C8F.1</string>
             </array>
         </dict>
     </array>

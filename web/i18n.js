@@ -91,7 +91,18 @@ const I18N = {
 "copied": "Copied",
 "cb_variant_tax": "tax rate",
 "cb_variant_customs": "customs rate",
-"cb_variant_treasury": "Treasury rate"
+"cb_variant_treasury": "Treasury rate",
+"cb_variant_informal": "informal, mid-rate",
+"cb_variant_informal_buy": "informal, you buy pesos",
+"cb_variant_informal_sell": "informal, you sell pesos",
+"widget_description": "Your currencies at the current rate",
+"widget_no_data": "Open FIXXE to load rates",
+"widget_config_title": "Widget",
+"widget_from_app": "First currencies from the app list",
+"widget_choose": "Choose currencies",
+"widget_choose_hint": "Up to 6. The first one is the base.",
+"widget_amount": "Amount of the base currency",
+"widget_save": "Save"
 },
 "ar": {
 "app_name": "FIXXE",
@@ -184,7 +195,18 @@ const I18N = {
 "cb_info": "السعر الرسمي: %1$s، ساري المفعول في %2$s. العملات غير المدرجة في نشرته تُحسب بسعر السوق، ويظهر ذلك في السطر.",
 "cb_variant_tax": "سعر الضرائب",
 "cb_variant_customs": "سعر الجمارك",
-"cb_variant_treasury": "سعر الخزانة"
+"cb_variant_treasury": "سعر الخزانة",
+"cb_variant_informal": "غير رسمي، السعر الوسطي",
+"cb_variant_informal_buy": "غير رسمي، تشتري البيزو",
+"cb_variant_informal_sell": "غير رسمي، تبيع البيزو",
+"widget_description": "عملاتك بالسعر الحالي",
+"widget_no_data": "افتح FIXXE لتحميل الأسعار",
+"widget_config_title": "الأداة",
+"widget_from_app": "أولى العملات من قائمة التطبيق",
+"widget_choose": "اختيار العملات",
+"widget_choose_hint": "حتى 6. الأولى هي الأساس.",
+"widget_amount": "مبلغ العملة الأساسية",
+"widget_save": "حفظ"
 },
 "he": {
 "app_name": "FIXXE",
@@ -277,7 +299,18 @@ const I18N = {
 "cb_info": "שער רשמי: %1$s, בתוקף ליום %2$s. מטבעות שאינם בטבלה שלו מחושבים לפי שער השוק, וזה מצוין בשורה.",
 "cb_variant_tax": "שער מס",
 "cb_variant_customs": "שער מכס",
-"cb_variant_treasury": "שער האוצר"
+"cb_variant_treasury": "שער האוצר",
+"cb_variant_informal": "לא רשמי, שער אמצע",
+"cb_variant_informal_buy": "לא רשמי, אתם קונים פסו",
+"cb_variant_informal_sell": "לא רשמי, אתם מוכרים פסו",
+"widget_description": "המטבעות שלך בשער הנוכחי",
+"widget_no_data": "פתחו את FIXXE כדי לטעון שערים",
+"widget_config_title": "ווידג׳ט",
+"widget_from_app": "המטבעות הראשונים מרשימת האפליקציה",
+"widget_choose": "בחירת מטבעות",
+"widget_choose_hint": "עד 6. הראשון הוא הבסיס.",
+"widget_amount": "סכום במטבע הבסיס",
+"widget_save": "שמירה"
 },
 "id": {
 "app_name": "FIXXE",
@@ -370,7 +403,18 @@ const I18N = {
 "cb_info": "Kurs resmi: %1$s, berlaku pada %2$s. Mata uang yang tidak ada di daftarnya dihitung dengan kurs pasar, dan ini ditandai di barisnya.",
 "cb_variant_tax": "kurs pajak",
 "cb_variant_customs": "kurs bea cukai",
-"cb_variant_treasury": "kurs Departemen Keuangan"
+"cb_variant_treasury": "kurs Departemen Keuangan",
+"cb_variant_informal": "tidak resmi, kurs tengah",
+"cb_variant_informal_buy": "tidak resmi, Anda membeli peso",
+"cb_variant_informal_sell": "tidak resmi, Anda menjual peso",
+"widget_description": "Mata uang Anda dengan kurs saat ini",
+"widget_no_data": "Buka FIXXE untuk memuat kurs",
+"widget_config_title": "Widget",
+"widget_from_app": "Mata uang pertama dari daftar aplikasi",
+"widget_choose": "Pilih mata uang",
+"widget_choose_hint": "Hingga 6. Yang pertama adalah dasar.",
+"widget_amount": "Jumlah mata uang dasar",
+"widget_save": "Simpan"
 },
 "bg": {
 "app_name": "FIXXE",
@@ -463,7 +507,18 @@ const I18N = {
 "cb_info": "Официален курс: %1$s, валиден за %2$s. Валутите, които ги няма в неговия курс, се преизчисляват по пазарен курс и това се вижда в реда.",
 "cb_variant_tax": "данъчен",
 "cb_variant_customs": "митнически",
-"cb_variant_treasury": "на Министерството на финансите"
+"cb_variant_treasury": "на Министерството на финансите",
+"cb_variant_informal": "неофициален, среден",
+"cb_variant_informal_buy": "неофициален, купувате песо",
+"cb_variant_informal_sell": "неофициален, продавате песо",
+"widget_description": "Вашите валути по текущия курс",
+"widget_no_data": "Отворете FIXXE, за да заредите курсовете",
+"widget_config_title": "Уиджет",
+"widget_from_app": "Първите валути от списъка в приложението",
+"widget_choose": "Избор на валути",
+"widget_choose_hint": "До 6. Първата е базова.",
+"widget_amount": "Сума в базовата валута",
+"widget_save": "Запази"
 },
 "bs": {
 "app_name": "FIXXE",
@@ -556,7 +611,18 @@ const I18N = {
 "cb_info": "Zvanični kurs: %1$s, važi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom kursu, što je naznačeno u redu.",
 "cb_variant_tax": "poreski",
 "cb_variant_customs": "carinski",
-"cb_variant_treasury": "trezorski"
+"cb_variant_treasury": "trezorski",
+"cb_variant_informal": "neslužbeni, srednji",
+"cb_variant_informal_buy": "neslužbeni, kupujete pezose",
+"cb_variant_informal_sell": "neslužbeni, prodajete pezose",
+"widget_description": "Vaše valute po trenutnom kursu",
+"widget_no_data": "Otvorite FIXXE da učitate kurseve",
+"widget_config_title": "Vidžet",
+"widget_from_app": "Prve valute s liste u aplikaciji",
+"widget_choose": "Odaberite valute",
+"widget_choose_hint": "Do 6. Prva je osnovna.",
+"widget_amount": "Iznos osnovne valute",
+"widget_save": "Sačuvaj"
 },
 "cs": {
 "app_name": "FIXXE",
@@ -649,7 +715,18 @@ const I18N = {
 "cb_info": "Oficiální kurz: %1$s, platný k %2$s. Měny, které nejsou v jeho kurzovním lístku, se přepočítávají tržním kurzem, což je v řádku vyznačeno.",
 "cb_variant_tax": "daňový",
 "cb_variant_customs": "celní",
-"cb_variant_treasury": "kurz ministerstva financí"
+"cb_variant_treasury": "kurz ministerstva financí",
+"cb_variant_informal": "neoficiální, střední",
+"cb_variant_informal_buy": "neoficiální, kupujete pesa",
+"cb_variant_informal_sell": "neoficiální, prodáváte pesa",
+"widget_description": "Vaše měny v aktuálním kurzu",
+"widget_no_data": "Otevřete FIXXE a načtěte kurzy",
+"widget_config_title": "Widget",
+"widget_from_app": "První měny ze seznamu v aplikaci",
+"widget_choose": "Vybrat měny",
+"widget_choose_hint": "Až 6. První je základní.",
+"widget_amount": "Částka v základní měně",
+"widget_save": "Uložit"
 },
 "da": {
 "app_name": "FIXXE",
@@ -742,7 +819,18 @@ const I18N = {
 "cb_info": "Officiel kurs: %1$s, gældende %2$s. Valutaer, der ikke er på dens liste, omregnes til markedskurs, og det står på linjen.",
 "cb_variant_tax": "skattekurs",
 "cb_variant_customs": "toldkurs",
-"cb_variant_treasury": "finansministeriets kurs"
+"cb_variant_treasury": "finansministeriets kurs",
+"cb_variant_informal": "uofficiel, midterkurs",
+"cb_variant_informal_buy": "uofficiel, du køber pesos",
+"cb_variant_informal_sell": "uofficiel, du sælger pesos",
+"widget_description": "Dine valutaer til aktuel kurs",
+"widget_no_data": "Åbn FIXXE for at hente kurser",
+"widget_config_title": "Widget",
+"widget_from_app": "De første valutaer fra appens liste",
+"widget_choose": "Vælg valutaer",
+"widget_choose_hint": "Op til 6. Den første er basis.",
+"widget_amount": "Beløb i basisvalutaen",
+"widget_save": "Gem"
 },
 "de": {
 "app_name": "FIXXE",
@@ -835,7 +923,18 @@ const I18N = {
 "cb_info": "Amtlicher Kurs: %1$s, gültig am %2$s. Währungen, die nicht in ihrer Liste stehen, werden zum Marktkurs umgerechnet; das ist in der Zeile vermerkt.",
 "cb_variant_tax": "Steuerkurs",
 "cb_variant_customs": "Zollkurs",
-"cb_variant_treasury": "Kurs des Finanzministeriums"
+"cb_variant_treasury": "Kurs des Finanzministeriums",
+"cb_variant_informal": "inoffiziell, Mittelkurs",
+"cb_variant_informal_buy": "inoffiziell, Sie kaufen Pesos",
+"cb_variant_informal_sell": "inoffiziell, Sie verkaufen Pesos",
+"widget_description": "Ihre Währungen zum aktuellen Kurs",
+"widget_no_data": "FIXXE öffnen, um Kurse zu laden",
+"widget_config_title": "Widget",
+"widget_from_app": "Erste Währungen aus der App-Liste",
+"widget_choose": "Währungen wählen",
+"widget_choose_hint": "Bis zu 6. Die erste ist die Basis.",
+"widget_amount": "Betrag der Basiswährung",
+"widget_save": "Speichern"
 },
 "el": {
 "app_name": "FIXXE",
@@ -928,7 +1027,18 @@ const I18N = {
 "cb_info": "Επίσημη ισοτιμία: %1$s, ισχύει στις %2$s. Τα νομίσματα που δεν είναι στη λίστα της μετατρέπονται με την ισοτιμία αγοράς, και αυτό φαίνεται στη γραμμή.",
 "cb_variant_tax": "φορολογική",
 "cb_variant_customs": "τελωνειακή",
-"cb_variant_treasury": "του Υπουργείου Οικονομικών"
+"cb_variant_treasury": "του Υπουργείου Οικονομικών",
+"cb_variant_informal": "ανεπίσημη, μέση",
+"cb_variant_informal_buy": "ανεπίσημη, αγοράζετε πέσος",
+"cb_variant_informal_sell": "ανεπίσημη, πουλάτε πέσος",
+"widget_description": "Τα νομίσματά σας στην τρέχουσα ισοτιμία",
+"widget_no_data": "Ανοίξτε το FIXXE για να φορτωθούν οι ισοτιμίες",
+"widget_config_title": "Γραφικό στοιχείο",
+"widget_from_app": "Τα πρώτα νομίσματα από τη λίστα της εφαρμογής",
+"widget_choose": "Επιλογή νομισμάτων",
+"widget_choose_hint": "Έως 6. Το πρώτο είναι η βάση.",
+"widget_amount": "Ποσό στο βασικό νόμισμα",
+"widget_save": "Αποθήκευση"
 },
 "es": {
 "app_name": "FIXXE",
@@ -1021,7 +1131,18 @@ const I18N = {
 "cb_info": "Tipo oficial: %1$s, vigente el %2$s. Las monedas que no figuran en su lista se convierten al tipo de mercado, y así se indica en la fila.",
 "cb_variant_tax": "tipo fiscal",
 "cb_variant_customs": "tipo aduanero",
-"cb_variant_treasury": "tipo del Tesoro"
+"cb_variant_treasury": "tipo del Tesoro",
+"cb_variant_informal": "informal, promedio",
+"cb_variant_informal_buy": "informal, comprás pesos",
+"cb_variant_informal_sell": "informal, vendés pesos",
+"widget_description": "Tus divisas al tipo actual",
+"widget_no_data": "Abre FIXXE para cargar los tipos",
+"widget_config_title": "Widget",
+"widget_from_app": "Primeras divisas de la lista de la app",
+"widget_choose": "Elegir divisas",
+"widget_choose_hint": "Hasta 6. La primera es la base.",
+"widget_amount": "Importe de la divisa base",
+"widget_save": "Guardar"
 },
 "et": {
 "app_name": "FIXXE",
@@ -1114,7 +1235,18 @@ const I18N = {
 "cb_info": "Ametlik kurss: %1$s, kehtib %2$s. Valuutad, mida tema nimekirjas pole, arvutatakse turukursiga ja see on real näha.",
 "cb_variant_tax": "maksukurss",
 "cb_variant_customs": "tollikurss",
-"cb_variant_treasury": "rahandusministeeriumi kurss"
+"cb_variant_treasury": "rahandusministeeriumi kurss",
+"cb_variant_informal": "mitteametlik, keskmine",
+"cb_variant_informal_buy": "mitteametlik, ostate peesosid",
+"cb_variant_informal_sell": "mitteametlik, müüte peesosid",
+"widget_description": "Sinu valuutad praeguse kursiga",
+"widget_no_data": "Kursside laadimiseks ava FIXXE",
+"widget_config_title": "Vidin",
+"widget_from_app": "Esimesed valuutad rakenduse loendist",
+"widget_choose": "Vali valuutad",
+"widget_choose_hint": "Kuni 6. Esimene on baasvaluuta.",
+"widget_amount": "Baasvaluuta summa",
+"widget_save": "Salvesta"
 },
 "fa": {
 "app_name": "FIXXE",
@@ -1207,7 +1339,18 @@ const I18N = {
 "cb_info": "نرخ رسمی: %1$s، معتبر در %2$s. ارزهایی که در فهرست آن نیستند با نرخ بازار محاسبه می‌شوند و این در همان ردیف مشخص است.",
 "cb_variant_tax": "نرخ مالیاتی",
 "cb_variant_customs": "نرخ گمرکی",
-"cb_variant_treasury": "نرخ خزانه‌داری"
+"cb_variant_treasury": "نرخ خزانه‌داری",
+"cb_variant_informal": "غیررسمی، میانگین",
+"cb_variant_informal_buy": "غیررسمی، پزو می‌خرید",
+"cb_variant_informal_sell": "غیررسمی، پزو می‌فروشید",
+"widget_description": "ارزهای شما با نرخ فعلی",
+"widget_no_data": "برای دریافت نرخ‌ها FIXXE را باز کنید",
+"widget_config_title": "ویجت",
+"widget_from_app": "اولین ارزهای فهرست برنامه",
+"widget_choose": "انتخاب ارزها",
+"widget_choose_hint": "تا ۶ مورد. اولی ارز پایه است.",
+"widget_amount": "مبلغ ارز پایه",
+"widget_save": "ذخیره"
 },
 "fi": {
 "app_name": "FIXXE",
@@ -1300,7 +1443,18 @@ const I18N = {
 "cb_info": "Virallinen kurssi: %1$s, voimassa %2$s. Valuutat, joita ei ole sen listalla, lasketaan markkinakurssilla, ja se näkyy rivillä.",
 "cb_variant_tax": "verokurssi",
 "cb_variant_customs": "tullikurssi",
-"cb_variant_treasury": "valtiovarainministeriön kurssi"
+"cb_variant_treasury": "valtiovarainministeriön kurssi",
+"cb_variant_informal": "epävirallinen, keskikurssi",
+"cb_variant_informal_buy": "epävirallinen, ostat pesoja",
+"cb_variant_informal_sell": "epävirallinen, myyt pesoja",
+"widget_description": "Valuuttasi nykyisellä kurssilla",
+"widget_no_data": "Avaa FIXXE ladataksesi kurssit",
+"widget_config_title": "Widget",
+"widget_from_app": "Ensimmäiset valuutat sovelluksen listasta",
+"widget_choose": "Valitse valuutat",
+"widget_choose_hint": "Enintään 6. Ensimmäinen on perusvaluutta.",
+"widget_amount": "Perusvaluutan summa",
+"widget_save": "Tallenna"
 },
 "fr": {
 "app_name": "FIXXE",
@@ -1393,7 +1547,18 @@ const I18N = {
 "cb_info": "Cours officiel : %1$s, en vigueur le %2$s. Les devises absentes de sa liste sont converties au cours du marché, ce qui est indiqué sur la ligne.",
 "cb_variant_tax": "cours fiscal",
 "cb_variant_customs": "cours douanier",
-"cb_variant_treasury": "cours du Trésor"
+"cb_variant_treasury": "cours du Trésor",
+"cb_variant_informal": "parallèle, cours moyen",
+"cb_variant_informal_buy": "parallèle, vous achetez des pesos",
+"cb_variant_informal_sell": "parallèle, vous vendez des pesos",
+"widget_description": "Vos devises au cours actuel",
+"widget_no_data": "Ouvrez FIXXE pour charger les cours",
+"widget_config_title": "Widget",
+"widget_from_app": "Premières devises de la liste de l’app",
+"widget_choose": "Choisir les devises",
+"widget_choose_hint": "Jusqu’à 6. La première est la base.",
+"widget_amount": "Montant de la devise de base",
+"widget_save": "Enregistrer"
 },
 "hi": {
 "app_name": "FIXXE",
@@ -1486,7 +1651,18 @@ const I18N = {
 "cb_info": "आधिकारिक दर: %1$s, %2$s को लागू। जो मुद्राएँ इसकी सूची में नहीं हैं, उन्हें बाज़ार दर से बदला जाता है, और यह पंक्ति में दिखता है।",
 "cb_variant_tax": "कर दर",
 "cb_variant_customs": "सीमा शुल्क दर",
-"cb_variant_treasury": "ट्रेज़री दर"
+"cb_variant_treasury": "ट्रेज़री दर",
+"cb_variant_informal": "अनौपचारिक, औसत",
+"cb_variant_informal_buy": "अनौपचारिक, आप पेसो खरीदते हैं",
+"cb_variant_informal_sell": "अनौपचारिक, आप पेसो बेचते हैं",
+"widget_description": "मौजूदा दर पर आपकी मुद्राएँ",
+"widget_no_data": "दरें लोड करने के लिए FIXXE खोलें",
+"widget_config_title": "विजेट",
+"widget_from_app": "ऐप सूची की पहली मुद्राएँ",
+"widget_choose": "मुद्राएँ चुनें",
+"widget_choose_hint": "6 तक। पहली आधार मुद्रा है।",
+"widget_amount": "आधार मुद्रा की राशि",
+"widget_save": "सहेजें"
 },
 "hr": {
 "app_name": "FIXXE",
@@ -1579,7 +1755,18 @@ const I18N = {
 "cb_info": "Službeni tečaj: %1$s, vrijedi na dan %2$s. Valute kojih nema na njegovoj listi preračunavaju se po tržišnom tečaju, što je označeno u retku.",
 "cb_variant_tax": "porezni",
 "cb_variant_customs": "carinski",
-"cb_variant_treasury": "trezorski"
+"cb_variant_treasury": "trezorski",
+"cb_variant_informal": "neslužbeni, srednji",
+"cb_variant_informal_buy": "neslužbeni, kupujete pezose",
+"cb_variant_informal_sell": "neslužbeni, prodajete pezose",
+"widget_description": "Vaše valute po trenutačnom tečaju",
+"widget_no_data": "Otvorite FIXXE za učitavanje tečajeva",
+"widget_config_title": "Widget",
+"widget_from_app": "Prve valute s popisa u aplikaciji",
+"widget_choose": "Odaberite valute",
+"widget_choose_hint": "Do 6. Prva je osnovna.",
+"widget_amount": "Iznos osnovne valute",
+"widget_save": "Spremi"
 },
 "hu": {
 "app_name": "FIXXE",
@@ -1672,7 +1859,18 @@ const I18N = {
 "cb_info": "Hivatalos árfolyam: %1$s, érvényes: %2$s. A listáján nem szereplő devizákat piaci árfolyamon számoljuk, ez a sorban látszik.",
 "cb_variant_tax": "adóárfolyam",
 "cb_variant_customs": "vámárfolyam",
-"cb_variant_treasury": "pénzügyminisztériumi"
+"cb_variant_treasury": "pénzügyminisztériumi",
+"cb_variant_informal": "nem hivatalos, közép",
+"cb_variant_informal_buy": "nem hivatalos, pesót vesz",
+"cb_variant_informal_sell": "nem hivatalos, pesót ad el",
+"widget_description": "Pénznemei az aktuális árfolyamon",
+"widget_no_data": "Nyissa meg a FIXXE-et az árfolyamok betöltéséhez",
+"widget_config_title": "Widget",
+"widget_from_app": "Az első pénznemek az alkalmazás listájából",
+"widget_choose": "Pénznemek kiválasztása",
+"widget_choose_hint": "Legfeljebb 6. Az első az alap.",
+"widget_amount": "Az alappénznem összege",
+"widget_save": "Mentés"
 },
 "it": {
 "app_name": "FIXXE",
@@ -1765,7 +1963,18 @@ const I18N = {
 "cb_info": "Cambio ufficiale: %1$s, in vigore il %2$s. Le valute assenti dal suo listino sono convertite al cambio di mercato, come indicato nella riga.",
 "cb_variant_tax": "cambio fiscale",
 "cb_variant_customs": "cambio doganale",
-"cb_variant_treasury": "cambio del Tesoro"
+"cb_variant_treasury": "cambio del Tesoro",
+"cb_variant_informal": "informale, medio",
+"cb_variant_informal_buy": "informale, compri pesos",
+"cb_variant_informal_sell": "informale, vendi pesos",
+"widget_description": "Le tue valute al cambio attuale",
+"widget_no_data": "Apri FIXXE per caricare i cambi",
+"widget_config_title": "Widget",
+"widget_from_app": "Prime valute dall’elenco dell’app",
+"widget_choose": "Scegli le valute",
+"widget_choose_hint": "Fino a 6. La prima è la base.",
+"widget_amount": "Importo della valuta di base",
+"widget_save": "Salva"
 },
 "ja": {
 "app_name": "FIXXE",
@@ -1858,7 +2067,18 @@ const I18N = {
 "cb_info": "公式レート: %1$s、%2$s適用。一覧にない通貨は市場レートで換算され、その旨が行に表示されます。",
 "cb_variant_tax": "税務レート",
 "cb_variant_customs": "税関レート",
-"cb_variant_treasury": "財務省レート"
+"cb_variant_treasury": "財務省レート",
+"cb_variant_informal": "非公式・仲値",
+"cb_variant_informal_buy": "非公式・ペソを買う",
+"cb_variant_informal_sell": "非公式・ペソを売る",
+"widget_description": "現在のレートで見るあなたの通貨",
+"widget_no_data": "FIXXE を開いてレートを読み込んでください",
+"widget_config_title": "ウィジェット",
+"widget_from_app": "アプリのリストの先頭の通貨",
+"widget_choose": "通貨を選択",
+"widget_choose_hint": "最大6つ。最初の通貨が基準です。",
+"widget_amount": "基準通貨の金額",
+"widget_save": "保存"
 },
 "ka": {
 "app_name": "FIXXE",
@@ -1951,7 +2171,18 @@ const I18N = {
 "cb_info": "ოფიციალური კურსი: %1$s, მოქმედებს %2$s. ვალუტები, რომლებიც მის სიაში არ არის, საბაზრო კურსით გადაითვლება და ეს ხაზში ჩანს.",
 "cb_variant_tax": "საგადასახადო",
 "cb_variant_customs": "საბაჟო",
-"cb_variant_treasury": "ხაზინის"
+"cb_variant_treasury": "ხაზინის",
+"cb_variant_informal": "არაოფიციალური, საშუალო",
+"cb_variant_informal_buy": "არაოფიციალური, ყიდულობთ პესოს",
+"cb_variant_informal_sell": "არაოფიციალური, ყიდით პესოს",
+"widget_description": "თქვენი ვალუტები მიმდინარე კურსით",
+"widget_no_data": "კურსების ჩასატვირთად გახსენით FIXXE",
+"widget_config_title": "ვიჯეტი",
+"widget_from_app": "პირველი ვალუტები აპის სიიდან",
+"widget_choose": "ვალუტების არჩევა",
+"widget_choose_hint": "6-მდე. პირველი საბაზოა.",
+"widget_amount": "საბაზო ვალუტის თანხა",
+"widget_save": "შენახვა"
 },
 "ko": {
 "app_name": "FIXXE",
@@ -2044,7 +2275,18 @@ const I18N = {
 "cb_info": "공식 환율: %1$s, %2$s 적용. 목록에 없는 통화는 시장 환율로 환산되며 해당 줄에 표시됩니다.",
 "cb_variant_tax": "세무 환율",
 "cb_variant_customs": "관세 환율",
-"cb_variant_treasury": "재무부 환율"
+"cb_variant_treasury": "재무부 환율",
+"cb_variant_informal": "비공식, 중간값",
+"cb_variant_informal_buy": "비공식, 페소를 삼",
+"cb_variant_informal_sell": "비공식, 페소를 팖",
+"widget_description": "현재 환율로 보는 내 통화",
+"widget_no_data": "환율을 불러오려면 FIXXE를 여세요",
+"widget_config_title": "위젯",
+"widget_from_app": "앱 목록의 첫 통화들",
+"widget_choose": "통화 선택",
+"widget_choose_hint": "최대 6개. 첫 번째가 기준입니다.",
+"widget_amount": "기준 통화 금액",
+"widget_save": "저장"
 },
 "lt": {
 "app_name": "FIXXE",
@@ -2137,7 +2379,18 @@ const I18N = {
 "cb_info": "Oficialus kursas: %1$s, galioja %2$s. Valiutos, kurių nėra jo sąraše, perskaičiuojamos rinkos kursu, ir tai matyti eilutėje.",
 "cb_variant_tax": "mokesčių",
 "cb_variant_customs": "muitinės",
-"cb_variant_treasury": "iždo"
+"cb_variant_treasury": "iždo",
+"cb_variant_informal": "neoficialus, vidurinis",
+"cb_variant_informal_buy": "neoficialus, perkate pesus",
+"cb_variant_informal_sell": "neoficialus, parduodate pesus",
+"widget_description": "Jūsų valiutos dabartiniu kursu",
+"widget_no_data": "Atidarykite FIXXE, kad įkeltumėte kursus",
+"widget_config_title": "Valdiklis",
+"widget_from_app": "Pirmosios valiutos iš programėlės sąrašo",
+"widget_choose": "Pasirinkti valiutas",
+"widget_choose_hint": "Iki 6. Pirmoji – bazinė.",
+"widget_amount": "Bazinės valiutos suma",
+"widget_save": "Išsaugoti"
 },
 "lv": {
 "app_name": "FIXXE",
@@ -2230,7 +2483,18 @@ const I18N = {
 "cb_info": "Oficiālais kurss: %1$s, spēkā %2$s. Valūtas, kuru nav tās sarakstā, pārrēķina pēc tirgus kursa, un tas redzams rindā.",
 "cb_variant_tax": "nodokļu",
 "cb_variant_customs": "muitas",
-"cb_variant_treasury": "valsts kases"
+"cb_variant_treasury": "valsts kases",
+"cb_variant_informal": "neoficiāls, vidējais",
+"cb_variant_informal_buy": "neoficiāls, jūs pērkat peso",
+"cb_variant_informal_sell": "neoficiāls, jūs pārdodat peso",
+"widget_description": "Jūsu valūtas pēc pašreizējā kursa",
+"widget_no_data": "Atveriet FIXXE, lai ielādētu kursus",
+"widget_config_title": "Logrīks",
+"widget_from_app": "Pirmās valūtas no lietotnes saraksta",
+"widget_choose": "Izvēlēties valūtas",
+"widget_choose_hint": "Līdz 6. Pirmā ir bāzes valūta.",
+"widget_amount": "Bāzes valūtas summa",
+"widget_save": "Saglabāt"
 },
 "mk": {
 "app_name": "FIXXE",
@@ -2323,7 +2587,18 @@ const I18N = {
 "cb_info": "Официјален курс: %1$s, важи на %2$s. Валутите што ги нема на неговата листа се пресметуваат по пазарен курс и тоа се гледа во редот.",
 "cb_variant_tax": "даночен",
 "cb_variant_customs": "царински",
-"cb_variant_treasury": "на Министерството за финансии"
+"cb_variant_treasury": "на Министерството за финансии",
+"cb_variant_informal": "неофицијален, среден",
+"cb_variant_informal_buy": "неофицијален, купувате пезоси",
+"cb_variant_informal_sell": "неофицијален, продавате пезоси",
+"widget_description": "Вашите валути по тековниот курс",
+"widget_no_data": "Отворете FIXXE за да се вчитаат курсевите",
+"widget_config_title": "Виџет",
+"widget_from_app": "Првите валути од листата во апликацијата",
+"widget_choose": "Изберете валути",
+"widget_choose_hint": "До 6. Првата е основна.",
+"widget_amount": "Износ на основната валута",
+"widget_save": "Зачувај"
 },
 "nb": {
 "app_name": "FIXXE",
@@ -2416,7 +2691,18 @@ const I18N = {
 "cb_info": "Offisiell kurs: %1$s, gjeldende %2$s. Valutaer som ikke er på listen, regnes om til markedskurs, og det står på linjen.",
 "cb_variant_tax": "skattekurs",
 "cb_variant_customs": "tollkurs",
-"cb_variant_treasury": "finansdepartementets kurs"
+"cb_variant_treasury": "finansdepartementets kurs",
+"cb_variant_informal": "uoffisiell, midtkurs",
+"cb_variant_informal_buy": "uoffisiell, du kjøper pesos",
+"cb_variant_informal_sell": "uoffisiell, du selger pesos",
+"widget_description": "Valutaene dine til gjeldende kurs",
+"widget_no_data": "Åpne FIXXE for å laste inn kurser",
+"widget_config_title": "Modul",
+"widget_from_app": "De første valutaene fra appens liste",
+"widget_choose": "Velg valutaer",
+"widget_choose_hint": "Opptil 6. Den første er basis.",
+"widget_amount": "Beløp i basisvalutaen",
+"widget_save": "Lagre"
 },
 "nl": {
 "app_name": "FIXXE",
@@ -2509,7 +2795,18 @@ const I18N = {
 "cb_info": "Officiële koers: %1$s, geldig op %2$s. Valuta die niet op de lijst staan, worden tegen de marktkoers omgerekend; dat staat in de regel.",
 "cb_variant_tax": "belastingkoers",
 "cb_variant_customs": "douanekoers",
-"cb_variant_treasury": "koers van het ministerie van Financiën"
+"cb_variant_treasury": "koers van het ministerie van Financiën",
+"cb_variant_informal": "informeel, middenkoers",
+"cb_variant_informal_buy": "informeel, u koopt peso’s",
+"cb_variant_informal_sell": "informeel, u verkoopt peso’s",
+"widget_description": "Je valuta tegen de huidige koers",
+"widget_no_data": "Open FIXXE om koersen te laden",
+"widget_config_title": "Widget",
+"widget_from_app": "Eerste valuta uit de app-lijst",
+"widget_choose": "Valuta kiezen",
+"widget_choose_hint": "Tot 6. De eerste is de basis.",
+"widget_amount": "Bedrag in de basisvaluta",
+"widget_save": "Opslaan"
 },
 "pl": {
 "app_name": "FIXXE",
@@ -2602,7 +2899,18 @@ const I18N = {
 "cb_info": "Kurs oficjalny: %1$s, obowiązuje %2$s. Waluty spoza jego tabeli są przeliczane po kursie rynkowym, co widać w wierszu.",
 "cb_variant_tax": "kurs podatkowy",
 "cb_variant_customs": "kurs celny",
-"cb_variant_treasury": "kurs Departamentu Skarbu"
+"cb_variant_treasury": "kurs Departamentu Skarbu",
+"cb_variant_informal": "nieoficjalny, średni",
+"cb_variant_informal_buy": "nieoficjalny, kupujesz pesos",
+"cb_variant_informal_sell": "nieoficjalny, sprzedajesz pesos",
+"widget_description": "Twoje waluty po bieżącym kursie",
+"widget_no_data": "Otwórz FIXXE, aby wczytać kursy",
+"widget_config_title": "Widżet",
+"widget_from_app": "Pierwsze waluty z listy w aplikacji",
+"widget_choose": "Wybierz waluty",
+"widget_choose_hint": "Do 6. Pierwsza jest bazowa.",
+"widget_amount": "Kwota waluty bazowej",
+"widget_save": "Zapisz"
 },
 "pt": {
 "app_name": "FIXXE",
@@ -2695,7 +3003,18 @@ const I18N = {
 "cb_info": "Câmbio oficial: %1$s, em vigor em %2$s. As moedas que não constam da sua lista são convertidas ao câmbio de mercado, e isso aparece na linha.",
 "cb_variant_tax": "câmbio fiscal",
 "cb_variant_customs": "câmbio aduaneiro",
-"cb_variant_treasury": "câmbio do Tesouro"
+"cb_variant_treasury": "câmbio do Tesouro",
+"cb_variant_informal": "informal, médio",
+"cb_variant_informal_buy": "informal, você compra pesos",
+"cb_variant_informal_sell": "informal, você vende pesos",
+"widget_description": "Suas moedas na cotação atual",
+"widget_no_data": "Abra o FIXXE para carregar as cotações",
+"widget_config_title": "Widget",
+"widget_from_app": "Primeiras moedas da lista do app",
+"widget_choose": "Escolher moedas",
+"widget_choose_hint": "Até 6. A primeira é a base.",
+"widget_amount": "Valor da moeda base",
+"widget_save": "Salvar"
 },
 "ro": {
 "app_name": "FIXXE",
@@ -2788,7 +3107,18 @@ const I18N = {
 "cb_info": "Curs oficial: %1$s, valabil pe %2$s. Valutele care nu sunt în lista sa se convertesc la cursul pieței, iar asta se vede pe rând.",
 "cb_variant_tax": "fiscal",
 "cb_variant_customs": "vamal",
-"cb_variant_treasury": "al Trezoreriei"
+"cb_variant_treasury": "al Trezoreriei",
+"cb_variant_informal": "neoficial, mediu",
+"cb_variant_informal_buy": "neoficial, cumpărați pesos",
+"cb_variant_informal_sell": "neoficial, vindeți pesos",
+"widget_description": "Monedele tale la cursul actual",
+"widget_no_data": "Deschide FIXXE pentru a încărca cursurile",
+"widget_config_title": "Widget",
+"widget_from_app": "Primele monede din lista aplicației",
+"widget_choose": "Alege monedele",
+"widget_choose_hint": "Până la 6. Prima este baza.",
+"widget_amount": "Suma în moneda de bază",
+"widget_save": "Salvează"
 },
 "ru": {
 "app_name": "FIXXE",
@@ -2881,7 +3211,18 @@ const I18N = {
 "cb_info": "Официальный курс: %1$s, действует на %2$s. Валюты, которых нет в его курсе, пересчитываются по рыночному курсу, и это видно в строке.",
 "cb_variant_tax": "налоговый",
 "cb_variant_customs": "таможенный",
-"cb_variant_treasury": "казначейский"
+"cb_variant_treasury": "казначейский",
+"cb_variant_informal": "неофициальный, средний",
+"cb_variant_informal_buy": "неофициальный, вы покупаете песо",
+"cb_variant_informal_sell": "неофициальный, вы продаёте песо",
+"widget_description": "Ваши валюты по текущему курсу",
+"widget_no_data": "Откройте FIXXE, чтобы загрузить курсы",
+"widget_config_title": "Виджет",
+"widget_from_app": "Первые валюты из списка приложения",
+"widget_choose": "Выбрать валюты",
+"widget_choose_hint": "До 6. Первая — базовая.",
+"widget_amount": "Сумма базовой валюты",
+"widget_save": "Сохранить"
 },
 "sk": {
 "app_name": "FIXXE",
@@ -2974,7 +3315,18 @@ const I18N = {
 "cb_info": "Oficiálny kurz: %1$s, platný k %2$s. Meny, ktoré nie sú v jeho kurzovom lístku, sa prepočítavajú trhovým kurzom, čo je v riadku vyznačené.",
 "cb_variant_tax": "daňový",
 "cb_variant_customs": "colný",
-"cb_variant_treasury": "kurz ministerstva financií"
+"cb_variant_treasury": "kurz ministerstva financií",
+"cb_variant_informal": "neoficiálny, stredný",
+"cb_variant_informal_buy": "neoficiálny, kupujete pesá",
+"cb_variant_informal_sell": "neoficiálny, predávate pesá",
+"widget_description": "Vaše meny v aktuálnom kurze",
+"widget_no_data": "Otvorte FIXXE a načítajte kurzy",
+"widget_config_title": "Miniaplikácia",
+"widget_from_app": "Prvé meny zo zoznamu v aplikácii",
+"widget_choose": "Vybrať meny",
+"widget_choose_hint": "Až 6. Prvá je základná.",
+"widget_amount": "Suma v základnej mene",
+"widget_save": "Uložiť"
 },
 "sl": {
 "app_name": "FIXXE",
@@ -3067,7 +3419,18 @@ const I18N = {
 "cb_info": "Uradni tečaj: %1$s, velja na dan %2$s. Valute, ki jih ni na njegovi tečajnici, se preračunajo po tržnem tečaju, kar je označeno v vrstici.",
 "cb_variant_tax": "davčni",
 "cb_variant_customs": "carinski",
-"cb_variant_treasury": "zakladniški"
+"cb_variant_treasury": "zakladniški",
+"cb_variant_informal": "neuradni, srednji",
+"cb_variant_informal_buy": "neuradni, kupujete pese",
+"cb_variant_informal_sell": "neuradni, prodajate pese",
+"widget_description": "Vaše valute po trenutnem tečaju",
+"widget_no_data": "Odprite FIXXE, da naložite tečaje",
+"widget_config_title": "Pripomoček",
+"widget_from_app": "Prve valute s seznama v aplikaciji",
+"widget_choose": "Izberite valute",
+"widget_choose_hint": "Do 6. Prva je osnovna.",
+"widget_amount": "Znesek v osnovni valuti",
+"widget_save": "Shrani"
 },
 "sq": {
 "app_name": "FIXXE",
@@ -3160,7 +3523,18 @@ const I18N = {
 "cb_info": "Kursi zyrtar: %1$s, në fuqi më %2$s. Monedhat që nuk janë në listën e saj konvertohen me kursin e tregut, dhe kjo shihet në rresht.",
 "cb_variant_tax": "kurs tatimor",
 "cb_variant_customs": "kurs doganor",
-"cb_variant_treasury": "kurs i Thesarit"
+"cb_variant_treasury": "kurs i Thesarit",
+"cb_variant_informal": "jozyrtar, mesatar",
+"cb_variant_informal_buy": "jozyrtar, blini peso",
+"cb_variant_informal_sell": "jozyrtar, shitni peso",
+"widget_description": "Monedhat tuaja me kursin aktual",
+"widget_no_data": "Hapni FIXXE për të ngarkuar kurset",
+"widget_config_title": "Widget",
+"widget_from_app": "Monedhat e para nga lista e aplikacionit",
+"widget_choose": "Zgjidhni monedhat",
+"widget_choose_hint": "Deri në 6. E para është baza.",
+"widget_amount": "Shuma e monedhës bazë",
+"widget_save": "Ruaj"
 },
 "sr": {
 "app_name": "FIXXE",
@@ -3253,7 +3627,18 @@ const I18N = {
 "cb_info": "Званични курс: %1$s, важи на дан %2$s. Валуте којих нема на његовој листи прерачунавају се по тржишном курсу, што је назначено у реду.",
 "cb_variant_tax": "порески",
 "cb_variant_customs": "царински",
-"cb_variant_treasury": "трезорски"
+"cb_variant_treasury": "трезорски",
+"cb_variant_informal": "незванични, средњи",
+"cb_variant_informal_buy": "незванични, купујете пезосе",
+"cb_variant_informal_sell": "незванични, продајете пезосе",
+"widget_description": "Ваше валуте по тренутном курсу",
+"widget_no_data": "Отворите FIXXE да бисте учитали курсеве",
+"widget_config_title": "Виџет",
+"widget_from_app": "Прве валуте са листе у апликацији",
+"widget_choose": "Изаберите валуте",
+"widget_choose_hint": "До 6. Прва је основна.",
+"widget_amount": "Износ основне валуте",
+"widget_save": "Сачувај"
 },
 "sv": {
 "app_name": "FIXXE",
@@ -3346,7 +3731,18 @@ const I18N = {
 "cb_info": "Officiell kurs: %1$s, gäller %2$s. Valutor som inte finns på listan räknas om till marknadskurs, och det syns på raden.",
 "cb_variant_tax": "skattekurs",
 "cb_variant_customs": "tullkurs",
-"cb_variant_treasury": "finansdepartementets kurs"
+"cb_variant_treasury": "finansdepartementets kurs",
+"cb_variant_informal": "inofficiell, mittkurs",
+"cb_variant_informal_buy": "inofficiell, du köper pesos",
+"cb_variant_informal_sell": "inofficiell, du säljer pesos",
+"widget_description": "Dina valutor till aktuell kurs",
+"widget_no_data": "Öppna FIXXE för att hämta kurser",
+"widget_config_title": "Widget",
+"widget_from_app": "De första valutorna från appens lista",
+"widget_choose": "Välj valutor",
+"widget_choose_hint": "Upp till 6. Den första är basen.",
+"widget_amount": "Belopp i basvalutan",
+"widget_save": "Spara"
 },
 "th": {
 "app_name": "FIXXE",
@@ -3439,7 +3835,18 @@ const I18N = {
 "cb_info": "อัตราทางการ: %1$s มีผลวันที่ %2$s สกุลเงินที่ไม่มีในรายการจะคำนวณด้วยอัตราตลาด และระบุไว้ในแถว",
 "cb_variant_tax": "อัตราภาษี",
 "cb_variant_customs": "อัตราศุลกากร",
-"cb_variant_treasury": "อัตรากระทรวงการคลัง"
+"cb_variant_treasury": "อัตรากระทรวงการคลัง",
+"cb_variant_informal": "นอกระบบ ค่ากลาง",
+"cb_variant_informal_buy": "นอกระบบ คุณซื้อเปโซ",
+"cb_variant_informal_sell": "นอกระบบ คุณขายเปโซ",
+"widget_description": "สกุลเงินของคุณตามอัตราปัจจุบัน",
+"widget_no_data": "เปิด FIXXE เพื่อโหลดอัตราแลกเปลี่ยน",
+"widget_config_title": "วิดเจ็ต",
+"widget_from_app": "สกุลเงินแรกๆ จากรายการในแอป",
+"widget_choose": "เลือกสกุลเงิน",
+"widget_choose_hint": "สูงสุด 6 สกุล สกุลแรกคือสกุลหลัก",
+"widget_amount": "จำนวนเงินของสกุลหลัก",
+"widget_save": "บันทึก"
 },
 "tr": {
 "app_name": "FIXXE",
@@ -3532,7 +3939,18 @@ const I18N = {
 "cb_info": "Resmî kur: %1$s, %2$s tarihinde geçerli. Listesinde olmayan para birimleri piyasa kuruyla çevrilir ve bu satırda belirtilir.",
 "cb_variant_tax": "vergi kuru",
 "cb_variant_customs": "gümrük kuru",
-"cb_variant_treasury": "Hazine kuru"
+"cb_variant_treasury": "Hazine kuru",
+"cb_variant_informal": "serbest piyasa, ortalama",
+"cb_variant_informal_buy": "serbest piyasa, peso alıyorsunuz",
+"cb_variant_informal_sell": "serbest piyasa, peso satıyorsunuz",
+"widget_description": "Para birimleriniz güncel kurla",
+"widget_no_data": "Kurları yüklemek için FIXXE’yi açın",
+"widget_config_title": "Widget",
+"widget_from_app": "Uygulama listesindeki ilk para birimleri",
+"widget_choose": "Para birimlerini seçin",
+"widget_choose_hint": "En fazla 6. İlki temel para birimidir.",
+"widget_amount": "Temel para birimi tutarı",
+"widget_save": "Kaydet"
 },
 "vi": {
 "app_name": "FIXXE",
@@ -3625,7 +4043,18 @@ const I18N = {
 "cb_info": "Tỷ giá chính thức: %1$s, áp dụng ngày %2$s. Các đồng tiền không có trong bảng được quy đổi theo tỷ giá thị trường, và điều này được ghi ở dòng đó.",
 "cb_variant_tax": "tỷ giá thuế",
 "cb_variant_customs": "tỷ giá hải quan",
-"cb_variant_treasury": "tỷ giá Bộ Tài chính"
+"cb_variant_treasury": "tỷ giá Bộ Tài chính",
+"cb_variant_informal": "phi chính thức, giá giữa",
+"cb_variant_informal_buy": "phi chính thức, bạn mua peso",
+"cb_variant_informal_sell": "phi chính thức, bạn bán peso",
+"widget_description": "Các loại tiền của bạn theo tỷ giá hiện tại",
+"widget_no_data": "Mở FIXXE để tải tỷ giá",
+"widget_config_title": "Tiện ích",
+"widget_from_app": "Các loại tiền đầu tiên trong danh sách ứng dụng",
+"widget_choose": "Chọn loại tiền",
+"widget_choose_hint": "Tối đa 6. Loại đầu tiên là tiền gốc.",
+"widget_amount": "Số tiền của loại tiền gốc",
+"widget_save": "Lưu"
 },
 "zh": {
 "app_name": "FIXXE",
@@ -3718,6 +4147,17 @@ const I18N = {
 "cb_info": "官方汇率：%1$s，%2$s适用。牌价中没有的货币按市场汇率换算，并在该行注明。",
 "cb_variant_tax": "税务汇率",
 "cb_variant_customs": "海关汇率",
-"cb_variant_treasury": "财政部汇率"
+"cb_variant_treasury": "财政部汇率",
+"cb_variant_informal": "非官方，中间价",
+"cb_variant_informal_buy": "非官方，您买入比索",
+"cb_variant_informal_sell": "非官方，您卖出比索",
+"widget_description": "按当前汇率查看您的货币",
+"widget_no_data": "打开 FIXXE 以加载汇率",
+"widget_config_title": "小组件",
+"widget_from_app": "应用列表中的前几种货币",
+"widget_choose": "选择货币",
+"widget_choose_hint": "最多 6 种。第一种为基准货币。",
+"widget_amount": "基准货币金额",
+"widget_save": "保存"
 }
 };

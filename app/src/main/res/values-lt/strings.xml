@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">mokesčių</string>
     <string name="cb_variant_customs">muitinės</string>
     <string name="cb_variant_treasury">iždo</string>
+    <string name="cb_variant_informal">neoficialus, vidurinis</string>
+    <string name="cb_variant_informal_buy">neoficialus, perkate pesus</string>
+    <string name="cb_variant_informal_sell">neoficialus, parduodate pesus</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Jūsų valiutos dabartiniu kursu</string>
+    <string name="widget_no_data">Atidarykite FIXXE, kad įkeltumėte kursus</string>
+    <string name="widget_config_title">Valdiklis</string>
+    <string name="widget_from_app">Pirmosios valiutos iš programėlės sąrašo</string>
+    <string name="widget_choose">Pasirinkti valiutas</string>
+    <string name="widget_choose_hint">Iki 6. Pirmoji – bazinė.</string>
+    <string name="widget_amount">Bazinės valiutos suma</string>
+    <string name="widget_save">Išsaugoti</string>
 </resources>

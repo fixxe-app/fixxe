@@ -68,7 +68,7 @@ description: 'FIXXE är en snabb och ren valutaomvandlare med aktuella mittkurse
   En av reservkällorna för kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Officiella kurser täcker nu 100+ länder: nya är Sydkorea, Förenade Arabemiraten, Saudiarabien, Qatar, Uruguay, Peru, Algeriet, Mongoliet med flera. Sökningen hittar ett land via huvudstad, storstäder eller vardagligt namn — London, Dubai, Seoul."
+whats_new: "Widgetar för hemskärmen och låsskärmen (iOS 17 och senare): dina valutor till aktuell kurs, med källa och tid. Välj valutor och belopp direkt i widgeten; kurserna uppdateras i bakgrunden var fjärde timme. Argentina: förutom den officiella kursen även den inofficiella ”blå” dollarn — mittkurs, när du köper pesos och när du säljer pesos."
 landing:
   credit_prefix: "En av reservkällorna för kurser:"
   page_title: FIXXE — valutaomvandlare

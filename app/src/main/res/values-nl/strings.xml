@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">belastingkoers</string>
     <string name="cb_variant_customs">douanekoers</string>
     <string name="cb_variant_treasury">koers van het ministerie van Financiën</string>
+    <string name="cb_variant_informal">informeel, middenkoers</string>
+    <string name="cb_variant_informal_buy">informeel, u koopt peso’s</string>
+    <string name="cb_variant_informal_sell">informeel, u verkoopt peso’s</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Je valuta tegen de huidige koers</string>
+    <string name="widget_no_data">Open FIXXE om koersen te laden</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Eerste valuta uit de app-lijst</string>
+    <string name="widget_choose">Valuta kiezen</string>
+    <string name="widget_choose_hint">Tot 6. De eerste is de basis.</string>
+    <string name="widget_amount">Bedrag in de basisvaluta</string>
+    <string name="widget_save">Opslaan</string>
 </resources>

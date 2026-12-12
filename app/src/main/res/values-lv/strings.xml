@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">nodokļu</string>
     <string name="cb_variant_customs">muitas</string>
     <string name="cb_variant_treasury">valsts kases</string>
+    <string name="cb_variant_informal">neoficiāls, vidējais</string>
+    <string name="cb_variant_informal_buy">neoficiāls, jūs pērkat peso</string>
+    <string name="cb_variant_informal_sell">neoficiāls, jūs pārdodat peso</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Jūsu valūtas pēc pašreizējā kursa</string>
+    <string name="widget_no_data">Atveriet FIXXE, lai ielādētu kursus</string>
+    <string name="widget_config_title">Logrīks</string>
+    <string name="widget_from_app">Pirmās valūtas no lietotnes saraksta</string>
+    <string name="widget_choose">Izvēlēties valūtas</string>
+    <string name="widget_choose_hint">Līdz 6. Pirmā ir bāzes valūta.</string>
+    <string name="widget_amount">Bāzes valūtas summa</string>
+    <string name="widget_save">Saglabāt</string>
 </resources>

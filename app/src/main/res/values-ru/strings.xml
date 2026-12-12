@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">налоговый</string>
     <string name="cb_variant_customs">таможенный</string>
     <string name="cb_variant_treasury">казначейский</string>
+    <string name="cb_variant_informal">неофициальный, средний</string>
+    <string name="cb_variant_informal_buy">неофициальный, вы покупаете песо</string>
+    <string name="cb_variant_informal_sell">неофициальный, вы продаёте песо</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Ваши валюты по текущему курсу</string>
+    <string name="widget_no_data">Откройте FIXXE, чтобы загрузить курсы</string>
+    <string name="widget_config_title">Виджет</string>
+    <string name="widget_from_app">Первые валюты из списка приложения</string>
+    <string name="widget_choose">Выбрать валюты</string>
+    <string name="widget_choose_hint">До 6. Первая — базовая.</string>
+    <string name="widget_amount">Сумма базовой валюты</string>
+    <string name="widget_save">Сохранить</string>
 </resources>

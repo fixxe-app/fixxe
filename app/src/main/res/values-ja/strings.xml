@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">税務レート</string>
     <string name="cb_variant_customs">税関レート</string>
     <string name="cb_variant_treasury">財務省レート</string>
+    <string name="cb_variant_informal">非公式・仲値</string>
+    <string name="cb_variant_informal_buy">非公式・ペソを買う</string>
+    <string name="cb_variant_informal_sell">非公式・ペソを売る</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">現在のレートで見るあなたの通貨</string>
+    <string name="widget_no_data">FIXXE を開いてレートを読み込んでください</string>
+    <string name="widget_config_title">ウィジェット</string>
+    <string name="widget_from_app">アプリのリストの先頭の通貨</string>
+    <string name="widget_choose">通貨を選択</string>
+    <string name="widget_choose_hint">最大6つ。最初の通貨が基準です。</string>
+    <string name="widget_amount">基準通貨の金額</string>
+    <string name="widget_save">保存</string>
 </resources>

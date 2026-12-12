@@ -68,7 +68,7 @@ description: 'FIXXE je hiter in pregleden pretvornik valut z živimi srednjimi t
   Eden od rezervnih virov tečajev: Rates By Exchange Rate API.
 
   '
-whats_new: "Uradni tečaji zdaj za 100+ držav: dodane so Južna Koreja, ZAE, Savdska Arabija, Katar, Urugvaj, Peru, Alžirija, Mongolija in druge. Iskanje najde državo tudi po glavnem mestu, velikih mestih ali običajnem imenu — London, Dubaj, Seul."
+whats_new: "Pripomočki za začetni in zaklenjeni zaslon (iOS 17 in novejši): vaše valute po trenutnem tečaju, z virom in uro. Valute in znesek izberete neposredno v pripomočku; tečaji se v ozadju osvežijo vsake 4 ure. Argentina: poleg uradnega tečaja tudi neuradni »modri« dolar — srednji, ko kupujete pese in ko prodajate pese."
 landing:
   credit_prefix: "Eden od rezervnih virov tečajev:"
   page_title: FIXXE — pretvornik valut

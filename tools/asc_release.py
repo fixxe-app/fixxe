@@ -250,7 +250,21 @@ def cmd_finish(ver):
     # 4. отправка на ревью
     subs = req("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&limit=20")["data"]
     ready = [s for s in subs if s["attributes"]["state"] == "READY_FOR_REVIEW"]
-    if ready:
+    # отклонённая версия остаётся в своей заявке (UNRESOLVED_ISSUES), в новую Apple
+    # её не берёт — отправляем ту же заявку повторно (1.74 → 1.76)
+    unresolved = [s for s in subs if s["attributes"]["state"] == "UNRESOLVED_ISSUES" and any(
+        ((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data", {}).get("id") == vid
+        for i in req("GET", f"/v1/reviewSubmissions/{s['id']}/items?include=appStoreVersion").get("data", []))]
+    if unresolved:
+        sid = unresolved[0]["id"]
+        # отклонённый пункт помечаем исправленным, иначе submitted=true даёт ENTITY_STATE_INVALID
+        for i in req("GET", f"/v1/reviewSubmissions/{sid}/items")["data"]:
+            if i["attributes"]["state"] == "REJECTED":
+                r = req("PATCH", f"/v1/reviewSubmissionItems/{i['id']}", {"data": {
+                        "type": "reviewSubmissionItems", "id": i["id"], "attributes": {"resolved": True}}})
+                if "err" in r:
+                    sys.exit(f"✗ не пометить замечание исправленным: {r['body'][:300]}")
+    elif ready:
         sid = ready[0]["id"]
     else:
         r = req("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",

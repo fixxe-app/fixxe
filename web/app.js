@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.76';
+const APP_VERSION = '1.77';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -414,7 +414,7 @@ const cbFetchText = (url, s) => getText(url, 8000, (s && s.enc) || 'utf-8');
 function cbDefault(banks){
   const regions = (navigator.languages || [navigator.language]).map(l => (l.split('-')[1] || '').toUpperCase());
   // у банка на несколько стран (BCEAO, ECCB) — список countries
-  for (const r of regions){ const b = banks.find(x => (x.country === r || (x.countries || []).includes(r)) && x.variant !== 'buying'); if (b) return b; }
+  for (const r of regions){ const b = banks.find(x => (x.country === r || (x.countries || []).includes(r)) && x.variant !== 'buying' && !(x.variant || '').startsWith('informal')); if (b) return b; }
   return banks.find(b => b.id === 'ecb');
 }
 // «8 дек.» — дата курса на языке интерфейса
@@ -1210,7 +1210,8 @@ async function showCbPicker(){
   try { names = new Intl.DisplayNames([resolveLang()], {type:'region'}); } catch(e){ names = null; }
   // своё название, если задано в каталоге (Македония — без «Северной»), иначе из справочника стран
   const country = b => (b.names && b.names[resolveLang()]) || (names && names.of(b.country)) || b.country;
-  const sorted = banks.slice().sort((a,b)=> country(a).localeCompare(country(b), resolveLang()) || (a.variant==='buying') - (b.variant==='buying'));
+  const sec = b => b.variant === 'buying' || (b.variant || '').startsWith('informal');
+  const sorted = banks.slice().sort((a,b)=> country(a).localeCompare(country(b), resolveLang()) || sec(a) - sec(b));
   const sel = (cbBank(cbBankId) || cbDefault(banks)).id;
   // Вид — как у «Добавить валюту»: поиск сверху, строки «флаг · код валюты · страна»,
   // под страной — банк; выбранный отмечен галочкой, как уже добавленная валюта

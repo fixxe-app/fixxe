@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">skattekurs</string>
     <string name="cb_variant_customs">tullkurs</string>
     <string name="cb_variant_treasury">finansdepartementets kurs</string>
+    <string name="cb_variant_informal">inofficiell, mittkurs</string>
+    <string name="cb_variant_informal_buy">inofficiell, du köper pesos</string>
+    <string name="cb_variant_informal_sell">inofficiell, du säljer pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Dina valutor till aktuell kurs</string>
+    <string name="widget_no_data">Öppna FIXXE för att hämta kurser</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">De första valutorna från appens lista</string>
+    <string name="widget_choose">Välj valutor</string>
+    <string name="widget_choose_hint">Upp till 6. Den första är basen.</string>
+    <string name="widget_amount">Belopp i basvalutan</string>
+    <string name="widget_save">Spara</string>
 </resources>

@@ -1536,6 +1536,117 @@
    ]
   },
   {
+   "id": "blue",
+   "country": "AR",
+   "cur": "ARS",
+   "name": "Dólar blue (informal market)",
+   "short": "Blue",
+   "variant": "informal",
+   "tz": "America/Argentina/Buenos_Aires",
+   "days": "12345",
+   "pub": "11:00",
+   "src": [
+    {
+     "id": "bluelytics",
+     "web": true,
+     "app": true,
+     "url": "https://api.bluelytics.com.ar/v2/latest",
+     "json": {
+      "rows": "blue",
+      "codeConst": "USD",
+      "value": "avg:value_buy,value_sell",
+      "date": "last_update"
+     }
+    },
+    {
+     "id": "ambito",
+     "web": true,
+     "app": true,
+     "url": "https://mercados.ambito.com/dolar/informal/variacion",
+     "json": {
+      "codeConst": "USD",
+      "value": "avg:compra,venta",
+      "date": "fecha",
+      "dateFmt": "dd/MM/yyyy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blue-buy",
+   "country": "AR",
+   "cur": "ARS",
+   "name": "Dólar blue (informal market)",
+   "short": "Blue",
+   "variant": "informal_buy",
+   "tz": "America/Argentina/Buenos_Aires",
+   "days": "12345",
+   "pub": "11:00",
+   "src": [
+    {
+     "id": "bluelytics",
+     "web": true,
+     "app": true,
+     "url": "https://api.bluelytics.com.ar/v2/latest",
+     "json": {
+      "rows": "blue",
+      "codeConst": "USD",
+      "value": "value_buy",
+      "date": "last_update"
+     }
+    },
+    {
+     "id": "ambito",
+     "web": true,
+     "app": true,
+     "url": "https://mercados.ambito.com/dolar/informal/variacion",
+     "json": {
+      "codeConst": "USD",
+      "value": "compra",
+      "date": "fecha",
+      "dateFmt": "dd/MM/yyyy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blue-sell",
+   "country": "AR",
+   "cur": "ARS",
+   "name": "Dólar blue (informal market)",
+   "short": "Blue",
+   "variant": "informal_sell",
+   "tz": "America/Argentina/Buenos_Aires",
+   "days": "12345",
+   "pub": "11:00",
+   "src": [
+    {
+     "id": "bluelytics",
+     "web": true,
+     "app": true,
+     "url": "https://api.bluelytics.com.ar/v2/latest",
+     "json": {
+      "rows": "blue",
+      "codeConst": "USD",
+      "value": "value_sell",
+      "date": "last_update"
+     }
+    },
+    {
+     "id": "ambito",
+     "web": true,
+     "app": true,
+     "url": "https://mercados.ambito.com/dolar/informal/variacion",
+     "json": {
+      "codeConst": "USD",
+      "value": "venta",
+      "date": "fecha",
+      "dateFmt": "dd/MM/yyyy"
+     }
+    }
+   ]
+  },
+  {
    "id": "bcp",
    "country": "PY",
    "cur": "PYG",

@@ -233,9 +233,14 @@ struct CbPickerPage: View {
     private static func key(_ id: String) -> String { id.replacingOccurrences(of: "-", with: "").uppercased() }
     /// без запроса — по алфавиту стран; с запросом — по совпадению, с подсказкой «почему нашлось»
     private var found: [(bank: CbRates.Bank, hint: String?)] {
+        // у одной страны основной курс первым, остальные — в порядке каталога (sorted нестабилен)
+        let order = Dictionary(uniqueKeysWithValues: ConverterViewModel.cbBanks.enumerated().map { ($1.id, $0) })
+        let second = { (b: CbRates.Bank) in b.variant == "buying" || (b.variant ?? "").hasPrefix("informal") }
         let all = ConverterViewModel.cbBanks.sorted {
             let a = country($0), b = country($1)
-            return a != b ? a.compare(b, locale: loc) == .orderedAscending : ($0.variant != "buying" && $1.variant == "buying")
+            if a != b { return a.compare(b, locale: loc) == .orderedAscending }
+            if second($0) != second($1) { return !second($0) }
+            return order[$0.id, default: 0] < order[$1.id, default: 0]
         }
         let q = query.trimmingCharacters(in: .whitespaces)
         if q.isEmpty { return all.map { ($0, nil) } }
@@ -289,7 +294,7 @@ struct LanguagePage: View {
     var body: some View {
         List {
             Button {
-                L10n.chosenLang = L10n.systemTag; vm.langVersion += 1
+                L10n.chosenLang = L10n.systemTag; vm.langVersion += 1; vm.publishWidget()
             } label: {
                 HStack {
                     Text(L10n.t("language_system")).foregroundColor(.primary)
@@ -301,7 +306,7 @@ struct LanguagePage: View {
             }
             ForEach(CurrencyData.languages, id: \.0) { tag, native in
                 Button {
-                    L10n.chosenLang = tag; vm.langVersion += 1
+                    L10n.chosenLang = tag; vm.langVersion += 1; vm.publishWidget()
                 } label: {
                     HStack {
                         Text(native).foregroundColor(.primary)

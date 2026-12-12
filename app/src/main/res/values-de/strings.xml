@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">Steuerkurs</string>
     <string name="cb_variant_customs">Zollkurs</string>
     <string name="cb_variant_treasury">Kurs des Finanzministeriums</string>
+    <string name="cb_variant_informal">inoffiziell, Mittelkurs</string>
+    <string name="cb_variant_informal_buy">inoffiziell, Sie kaufen Pesos</string>
+    <string name="cb_variant_informal_sell">inoffiziell, Sie verkaufen Pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Ihre Währungen zum aktuellen Kurs</string>
+    <string name="widget_no_data">FIXXE öffnen, um Kurse zu laden</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Erste Währungen aus der App-Liste</string>
+    <string name="widget_choose">Währungen wählen</string>
+    <string name="widget_choose_hint">Bis zu 6. Die erste ist die Basis.</string>
+    <string name="widget_amount">Betrag der Basiswährung</string>
+    <string name="widget_save">Speichern</string>
 </resources>

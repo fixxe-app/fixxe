@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">نرخ مالیاتی</string>
     <string name="cb_variant_customs">نرخ گمرکی</string>
     <string name="cb_variant_treasury">نرخ خزانه‌داری</string>
+    <string name="cb_variant_informal">غیررسمی، میانگین</string>
+    <string name="cb_variant_informal_buy">غیررسمی، پزو می‌خرید</string>
+    <string name="cb_variant_informal_sell">غیررسمی، پزو می‌فروشید</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">ارزهای شما با نرخ فعلی</string>
+    <string name="widget_no_data">برای دریافت نرخ‌ها FIXXE را باز کنید</string>
+    <string name="widget_config_title">ویجت</string>
+    <string name="widget_from_app">اولین ارزهای فهرست برنامه</string>
+    <string name="widget_choose">انتخاب ارزها</string>
+    <string name="widget_choose_hint">تا ۶ مورد. اولی ارز پایه است.</string>
+    <string name="widget_amount">مبلغ ارز پایه</string>
+    <string name="widget_save">ذخیره</string>
 </resources>

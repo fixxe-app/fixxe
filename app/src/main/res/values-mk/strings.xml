@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">даночен</string>
     <string name="cb_variant_customs">царински</string>
     <string name="cb_variant_treasury">на Министерството за финансии</string>
+    <string name="cb_variant_informal">неофицијален, среден</string>
+    <string name="cb_variant_informal_buy">неофицијален, купувате пезоси</string>
+    <string name="cb_variant_informal_sell">неофицијален, продавате пезоси</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Вашите валути по тековниот курс</string>
+    <string name="widget_no_data">Отворете FIXXE за да се вчитаат курсевите</string>
+    <string name="widget_config_title">Виџет</string>
+    <string name="widget_from_app">Првите валути од листата во апликацијата</string>
+    <string name="widget_choose">Изберете валути</string>
+    <string name="widget_choose_hint">До 6. Првата е основна.</string>
+    <string name="widget_amount">Износ на основната валута</string>
+    <string name="widget_save">Зачувај</string>
 </resources>

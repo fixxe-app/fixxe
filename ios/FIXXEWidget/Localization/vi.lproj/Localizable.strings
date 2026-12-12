@@ -1,0 +1,4 @@
+/* Подписи окна «Изменить виджет» (AppIntent) */
+"Currency" = "Loại tiền";
+"Currencies" = "Các loại tiền";
+"Amount" = "Số tiền";

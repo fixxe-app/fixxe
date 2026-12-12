@@ -68,7 +68,7 @@ description: 'O FIXXE é um conversor de moedas rápido e limpo, com taxas médi
   Uma das fontes de taxas de reserva: Rates By Exchange Rate API.
 
   '
-whats_new: "As taxas oficiais agora cobrem mais de 100 países: adicionados Coreia do Sul, EAU, Arábia Saudita, Catar, Uruguai, Peru, Argélia, Mongólia e outros. A pesquisa encontra um país pela capital, grandes cidades ou nome comum — Londres, Dubai, Seul."
+whats_new: "Widgets para a Tela de Início e a Tela Bloqueada (iOS 17 ou posterior): suas moedas na cotação atual, com fonte e horário. Escolha as moedas e o valor no próprio widget; as cotações são atualizadas em segundo plano a cada 4 horas. Argentina: além da cotação oficial, o dólar “blue” informal — médio, quando você compra pesos e quando vende pesos."
 landing:
   credit_prefix: "Uma das fontes de taxas de reserva:"
   page_title: FIXXE — conversor de moedas

@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">kurs tatimor</string>
     <string name="cb_variant_customs">kurs doganor</string>
     <string name="cb_variant_treasury">kurs i Thesarit</string>
+    <string name="cb_variant_informal">jozyrtar, mesatar</string>
+    <string name="cb_variant_informal_buy">jozyrtar, blini peso</string>
+    <string name="cb_variant_informal_sell">jozyrtar, shitni peso</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Monedhat tuaja me kursin aktual</string>
+    <string name="widget_no_data">Hapni FIXXE për të ngarkuar kurset</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Monedhat e para nga lista e aplikacionit</string>
+    <string name="widget_choose">Zgjidhni monedhat</string>
+    <string name="widget_choose_hint">Deri në 6. E para është baza.</string>
+    <string name="widget_amount">Shuma e monedhës bazë</string>
+    <string name="widget_save">Ruaj</string>
 </resources>

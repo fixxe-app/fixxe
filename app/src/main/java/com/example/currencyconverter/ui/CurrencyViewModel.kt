@@ -50,24 +50,13 @@ data class CbUi(
 
 class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val prefs = app.getSharedPreferences("axe_prefs", Context.MODE_PRIVATE)
     private val repository = CurrencyRepository()
+    // запрос и кэш курсов — общие с фоновым обновлением виджета
+    private val fetcher = com.example.currencyconverter.data.RatesFetcher(app, repository)
+    private val prefs = fetcher.prefs
 
-    // курс ЦБ — до init с refresh(): запрос уходит на IO-поток, пока конструктор ещё идёт
-    private val cbHttp by lazy {
-        okhttp3.OkHttpClient.Builder().connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-            .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS).callTimeout(12, java.util.concurrent.TimeUnit.SECONDS).build()
-    }
-    private fun cbGet(url: String, enc: String?): String {
-        // кэш HTTP не нужен: что запомнить, решает CbKeeper
-        val req = okhttp3.Request.Builder().url(url).header("Cache-Control", "no-cache").build()
-        cbHttp.newCall(req).execute().use { r -> return com.example.currencyconverter.data.Net.text(r, enc ?: "UTF-8") }
-    }
-
-    private val cbKeeper = com.example.currencyconverter.data.CbKeeper(
-        // commit, а не apply: зовётся с IO-потока, а попытка должна дожить до диска,
-        // даже если процесс убьют посреди запроса
-        get = { prefs.getString(it, null) }, put = { k, v -> prefs.edit().putString(k, v).commit() })
+    /** Виджеты на рабочем столе перерисовать: курсы, список или вид чисел поменялись. */
+    private fun updateWidgets() = com.example.currencyconverter.widget.RatesWidget.updateAll(getApplication())
 
     init {
         // сохранённый выбор источника — один раз переносим на новую нумерацию
@@ -89,17 +78,19 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     private fun loadCurrencies(): MutableList<String> {
         val saved = prefs.getString("currencies", null)
         return if (saved != null) saved.split(",").toMutableList()
-        else mutableListOf("EUR", "USD", "RSD", "GEL", "ILS", "TJS", "CHF")
+        else DEFAULT_CODES.toMutableList()
     }
 
     private fun saveCurrencies() {
         prefs.edit().putString("currencies", displayCurrencies.joinToString(",")).apply()
+        updateWidgets()
     }
 
     fun getDecimalPlaces(): Int = prefs.getInt("decimal_places", 0)
 
     fun setDecimalPlaces(n: Int) {
         prefs.edit().putInt("decimal_places", n).apply()
+        updateWidgets()
         _state.value = _state.value.copy(decimalPlaces = n)
     }
 
@@ -108,6 +99,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setGrouping(mode: Int) {
         prefs.edit().putInt("grouping", mode).apply()
+        updateWidgets()
         _state.value = _state.value.copy(grouping = mode)
     }
 
@@ -116,6 +108,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setRoundUp(up: Boolean) {
         prefs.edit().putBoolean("round_up", up).apply()
+        updateWidgets()
         _state.value = _state.value.copy(roundUp = up)
     }
 
@@ -152,9 +145,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // --- Курс центробанка: пункт после всех источников ---
-    val cbBanks: List<CbRates.Bank> by lazy {
-        CbRates.catalog(getApplication<Application>().assets.open("cb-banks.json").bufferedReader().readText())
-    }
+    val cbBanks: List<CbRates.Bank> get() = fetcher.cbBanks
     /** Поиск банка тем же движком, что поиск валют: страна на любом языке, код страны,
      *  местные названия, опечатки, раскладка (словарь — tools/cb/sync.mjs) */
     val cbSearch: com.example.currencyconverter.data.CurrencySearch? by lazy {
@@ -163,13 +154,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Выбранный банк; не выбран — страны устройства, иначе ЕЦБ */
-    fun cbBank(): CbRates.Bank {
-        prefs.getString("cb_bank", null)?.let { id -> cbBanks.firstOrNull { it.id == id }?.let { return it } }
-        val region = Locale.getDefault().country.uppercase()
-        // у банка на несколько стран (BCEAO, ECCB) — список countries
-        val here = { b: CbRates.Bank -> b.country == region || b.o.getAsJsonArray("countries")?.any { it.asString == region } == true }
-        return cbBanks.firstOrNull { here(it) && it.variant != "buying" } ?: cbBanks.first { it.id == "ecb" }
-    }
+    fun cbBank(): CbRates.Bank = fetcher.cbBank()
     fun setCbBank(id: String) {
         prefs.edit().putString("cb_bank", id).putInt("rate_source", CB_MODE).apply()
         onlyNew = false
@@ -261,13 +246,8 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     /** Курсы держим в кэше: без сети приложение всё равно считает,
      *  а если кэшу больше суток — интерфейс об этом предупреждает. */
     private fun cacheRates(rates: Map<String, Double>, source: String, cb: CbUi? = null) {
-        val payload = rates.entries.joinToString(",") { "${it.key}=${it.value}" }
-        prefs.edit()
-            .putString("cached_rates", payload)
-            .putString("cached_source", source)
-            .putString("cached_cb", cb?.let { com.google.gson.Gson().toJson(it) })
-            .putLong("cached_at", System.currentTimeMillis())
-            .apply()
+        fetcher.save(rates, source, cb)
+        updateWidgets()
     }
 
     private fun loadCachedRates(): Triple<Map<String, Double>, String, Long>? {
@@ -361,10 +341,8 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
             android.util.Log.d(FETCH_TAG, "rates fetch")
             _state.value = _state.value.copy(isLoading = true, error = null)
             try {
-            val cbMode = getSourceMode() == CB_MODE
             var cb: CbUi? = null
-            val result = if (cbMode) runCatching { cbRates().also { cb = it.second }.first }
-                         else repository.getRates(getSourceMode(), displayCurrencies.toList(), onlyNew = reuse)
+            val result = fetcher.fetch(displayCurrencies.toList(), onlyNew = reuse).map { cb = it.second; it.first }
             result.fold(
                 onSuccess = { snap ->
                     allRates = snap.rates
@@ -418,29 +396,6 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
     private fun cachedCb(source: String): CbUi? =
         if (!source.startsWith("cb:")) null
         else try { com.google.gson.Gson().fromJson(prefs.getString("cached_cb", null), CbUi::class.java) } catch (_: Exception) { null }
-
-    private fun cbList(bank: CbRates.Bank): CbRates.CbList = cbKeeper.list(bank) { now ->
-        CbRates.load(bank, { url, s -> cbGet(url, s["enc"]?.asString) }, { id -> cbGet("$CB_SERVER$id.json", null) }, now)
-    }
-
-    /** Курсы ЦБ как у остальных источников (единиц валюты за единицу местной);
-     *  валют не из листа — по рыночному курсу (цепочка «Авто»), с пометкой. */
-    private suspend fun cbRates(): Pair<com.example.currencyconverter.data.RatesSnapshot, CbUi> {
-        val bank = cbBank()
-        val list = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { cbList(bank) }
-        val rates = HashMap<String, Double>()
-        rates[bank.cur] = 1.0
-        for (c in list.rates.keys) CbRates.localPerOne(list, bank.cur, c)?.let { rates[c] = 1 / it }
-        val market = HashSet<String>()
-        if (displayCurrencies.any { it !in rates }) {
-            repository.getRates(0, displayCurrencies.toList()).getOrNull()?.let { m ->
-                val base = m.rates[bank.cur]
-                if (base != null && base > 0) for ((c, v) in m.rates) if (c !in rates) { rates[c] = v / base; market.add(c) }
-            }
-        }
-        return com.example.currencyconverter.data.RatesSnapshot(rates, "cb:" + bank.id) to
-            CbUi(bank.id, bank.short, bank.name, list.date, list.current, bank.cur, list.inv, list.rates, market)
-    }
 
     /** Курсор встал в строку, но ничего ещё не введено. Без поправки строка
      *  сразу становится базой — как было всегда. С поправкой база остаётся
@@ -665,10 +620,9 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         /** «Курс центробанка» — пункт после всех источников */
-        val CB_MODE = CurrencyRepository.SOURCES.size + 1
-        // rates.fixxe.app is FIXXE's private backend. Using it from any other app, website,
-        // script or service, for any purpose, is prohibited; only the official FIXXE apps may call it.
-        private const val CB_SERVER = "https://rates.fixxe.app/cb/"
+        val CB_MODE = com.example.currencyconverter.data.RatesFetcher.CB_MODE
+        /** Валюты нового пользователя — и у виджета, пока приложение их не сохранило */
+        val DEFAULT_CODES = listOf("EUR", "USD", "RSD", "GEL", "ILS", "TJS", "CHF")
         /** Курсы обновляются раз в сутки, чаще раза в 10 секунд дёргать API незачем. */
         private const val MIN_FETCH_INTERVAL_MS = 10_000L
         /** Принудительный запрос — не чаще раза в 2 с (FORCE_GAP в web/app.js) */

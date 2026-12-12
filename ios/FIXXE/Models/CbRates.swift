@@ -266,10 +266,12 @@ enum CbRates {
             let data = try JSONSerialization.jsonObject(with: Data(text.utf8), options: [.fragmentsAllowed])
             let fmt = j["dateFmt"] as? String
             var list = jsonPath(data, j["rows"] as? String)
-            if let d = list as? [String: Any] { list = Array(d.values) }
+            // codeConst: источник отдаёт курс одной валюты одним объектом (dólar blue), код — из каталога
+            let one = j["codeConst"] as? String
+            if let d = list as? [String: Any] { list = one != nil ? [d] : Array(d.values) }
             for r in (list as? [Any]) ?? [] {
                 let get = { (k: String) in str(jsonPath(r, k)) }
-                rows.append((get(j["code"] as! String), readValue(get, j["value"] as! String), unitOf(get, j),
+                rows.append((one ?? get((j["code"] as? String) ?? ""), readValue(get, j["value"] as! String), unitOf(get, j),
                              (j["rowDate"] as? String).flatMap { parseDate(get($0), fmt) }))
             }
             if let d = j["date"] as? String { listDate = parseDate(str(jsonPath(data, d)), fmt) }

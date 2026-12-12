@@ -19,7 +19,8 @@ async function get(url, enc, origin, s = {}) {
   const to = setTimeout(() => ctrl.abort(), 20000);
   try {
     const r = await fetch(url, { signal: ctrl.signal, method: s.post ? 'POST' : 'GET', body: s.post,
-      headers: { ...(s.headers || {}), ...(origin ? { Origin: 'https://fixxe.app' } : {}) } });
+      // как сервер-сборщик: часть сайтов (Ámbito) отвечает 403 на User-Agent «node»
+      headers: { 'User-Agent': 'FIXXE-rates/1 (+https://fixxe.app)', ...(s.headers || {}), ...(origin ? { Origin: 'https://fixxe.app' } : {}) } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const cors = r.headers.get('access-control-allow-origin');
     const buf = await r.arrayBuffer();

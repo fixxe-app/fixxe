@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Малый виджет: сумма в первой валюте, крупно — во второй, курс, статус.
+     Длинное число не переносится и не режется молча: autoSize (API 26+), иначе многоточие -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="12dp"
+    android:gravity="center_vertical">
+    <TextView android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:textSize="13sp" android:maxLines="1" android:ellipsize="end"
+        android:textDirection="ltr" android:textAlignment="viewStart"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="13sp" />
+    <TextView android:id="@+id/w_main" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" android:maxLines="1"
+        android:ellipsize="end" android:textDirection="ltr" android:textAlignment="viewStart"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="26sp" />
+    <TextView android:id="@+id/w_rate" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:textSize="12sp" android:maxLines="1" android:ellipsize="end"
+        android:textDirection="ltr" android:textAlignment="viewStart"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="12sp" />
+    <!-- статус двумя полями: цвет «устарело» берёт из ресурсов сам лаунчер — по своей теме -->
+    <TextView android:id="@+id/w_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textColor="@color/text_secondary" android:textSize="11sp"
+        android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/w_status_warn" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textColor="@color/status_stale" android:textSize="11sp"
+        android:maxLines="2" android:ellipsize="end" android:visibility="gone" />
+    <!-- подпись ExchangeRate-API — отдельной строкой, ни с чем не склеивается (условие их тарифа) -->
+    <TextView android:id="@+id/w_attr" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/attribution" android:textColor="@color/accent" android:textSize="10sp"
+        android:maxLines="1" android:visibility="gone"
+        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="10sp" />
+</LinearLayout>

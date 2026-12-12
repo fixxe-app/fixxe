@@ -68,7 +68,7 @@ description: 'FIXXE është një konvertues monedhash i shpejtë dhe i pastër m
   Një nga burimet rezervë të kurseve: Rates By Exchange Rate API.
 
   '
-whats_new: "Kurset zyrtare tani për 100+ vende: u shtuan Koreja e Jugut, EBA, Arabia Saudite, Katari, Uruguai, Peruja, Algjeria, Mongolia dhe të tjera. Kërkimi gjen një vend edhe sipas kryeqytetit, qyteteve të mëdha ose emrit të zakonshëm — Londër, Dubai, Seul."
+whats_new: "Widget-e për ekranin bazë dhe ekranin e kyçur (iOS 17 e më i ri): monedhat tuaja me kursin aktual, me burimin dhe orën. Zgjidhni monedhat dhe shumën drejtpërdrejt në widget; kurset rifreskohen në sfond çdo 4 orë. Argjentina: përveç kursit zyrtar, edhe dollari “blu” jozyrtar — mesatar, kur blini peso dhe kur shitni peso."
 landing:
   credit_prefix: "Një nga burimet rezervë të kurseve:"
   page_title: FIXXE — konvertues monedhash

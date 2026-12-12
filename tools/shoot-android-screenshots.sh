@@ -75,6 +75,15 @@ tap_id() { local c; c=$(center "$1") || fail "нет элемента $1 на э
 close_dialog() { for i in 1 2 3; do adb shell input keyevent KEYCODE_BACK; sleep 1
                    screen; grep -q "resource-id=\"$PKG:id/btnSettings\"" "$WORK/ui.txt" && return 0; done
                  fail "окно не закрылось"; }
+# Окно открылось, когда главный экран ушёл из дерева; на медленном эмуляторе
+# это бывает и через 5 с — без ожидания кадр выходил с главным экраном (1.76)
+open_dialog() { tap_id "$1"
+                for i in $(seq 1 15); do screen; grep -q "resource-id=\"$PKG:id/btnSettings\"" "$WORK/ui.txt" || { sleep 1; return 0; }; sleep 1; done
+                fail "окно по $1 не открылось"; }
+# у планшета клавиатура поиска закрывает список — прячем, окно остаётся
+hide_keyboard() { adb shell dumpsys input_method | grep -q 'mInputShown=true' || return 0
+                  adb shell input keyevent KEYCODE_BACK; sleep 1.5
+                  screen; grep -q "resource-id=\"$PKG:id/btnSettings\"" "$WORK/ui.txt" && fail "вместе с клавиатурой закрылось окно" || true; }
 shot()   { adb exec-out screencap -p > "$OUT/$KIND-$1.png"; echo "  ✓ $KIND-$1.png"; }
 
 start_with_theme() {  # start_with_theme <0|1|2>
@@ -111,10 +120,10 @@ echo "→ кадры ($KIND)"
 start_with_theme 1;  shot 1
 start_with_theme 2;  shot 2
 start_with_theme 1
-tap_id btnAddCurrency; shot 3; close_dialog
-tap_id btnSettings;    shot 4; close_dialog
+open_dialog btnAddCurrency; hide_keyboard; shot 3; close_dialog
+open_dialog btnSettings;    shot 4; close_dialog
 # пояснение о курсах открывает строка статуса вверху («Market rate · 09:41 · … ⓘ»)
-tap_id tvStatus
+open_dialog tvStatus
 shot 5
 adb shell input keyevent KEYCODE_BACK
 [ "$KIND" = tablet ] && adb shell settings put system user_rotation 0 >/dev/null 2>&1 || true

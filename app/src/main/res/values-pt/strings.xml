@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">câmbio fiscal</string>
     <string name="cb_variant_customs">câmbio aduaneiro</string>
     <string name="cb_variant_treasury">câmbio do Tesouro</string>
+    <string name="cb_variant_informal">informal, médio</string>
+    <string name="cb_variant_informal_buy">informal, você compra pesos</string>
+    <string name="cb_variant_informal_sell">informal, você vende pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Suas moedas na cotação atual</string>
+    <string name="widget_no_data">Abra o FIXXE para carregar as cotações</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Primeiras moedas da lista do app</string>
+    <string name="widget_choose">Escolher moedas</string>
+    <string name="widget_choose_hint">Até 6. A primeira é a base.</string>
+    <string name="widget_amount">Valor da moeda base</string>
+    <string name="widget_save">Salvar</string>
 </resources>

@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">سعر الضرائب</string>
     <string name="cb_variant_customs">سعر الجمارك</string>
     <string name="cb_variant_treasury">سعر الخزانة</string>
+    <string name="cb_variant_informal">غير رسمي، السعر الوسطي</string>
+    <string name="cb_variant_informal_buy">غير رسمي، تشتري البيزو</string>
+    <string name="cb_variant_informal_sell">غير رسمي، تبيع البيزو</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">عملاتك بالسعر الحالي</string>
+    <string name="widget_no_data">افتح FIXXE لتحميل الأسعار</string>
+    <string name="widget_config_title">الأداة</string>
+    <string name="widget_from_app">أولى العملات من قائمة التطبيق</string>
+    <string name="widget_choose">اختيار العملات</string>
+    <string name="widget_choose_hint">حتى 6. الأولى هي الأساس.</string>
+    <string name="widget_amount">مبلغ العملة الأساسية</string>
+    <string name="widget_save">حفظ</string>
 </resources>

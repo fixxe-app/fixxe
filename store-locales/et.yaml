@@ -68,7 +68,7 @@ description: 'FIXXE on kiire ja puhas valuutakalkulaator reaalajas keskkurssideg
   Üks varukursiallikatest: Rates By Exchange Rate API.
 
   '
-whats_new: "Ametlikud kursid nüüd 100+ riigile: lisandusid Lõuna-Korea, AÜE, Saudi Araabia, Katar, Uruguay, Peruu, Alžeeria, Mongoolia ja teised. Otsing leiab riigi ka pealinna, suurlinnade või tavalise nime järgi — London, Dubai, Soul."
+whats_new: "Vidinad avakuvale ja lukustuskuvale (iOS 17 ja uuem): sinu valuutad praeguse kursiga, koos allika ja ajaga. Vali valuutad ja summa otse vidinas; kursid uuenevad taustal iga 4 tunni järel. Argentina: lisaks ametlikule kursile ka mitteametlik „sinine“ dollar — keskmine, kui ostad peesosid ja kui müüd peesosid."
 landing:
   credit_prefix: "Üks varukursiallikatest:"
   page_title: FIXXE — valuutakalkulaator

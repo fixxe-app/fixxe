@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">daňový</string>
     <string name="cb_variant_customs">celní</string>
     <string name="cb_variant_treasury">kurz ministerstva financí</string>
+    <string name="cb_variant_informal">neoficiální, střední</string>
+    <string name="cb_variant_informal_buy">neoficiální, kupujete pesa</string>
+    <string name="cb_variant_informal_sell">neoficiální, prodáváte pesa</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Vaše měny v aktuálním kurzu</string>
+    <string name="widget_no_data">Otevřete FIXXE a načtěte kurzy</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">První měny ze seznamu v aplikaci</string>
+    <string name="widget_choose">Vybrat měny</string>
+    <string name="widget_choose_hint">Až 6. První je základní.</string>
+    <string name="widget_amount">Částka v základní měně</string>
+    <string name="widget_save">Uložit</string>
 </resources>

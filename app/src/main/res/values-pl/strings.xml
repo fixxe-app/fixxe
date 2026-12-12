@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">kurs podatkowy</string>
     <string name="cb_variant_customs">kurs celny</string>
     <string name="cb_variant_treasury">kurs Departamentu Skarbu</string>
+    <string name="cb_variant_informal">nieoficjalny, średni</string>
+    <string name="cb_variant_informal_buy">nieoficjalny, kupujesz pesos</string>
+    <string name="cb_variant_informal_sell">nieoficjalny, sprzedajesz pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Twoje waluty po bieżącym kursie</string>
+    <string name="widget_no_data">Otwórz FIXXE, aby wczytać kursy</string>
+    <string name="widget_config_title">Widżet</string>
+    <string name="widget_from_app">Pierwsze waluty z listy w aplikacji</string>
+    <string name="widget_choose">Wybierz waluty</string>
+    <string name="widget_choose_hint">Do 6. Pierwsza jest bazowa.</string>
+    <string name="widget_amount">Kwota waluty bazowej</string>
+    <string name="widget_save">Zapisz</string>
 </resources>

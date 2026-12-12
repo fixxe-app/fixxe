@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">tỷ giá thuế</string>
     <string name="cb_variant_customs">tỷ giá hải quan</string>
     <string name="cb_variant_treasury">tỷ giá Bộ Tài chính</string>
+    <string name="cb_variant_informal">phi chính thức, giá giữa</string>
+    <string name="cb_variant_informal_buy">phi chính thức, bạn mua peso</string>
+    <string name="cb_variant_informal_sell">phi chính thức, bạn bán peso</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Các loại tiền của bạn theo tỷ giá hiện tại</string>
+    <string name="widget_no_data">Mở FIXXE để tải tỷ giá</string>
+    <string name="widget_config_title">Tiện ích</string>
+    <string name="widget_from_app">Các loại tiền đầu tiên trong danh sách ứng dụng</string>
+    <string name="widget_choose">Chọn loại tiền</string>
+    <string name="widget_choose_hint">Tối đa 6. Loại đầu tiên là tiền gốc.</string>
+    <string name="widget_amount">Số tiền của loại tiền gốc</string>
+    <string name="widget_save">Lưu</string>
 </resources>

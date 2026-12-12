@@ -68,7 +68,7 @@ description: 'FIXXE — greitas ir tvarkingas valiutų keitiklis su tikralaikiai
   Vienas iš atsarginių kursų šaltinių: Rates By Exchange Rate API.
 
   '
-whats_new: "Oficialūs kursai dabar 100+ šalių: pridėtos Pietų Korėja, JAE, Saudo Arabija, Kataras, Urugvajus, Peru, Alžyras, Mongolija ir kitos. Paieška randa šalį ir pagal sostinę, didžiuosius miestus ar įprastą pavadinimą — Londonas, Dubajus, Seulas."
+whats_new: "Valdikliai pradžios ir užrakinimo ekranui (iOS 17 ir naujesnė): jūsų valiutos dabartiniu kursu, su šaltiniu ir laiku. Valiutas ir sumą pasirinkite tiesiai valdiklyje; kursai fone atnaujinami kas 4 valandas. Argentina: be oficialaus kurso – ir neoficialus „mėlynasis“ doleris: vidurinis, kai perkate pesus ir kai parduodate pesus."
 landing:
   credit_prefix: "Vienas iš atsarginių kursų šaltinių:"
   page_title: FIXXE — valiutų keitiklis

@@ -40,17 +40,28 @@ const readJson = file => { try { return JSON.parse(fs.readFileSync(file, 'utf8')
 const pauseFile = path.join(STATE, 'pause.json');
 const pause = readJson(pauseFile);
 class Paused extends Error {}
+// Обрыв соединения повторяем один раз через 3 с: Эксимбанк Кореи рвёт первое
+// соединение после паузы, следующее проходит. Ошибки сертификата не повторяем
+async function fetchRetry(u, o) {
+  try { return await fetch(u, o); } catch (e) {
+    if (o.signal.aborted || /CERT|SIGNATURE|SELF_SIGNED/.test(e.cause?.code || '')) throw e;
+    await sleep(3000); return fetch(u, o);
+  }
+}
+const why = e => e.message + (e.cause?.code ? ' ' + e.cause.code : '');
+
 async function get(url, s = {}) {
   const host = new URL(url).host, p = pause[host];
   if (p && Date.now() < p.until) throw new Paused(`${host}: пауза до ${new Date(p.until).toISOString().slice(11, 16)}`);
   const ctrl = new AbortController();
-  const to = setTimeout(() => ctrl.abort(), 20000);
+  // 30 с на запрос с повтором: тайм-аут подключения 10 с + пауза 3 с + полная вторая попытка
+  const to = setTimeout(() => ctrl.abort(), 30000);
   try {
     // s.cookies: переадресации проходим сами и несём куки — балансировщик Эксимбанка Кореи
     // ставит куку и шлёт на тот же адрес, без неё — по кругу
     let r, jar = [], u = url;
     for (let hop = 0; ; hop++) {
-      r = await fetch(u, { signal: ctrl.signal, method: s.post ? 'POST' : 'GET', body: s.post, redirect: s.cookies ? 'manual' : 'follow',
+      r = await fetchRetry(u, { signal: ctrl.signal, method: s.post ? 'POST' : 'GET', body: s.post, redirect: s.cookies ? 'manual' : 'follow',
         headers: { 'User-Agent': UA, ...(s.headers || {}), ...(jar.length ? { Cookie: jar.join('; ') } : {}) } });
       if (!s.cookies || r.status < 300 || r.status > 399 || hop >= 5) break;
       jar.push(...(r.headers.getSetCookie?.() || []).map(c => c.split(';')[0]));
@@ -393,12 +404,12 @@ async function collect(bank, now) {
       const list = await fromSource(bank, s, now);
       got.push({ id: s.id, list, plain: plain(s) });
       if (!plain(s) && (!st.cur || list.date >= st.cur.date)) break;
-    } catch (e) { log(bank.id, s.id, '✗', e.message); }
+    } catch (e) { log(bank.id, s.id, '✗', why(e)); }
   }
   // Frankfurter — когда свои источники ничего надёжного не дали (или их нет)
   if (bank.fk && !got.some(g => !g.plain && g.list.date <= z.date)) {
     try { st.fk = await fromFrankfurter(bank, st, save); got.push({ id: 'frankfurter', list: st.fk }); }
-    catch (e) { log(bank.id, 'frankfurter', '✗', e.message); }
+    catch (e) { log(bank.id, 'frankfurter', '✗', why(e)); }
   }
   for (const g of got.filter(g => g.plain))
     if (!got.some(o => !o.plain && o.list.date === g.list.date && same(g.list, o.list, bank.cur))) {

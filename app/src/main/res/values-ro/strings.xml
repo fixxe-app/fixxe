@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">fiscal</string>
     <string name="cb_variant_customs">vamal</string>
     <string name="cb_variant_treasury">al Trezoreriei</string>
+    <string name="cb_variant_informal">neoficial, mediu</string>
+    <string name="cb_variant_informal_buy">neoficial, cumpărați pesos</string>
+    <string name="cb_variant_informal_sell">neoficial, vindeți pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Monedele tale la cursul actual</string>
+    <string name="widget_no_data">Deschide FIXXE pentru a încărca cursurile</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Primele monede din lista aplicației</string>
+    <string name="widget_choose">Alege monedele</string>
+    <string name="widget_choose_hint">Până la 6. Prima este baza.</string>
+    <string name="widget_amount">Suma în moneda de bază</string>
+    <string name="widget_save">Salvează</string>
 </resources>

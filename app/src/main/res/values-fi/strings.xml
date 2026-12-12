@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">verokurssi</string>
     <string name="cb_variant_customs">tullikurssi</string>
     <string name="cb_variant_treasury">valtiovarainministeriön kurssi</string>
+    <string name="cb_variant_informal">epävirallinen, keskikurssi</string>
+    <string name="cb_variant_informal_buy">epävirallinen, ostat pesoja</string>
+    <string name="cb_variant_informal_sell">epävirallinen, myyt pesoja</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Valuuttasi nykyisellä kurssilla</string>
+    <string name="widget_no_data">Avaa FIXXE ladataksesi kurssit</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Ensimmäiset valuutat sovelluksen listasta</string>
+    <string name="widget_choose">Valitse valuutat</string>
+    <string name="widget_choose_hint">Enintään 6. Ensimmäinen on perusvaluutta.</string>
+    <string name="widget_amount">Perusvaluutan summa</string>
+    <string name="widget_save">Tallenna</string>
 </resources>

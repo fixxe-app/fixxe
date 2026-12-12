@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">कर दर</string>
     <string name="cb_variant_customs">सीमा शुल्क दर</string>
     <string name="cb_variant_treasury">ट्रेज़री दर</string>
+    <string name="cb_variant_informal">अनौपचारिक, औसत</string>
+    <string name="cb_variant_informal_buy">अनौपचारिक, आप पेसो खरीदते हैं</string>
+    <string name="cb_variant_informal_sell">अनौपचारिक, आप पेसो बेचते हैं</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">मौजूदा दर पर आपकी मुद्राएँ</string>
+    <string name="widget_no_data">दरें लोड करने के लिए FIXXE खोलें</string>
+    <string name="widget_config_title">विजेट</string>
+    <string name="widget_from_app">ऐप सूची की पहली मुद्राएँ</string>
+    <string name="widget_choose">मुद्राएँ चुनें</string>
+    <string name="widget_choose_hint">6 तक। पहली आधार मुद्रा है।</string>
+    <string name="widget_amount">आधार मुद्रा की राशि</string>
+    <string name="widget_save">सहेजें</string>
 </resources>

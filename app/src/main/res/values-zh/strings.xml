@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">税务汇率</string>
     <string name="cb_variant_customs">海关汇率</string>
     <string name="cb_variant_treasury">财政部汇率</string>
+    <string name="cb_variant_informal">非官方，中间价</string>
+    <string name="cb_variant_informal_buy">非官方，您买入比索</string>
+    <string name="cb_variant_informal_sell">非官方，您卖出比索</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">按当前汇率查看您的货币</string>
+    <string name="widget_no_data">打开 FIXXE 以加载汇率</string>
+    <string name="widget_config_title">小组件</string>
+    <string name="widget_from_app">应用列表中的前几种货币</string>
+    <string name="widget_choose">选择货币</string>
+    <string name="widget_choose_hint">最多 6 种。第一种为基准货币。</string>
+    <string name="widget_amount">基准货币金额</string>
+    <string name="widget_save">保存</string>
 </resources>

@@ -246,10 +246,13 @@ object CbRates {
             val data = Gson().fromJson(text, JsonElement::class.java)
             val fmt = f["dateFmt"]?.asString
             var list = jsonPath(data, f["rows"]?.asString)
-            if (list != null && list.isJsonObject) list = JsonArray().also { a -> list!!.asJsonObject.entrySet().forEach { a.add(it.value) } }
+            // codeConst: источник отдаёт курс одной валюты одним объектом (dólar blue), код — из каталога
+            val one = f["codeConst"]?.asString
+            if (list != null && list.isJsonObject) list = JsonArray().also { a ->
+                if (one != null) a.add(list) else list!!.asJsonObject.entrySet().forEach { a.add(it.value) } }
             for (r in (list as? JsonArray) ?: JsonArray()) {
                 val get = { k: String -> str(jsonPath(r, k)) }
-                rows.add(Row(get(f["code"].asString), readValue(get, f["value"].asString), unitOf(get, f),
+                rows.add(Row(one ?: get(f["code"].asString), readValue(get, f["value"].asString), unitOf(get, f),
                     f["rowDate"]?.asString?.let { parseDate(get(it), fmt) }))
             }
             f["date"]?.asString?.let { listDate = parseDate(str(jsonPath(data, it)), fmt) }

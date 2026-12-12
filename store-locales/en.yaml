@@ -73,7 +73,7 @@ description: 'FIXXE is a fast, clean currency converter and currency calculator 
   One of the backup rate sources: Rates By Exchange Rate API.
 
   '
-whats_new: "Official rates now cover 100+ countries: added South Korea, the UAE, Saudi Arabia, Qatar, Uruguay, Peru, Algeria, Mongolia and more. Search finds a country by its capital, big cities or everyday name — London, Dubai, Seoul."
+whats_new: "Widgets for the Home Screen and Lock Screen (iOS 17 and later): your currencies at the current rate, with the source and time. Choose the currencies and amount right in the widget; rates refresh in the background every 4 hours. Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos."
 landing:
   credit_prefix: "One of the backup rate sources:"
   page_title: FIXXE — currency converter

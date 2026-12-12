@@ -1,3 +1,2 @@
-• Official rates for 100+ countries: added South Korea (central rate or weekly customs rate), the UAE, Saudi Arabia, Qatar, Uruguay, Peru, Albania, Algeria, Mongolia, Laos, Guatemala, Honduras, Nicaragua, the Dominican Republic, Trinidad and Tobago, the West African CFA zone and the Eastern Caribbean.
-• Search finds a country by its capital, big cities or everyday name: London, Dubai, Seoul, UK.
-• Gentler on rate sources: waits after failures and ignores broken data.
+• Home screen widget: your currencies at the current rate, with the source and time. Choose the currencies and the amount in the widget settings; rates refresh in the background every 4 hours while the widget is on the screen.
+• Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos.

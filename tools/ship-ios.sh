@@ -22,6 +22,10 @@ cd "$(dirname "$0")/.."
 # shellcheck disable=SC1091
 [ -f .release.local ] && . ./.release.local
 export TESTFLIGHT_OPS_PROFILE="${TESTFLIGHT_OPS_PROFILE:-}"   # профиль с ключом ASC (см. образец)
+# виджет подписывается своим профилем (testflight-ops создаёт его при первом выпуске)
+export TESTFLIGHT_OPS_EXTRA_BUNDLE_IDS=com.karpinity.fixxe.widget
+# общая группа приложения и виджета: профиль без неё пересоздаётся, без неё на App ID — стоп
+export TESTFLIGHT_OPS_REQUIRE_ENTITLEMENTS=com.apple.security.application-groups
 PY=$HOME/.local/share/uv/tools/appstore-ops/bin/python   # в нём есть cryptography и yaml
 VER=$(grep -E 'MARKETING_VERSION:' ios/project.yml | grep -oE '[0-9]+\.[0-9]+')
 [ -n "$VER" ] || { echo "✗ не нашёл MARKETING_VERSION в ios/project.yml"; exit 1; }

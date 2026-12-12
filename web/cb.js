@@ -149,10 +149,11 @@
     } else if (spec.json) {
       const j = spec.json, data = JSON.parse(text);
       let list = jsonPath(data, j.rows);
-      if (list && !Array.isArray(list)) list = Object.values(list);
+      // codeConst: источник отдаёт курс одной валюты одним объектом (dólar blue), код — из каталога
+      if (list && !Array.isArray(list)) list = j.codeConst ? [list] : Object.values(list);
       for (const r of list || []) {
         const get = f => jsonPath(r, f);
-        rows.push({ code: get(j.code), v: readValue(get, j.value), u: unitOf(get, j),
+        rows.push({ code: j.codeConst || get(j.code), v: readValue(get, j.value), u: unitOf(get, j),
           d: j.rowDate ? parseDate(get(j.rowDate), j.dateFmt) : null });
       }
       if (j.date) listDate = parseDate(jsonPath(data, j.date), j.dateFmt);

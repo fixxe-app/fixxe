@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">שער מס</string>
     <string name="cb_variant_customs">שער מכס</string>
     <string name="cb_variant_treasury">שער האוצר</string>
+    <string name="cb_variant_informal">לא רשמי, שער אמצע</string>
+    <string name="cb_variant_informal_buy">לא רשמי, אתם קונים פסו</string>
+    <string name="cb_variant_informal_sell">לא רשמי, אתם מוכרים פסו</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">המטבעות שלך בשער הנוכחי</string>
+    <string name="widget_no_data">פתחו את FIXXE כדי לטעון שערים</string>
+    <string name="widget_config_title">ווידג׳ט</string>
+    <string name="widget_from_app">המטבעות הראשונים מרשימת האפליקציה</string>
+    <string name="widget_choose">בחירת מטבעות</string>
+    <string name="widget_choose_hint">עד 6. הראשון הוא הבסיס.</string>
+    <string name="widget_amount">סכום במטבע הבסיס</string>
+    <string name="widget_save">שמירה</string>
 </resources>

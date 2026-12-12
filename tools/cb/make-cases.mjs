@@ -21,11 +21,17 @@ const MAP = [['ecb.xml','ecb','ecb'],['lv.xml','ecb','bank.lv'],['nbs.xml','nbs'
   ['boi.json','boi','boi'],['cbu.json','cbu','cbu-json'],['cbu.xml','cbu','cbu-xml'],['bnm.xml','bnm','bnm'],['nbrm.json','nbrm','nbrm'],
   ['cbbh.json','cbbh','cbbh-json'],['cbbh.xml','cbbh','cbbh-xml'],['nbt.xml','nbt','nbt'],['dn.xml','dn','dn'],['rb.json','rb','riksbank'],
   ['mnb.xml','mnb','mnb-soap'],['cba.xml','cba','cba-soap'],
-  ['hmrc.json','hmrc','hmrc-api'],['bazg.xml','bazg','bazg'],['bcra.json','bcra','bcra']];
+  ['hmrc.json','hmrc','hmrc-api'],['bazg.xml','bazg','bazg'],['bcra.json','bcra','bcra'],
+  ['bluelytics.json','blue','bluelytics'],['ambito-blue.json','blue','ambito'],
+  ['bluelytics.json','blue-buy','bluelytics'],['ambito-blue.json','blue-buy','ambito'],
+  ['bluelytics.json','blue-sell','bluelytics'],['ambito-blue.json','blue-sell','ambito']];
 // значения, сверенные с официальными листами 08.12.2026 (местной валюты за 1 единицу)
 const CHECKED = { nbs: { USD: 108.1902, EUR: 117.646 }, cbr: { USD: 83.2502, JPY: 0.517822 }, dn: { EUR: 7.4734 },
   ecb: { USD: 1 / 1.0865 }, 'tcmb-buy': { USD: 50.955 }, tcmb: { USD: (50.955 + 51.0468) / 2 }, cba: { USD: 358.94 },
-  hmrc: { USD: 1 / 1.3158 }, bazg: { USD: 0.86169, JPY: 0.0053725 }, bcra: { USD: 1621 } };
+  hmrc: { USD: 1 / 1.3158 }, bazg: { USD: 0.86169, JPY: 0.0053725 }, bcra: { USD: 1621 },
+  // dólar blue 11.12.2026: покупка 1660, продажа 1680 (Ámbito, Bluelytics) — середина
+  // «вы покупаете песо» — обменник покупает ваши доллары (compra), «продаёте песо» — продаёт доллары (venta)
+  blue: { USD: 1670 }, 'blue-buy': { USD: 1660 }, 'blue-sell': { USD: 1680 } };
 
 const extract = [];
 for (const [file, b, s] of MAP) {

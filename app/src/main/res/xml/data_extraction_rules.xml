@@ -3,4 +3,8 @@
     <cloud-backup>
         <include domain="sharedpref" path="axe_prefs.xml" />
     </cloud-backup>
+    <!-- перенос телефон-в-телефон: номера виджетов там другие, их настройки не переносим -->
+    <device-transfer>
+        <exclude domain="sharedpref" path="fixxe_widgets.xml" />
+    </device-transfer>
 </data-extraction-rules>

@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">세무 환율</string>
     <string name="cb_variant_customs">관세 환율</string>
     <string name="cb_variant_treasury">재무부 환율</string>
+    <string name="cb_variant_informal">비공식, 중간값</string>
+    <string name="cb_variant_informal_buy">비공식, 페소를 삼</string>
+    <string name="cb_variant_informal_sell">비공식, 페소를 팖</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">현재 환율로 보는 내 통화</string>
+    <string name="widget_no_data">환율을 불러오려면 FIXXE를 여세요</string>
+    <string name="widget_config_title">위젯</string>
+    <string name="widget_from_app">앱 목록의 첫 통화들</string>
+    <string name="widget_choose">통화 선택</string>
+    <string name="widget_choose_hint">최대 6개. 첫 번째가 기준입니다.</string>
+    <string name="widget_amount">기준 통화 금액</string>
+    <string name="widget_save">저장</string>
 </resources>

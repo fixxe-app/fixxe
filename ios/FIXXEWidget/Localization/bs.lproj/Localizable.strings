@@ -1,0 +1,4 @@
+/* Подписи окна «Изменить виджет» (AppIntent) */
+"Currency" = "Valuta";
+"Currencies" = "Valute";
+"Amount" = "Iznos";

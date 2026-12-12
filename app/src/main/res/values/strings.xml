@@ -112,4 +112,16 @@
     <string name="cb_variant_tax">tax rate</string>
     <string name="cb_variant_customs">customs rate</string>
     <string name="cb_variant_treasury">Treasury rate</string>
+    <string name="cb_variant_informal">informal, mid-rate</string>
+    <string name="cb_variant_informal_buy">informal, you buy pesos</string>
+    <string name="cb_variant_informal_sell">informal, you sell pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Your currencies at the current rate</string>
+    <string name="widget_no_data">Open FIXXE to load rates</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">First currencies from the app list</string>
+    <string name="widget_choose">Choose currencies</string>
+    <string name="widget_choose_hint">Up to 6. The first one is the base.</string>
+    <string name="widget_amount">Amount of the base currency</string>
+    <string name="widget_save">Save</string>
 </resources>

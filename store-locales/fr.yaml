@@ -68,7 +68,7 @@ description: 'FIXXE est un convertisseur de devises rapide et épuré, avec des 
   L’une des sources de taux de secours : Rates By Exchange Rate API.
 
   '
-whats_new: "Les taux officiels couvrent désormais plus de 100 pays : ajout de la Corée du Sud, des Émirats arabes unis, de l’Arabie saoudite, du Qatar, de l’Uruguay, du Pérou, de l’Algérie, de la Mongolie et d’autres. La recherche trouve un pays par sa capitale, ses grandes villes ou son nom courant — Londres, Dubaï, Séoul."
+whats_new: "Widgets pour l’écran d’accueil et l’écran verrouillé (iOS 17 et versions ultérieures) : vos devises au cours actuel, avec la source et l’heure. Choisissez les devises et le montant directement dans le widget ; les cours se mettent à jour en arrière-plan toutes les 4 heures. Argentine : en plus du cours officiel, le dollar « blue » du marché parallèle — moyen, quand vous achetez des pesos et quand vous vendez des pesos."
 landing:
   credit_prefix: "L’une des sources de taux de secours :"
   page_title: FIXXE — convertisseur de devises

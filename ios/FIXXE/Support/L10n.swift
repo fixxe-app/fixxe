@@ -25,7 +25,11 @@ enum L10n {
 
     /// Язык: выбранный → при «Системном» язык устройства → en.
     /// Ничего не выбрано — английский (а не язык устройства).
+    /// Виджет: язык приложения из снимка — своего выбора языка у него нет
+    static var override: String?
+
     static func resolved() -> String {
+        if let o = override, table[o] != nil { return o }
         guard let c = chosenLang else { return "en" }
         if c == systemTag {
             for pref in Locale.preferredLanguages {

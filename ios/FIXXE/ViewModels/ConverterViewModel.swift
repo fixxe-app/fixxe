@@ -1,16 +1,17 @@
 import Foundation
 import SwiftUI
+import WidgetKit
 
 @MainActor
 final class ConverterViewModel: ObservableObject {
     // Настройки (персист в UserDefaults)
-    @Published var currencies: [String] { didSet { UserDefaults.standard.set(currencies, forKey: "currencies") } }
-    @Published var decimals: Int { didSet { UserDefaults.standard.set(decimals, forKey: "decimals") } }
+    @Published var currencies: [String] { didSet { UserDefaults.standard.set(currencies, forKey: "currencies") ; publishWidget() } }
+    @Published var decimals: Int { didSet { UserDefaults.standard.set(decimals, forKey: "decimals") ; publishWidget() } }
     @Published var sourceMode: Int { didSet { UserDefaults.standard.set(sourceMode, forKey: "source") } }
     /// разделитель разрядов: 0 — нет, 1 — пробел, 2 — запятая
-    @Published var grouping: Int { didSet { UserDefaults.standard.set(grouping, forKey: "grouping") } }
+    @Published var grouping: Int { didSet { UserDefaults.standard.set(grouping, forKey: "grouping") ; publishWidget() } }
     /// округление сумм: true — вверх (показанной суммы точно хватит), false — к ближайшему
-    @Published var roundUp: Bool { didSet { UserDefaults.standard.set(roundUp, forKey: "round_up") } }
+    @Published var roundUp: Bool { didSet { UserDefaults.standard.set(roundUp, forKey: "round_up") ; publishWidget() } }
     /// оформление: 0 — как в системе, 1 — светлое, 2 — тёмное
     @Published var theme: Int { didSet { UserDefaults.standard.set(theme, forKey: "theme") } }
     /// сколько помнить введённую сумму (см. AmountMemory); «не помнить» — и прежнюю не хранить
@@ -110,6 +111,7 @@ final class ConverterViewModel: ObservableObject {
             UserDefaults.standard.set(Date().timeIntervalSince1970 - 3 * 24 * 60 * 60, forKey: "cached_at")
         }
         showCached()   // мгновенный старт с последними известными курсами
+        publishWidget()   // язык или настройки могли смениться, пока виджет спал
     }
 
     // MARK: кэш курсов
@@ -119,7 +121,25 @@ final class ConverterViewModel: ObservableObject {
 
     private static let cacheAge: TimeInterval = 24 * 60 * 60
 
+    /// Снимок для виджета в общую группу и перерисовка виджетов: курсы, список,
+    /// вид чисел или язык поменялись. Поправку курса виджет не берёт — курс чистый.
+    func publishWidget() {
+        guard !rates.isEmpty, case let at = UserDefaults.standard.double(forKey: "cached_at"), at > 0 else { return }
+        let c = cb.map { WidgetSnapshot.Cb(id: $0.id, short: $0.short, date: $0.date, current: $0.current,
+                                           cur: $0.cur, inv: $0.inv, raw: $0.raw, market: $0.market) }
+        var s = WidgetSnapshot(rates: rates, source: currentSource, at: at, cb: c, currencies: currencies,
+                               decimals: decimals, grouping: grouping, roundUp: roundUp, lang: L10n.resolved(),
+                               sourceMode: sourceMode, cbBank: cbBank?.id)
+        let old = WidgetSnapshot.load()
+        // виджет сам загрузил курсы позже, чем приложение, — их не затираем, меняем только настройки
+        if let o = old, o.at > at, o.sourceMode == sourceMode { s.rates = o.rates; s.source = o.source; s.cb = o.cb; s.at = o.at }
+        guard s != old else { return }
+        s.save()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     private func cache(_ rates: [String: Double], source: String) {
+        defer { publishWidget() }
         let d = UserDefaults.standard
         d.set(rates, forKey: "cached_rates")
         d.set(source, forKey: "cached_source")
@@ -232,7 +252,7 @@ final class ConverterViewModel: ObservableObject {
         let region = Locale.current.regionCode?.uppercased() ?? ""
         // у банка на несколько стран (BCEAO, ECCB) — список countries
         let here = { (b: CbRates.Bank) in b.country == region || ((b.o["countries"] as? [String])?.contains(region) ?? false) }
-        return Self.cbBanks.first { here($0) && $0.variant != "buying" } ?? Self.cbBanks.first { $0.id == "ecb" }
+        return Self.cbBanks.first { here($0) && $0.variant != "buying" && !($0.variant ?? "").hasPrefix("informal") } ?? Self.cbBanks.first { $0.id == "ecb" }
     }
     func selectCbBank(_ id: String) {
         UserDefaults.standard.set(id, forKey: "cb_bank")

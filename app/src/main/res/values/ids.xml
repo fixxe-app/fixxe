@@ -3,4 +3,7 @@
     <!-- ссылки внизу настроек: по id их находит smoke-android.sh на любом языке -->
     <item name="setAbout" type="id" />
     <item name="setPrivacy" type="id" />
+    <!-- окно настройки виджета -->
+    <item name="widget_cfg_app" type="id" />
+    <item name="widget_cfg_own" type="id" />
 </resources>

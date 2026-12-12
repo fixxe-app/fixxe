@@ -428,6 +428,66 @@
     "JPY": 10.087747,
     "GBP": 2105.8411
    }
+  },
+  {
+   "bank": "blue",
+   "src": "bluelytics",
+   "file": "bluelytics.json",
+   "date": "2026-12-11",
+   "count": 1,
+   "check": {
+    "USD": 1670
+   }
+  },
+  {
+   "bank": "blue",
+   "src": "ambito",
+   "file": "ambito-blue.json",
+   "date": "2026-12-11",
+   "count": 1,
+   "check": {
+    "USD": 1670
+   }
+  },
+  {
+   "bank": "blue-buy",
+   "src": "bluelytics",
+   "file": "bluelytics.json",
+   "date": "2026-12-11",
+   "count": 1,
+   "check": {
+    "USD": 1660
+   }
+  },
+  {
+   "bank": "blue-buy",
+   "src": "ambito",
+   "file": "ambito-blue.json",
+   "date": "2026-12-11",
+   "count": 1,
+   "check": {
+    "USD": 1660
+   }
+  },
+  {
+   "bank": "blue-sell",
+   "src": "bluelytics",
+   "file": "bluelytics.json",
+   "date": "2026-12-11",
+   "count": 1,
+   "check": {
+    "USD": 1680
+   }
+  },
+  {
+   "bank": "blue-sell",
+   "src": "ambito",
+   "file": "ambito-blue.json",
+   "date": "2026-12-11",
+   "count": 1,
+   "check": {
+    "USD": 1680
+   }
   }
  ],
  "dates": [

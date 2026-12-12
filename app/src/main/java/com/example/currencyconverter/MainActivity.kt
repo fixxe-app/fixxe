@@ -52,6 +52,7 @@ class MainActivity : AppCompatActivity() {
         applyTheme()          // до super.onCreate(): иначе окно моргнёт прежней темой
         super.onCreate(savedInstanceState)
         applyDefaultLanguage()
+        rememberLanguageForWidget()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         loadSearch { }        // словарь поиска валют — в фоне, к открытию «Добавить валюту»
@@ -468,6 +469,8 @@ class MainActivity : AppCompatActivity() {
     private fun cbShort(id: String, short: String): String {
         val v = vm.cbBanks.firstOrNull { it.id == id }?.variant ?: return short
         val res = when (v) { "buying" -> R.string.cb_variant_buying; "tax" -> R.string.cb_variant_tax
+            "informal" -> R.string.cb_variant_informal
+            "informal_buy" -> R.string.cb_variant_informal_buy; "informal_sell" -> R.string.cb_variant_informal_sell
             "customs" -> R.string.cb_variant_customs; "treasury" -> R.string.cb_variant_treasury; else -> R.string.cb_variant_mid }
         return "$short (${getString(res)})"
     }
@@ -494,7 +497,7 @@ class MainActivity : AppCompatActivity() {
                 ?: java.util.Locale("", b.country).getDisplayCountry(loc).takeIf { it.isNotEmpty() && it != b.country } ?: b.name
         val collator = java.text.Collator.getInstance(loc)
         val all = vm.cbBanks.sortedWith(compareBy(collator) { b: com.example.currencyconverter.data.CbRates.Bank -> country(b) }
-            .thenBy { it.variant == "buying" })
+            .thenBy { it.variant == "buying" || it.variant?.startsWith("informal") == true })
         val sel = vm.cbBank().id
         // Вид — как у «Добавить валюту» (те же макеты): поиск сверху, строки
         // «флаг · код валюты · страна», под страной — банк; выбранный — с галочкой
@@ -924,6 +927,17 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton(getString(R.string.back), null)
             .show().backToSettings(fromSettings)
+    }
+
+    /** Лаунчер рисует виджет в своём процессе и языка FIXXE не знает — оставляем ему тег.
+     *  Язык сменили — виджет перерисовывается сразу. */
+    private fun rememberLanguageForWidget() {
+        val prefs = getSharedPreferences("axe_prefs", Context.MODE_PRIVATE)
+        // «Как в системе» — пустой тег: виджет возьмёт язык устройства и при его смене
+        val tag = if (AppCompatDelegate.getApplicationLocales().isEmpty) "" else resources.configuration.locales[0].toLanguageTag()
+        if (prefs.getString("ui_lang", null) == tag) return
+        prefs.edit().putString("ui_lang", tag).apply()
+        com.example.currencyconverter.widget.RatesWidget.updateAll(this)
     }
 
     private fun applyDefaultLanguage() {

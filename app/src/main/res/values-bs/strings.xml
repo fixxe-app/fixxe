@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">poreski</string>
     <string name="cb_variant_customs">carinski</string>
     <string name="cb_variant_treasury">trezorski</string>
+    <string name="cb_variant_informal">neslužbeni, srednji</string>
+    <string name="cb_variant_informal_buy">neslužbeni, kupujete pezose</string>
+    <string name="cb_variant_informal_sell">neslužbeni, prodajete pezose</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Vaše valute po trenutnom kursu</string>
+    <string name="widget_no_data">Otvorite FIXXE da učitate kurseve</string>
+    <string name="widget_config_title">Vidžet</string>
+    <string name="widget_from_app">Prve valute s liste u aplikaciji</string>
+    <string name="widget_choose">Odaberite valute</string>
+    <string name="widget_choose_hint">Do 6. Prva je osnovna.</string>
+    <string name="widget_amount">Iznos osnovne valute</string>
+    <string name="widget_save">Sačuvaj</string>
 </resources>

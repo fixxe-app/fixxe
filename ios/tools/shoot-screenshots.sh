@@ -51,6 +51,8 @@ echo "▶ симулятор: $SIM"
 xcrun simctl boot "$SIM" 2>/dev/null || true
 xcrun simctl bootstatus "$SIM" -b >/dev/null 2>&1 || true
 force_english "$SIM"
+# с чистого листа: иначе остаются кэш и настройки прошлой съёмки
+xcrun simctl uninstall "$SIM" "$BUNDLE_ID" 2>/dev/null || true
 xcrun simctl install "$SIM" "$APP"
 # фиксированный статус-бар: без него в кадре будет случайное время/заряд
 xcrun simctl status_bar "$SIM" override --time "9:41" \
@@ -58,8 +60,8 @@ xcrun simctl status_bar "$SIM" override --time "9:41" \
 
 # Состав списка для кадров: заполняет экран целиком (раньше 7 валют оставляли
 # треть кадра пустой) и сразу показывает то, чем мы отличаемся — рубль и вону.
-# Источник F.A. (-screen-source 2): KPW есть только у него.
-SHOT_ARGS=(-screen-currencies "EUR,USD,RUB,KPW,RSD,GEL,TRY,CHF,GBP,KZT,UAH,KGS,TJS,AED,BTC,XAU" -screen-source 2 -screen-lang en)
+# Источник F.A. (-screen-source 4; с 1.65 «2» — это FXRatesAPI): KPW есть только у него.
+SHOT_ARGS=(-screen-currencies "EUR,USD,RUB,KPW,RSD,GEL,TRY,CHF,GBP,KZT,UAH,KGS,TJS,AED,BTC,XAU" -screen-source 4 -screen-lang en)
 
 shot() {
   local name="$1"; shift
@@ -89,6 +91,8 @@ cp "$WORK"/flags/flag_*.png "$IPAD_APP/"
 xcrun simctl boot "$IPAD" 2>/dev/null || true
 xcrun simctl bootstatus "$IPAD" -b >/dev/null 2>&1 || true
 force_english "$IPAD"
+# с чистого листа: иначе остаются кэш и настройки прошлой съёмки
+xcrun simctl uninstall "$IPAD" "$BUNDLE_ID" 2>/dev/null || true
 xcrun simctl install "$IPAD" "$IPAD_APP"
 xcrun simctl status_bar "$IPAD" override --time "9:41" \
   --wifiBars 3 --batteryState charged --batteryLevel 100 2>/dev/null || true

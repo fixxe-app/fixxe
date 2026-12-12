@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">อัตราภาษี</string>
     <string name="cb_variant_customs">อัตราศุลกากร</string>
     <string name="cb_variant_treasury">อัตรากระทรวงการคลัง</string>
+    <string name="cb_variant_informal">นอกระบบ ค่ากลาง</string>
+    <string name="cb_variant_informal_buy">นอกระบบ คุณซื้อเปโซ</string>
+    <string name="cb_variant_informal_sell">นอกระบบ คุณขายเปโซ</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">สกุลเงินของคุณตามอัตราปัจจุบัน</string>
+    <string name="widget_no_data">เปิด FIXXE เพื่อโหลดอัตราแลกเปลี่ยน</string>
+    <string name="widget_config_title">วิดเจ็ต</string>
+    <string name="widget_from_app">สกุลเงินแรกๆ จากรายการในแอป</string>
+    <string name="widget_choose">เลือกสกุลเงิน</string>
+    <string name="widget_choose_hint">สูงสุด 6 สกุล สกุลแรกคือสกุลหลัก</string>
+    <string name="widget_amount">จำนวนเงินของสกุลหลัก</string>
+    <string name="widget_save">บันทึก</string>
 </resources>

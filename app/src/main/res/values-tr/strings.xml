@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">vergi kuru</string>
     <string name="cb_variant_customs">gümrük kuru</string>
     <string name="cb_variant_treasury">Hazine kuru</string>
+    <string name="cb_variant_informal">serbest piyasa, ortalama</string>
+    <string name="cb_variant_informal_buy">serbest piyasa, peso alıyorsunuz</string>
+    <string name="cb_variant_informal_sell">serbest piyasa, peso satıyorsunuz</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Para birimleriniz güncel kurla</string>
+    <string name="widget_no_data">Kurları yüklemek için FIXXE’yi açın</string>
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_from_app">Uygulama listesindeki ilk para birimleri</string>
+    <string name="widget_choose">Para birimlerini seçin</string>
+    <string name="widget_choose_hint">En fazla 6. İlki temel para birimidir.</string>
+    <string name="widget_amount">Temel para birimi tutarı</string>
+    <string name="widget_save">Kaydet</string>
 </resources>

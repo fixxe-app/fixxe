@@ -92,4 +92,16 @@
     <string name="cb_variant_tax">skattekurs</string>
     <string name="cb_variant_customs">tollkurs</string>
     <string name="cb_variant_treasury">finansdepartementets kurs</string>
+    <string name="cb_variant_informal">uoffisiell, midtkurs</string>
+    <string name="cb_variant_informal_buy">uoffisiell, du kjøper pesos</string>
+    <string name="cb_variant_informal_sell">uoffisiell, du selger pesos</string>
+    <!-- виджет на рабочем столе -->
+    <string name="widget_description">Valutaene dine til gjeldende kurs</string>
+    <string name="widget_no_data">Åpne FIXXE for å laste inn kurser</string>
+    <string name="widget_config_title">Modul</string>
+    <string name="widget_from_app">De første valutaene fra appens liste</string>
+    <string name="widget_choose">Velg valutaer</string>
+    <string name="widget_choose_hint">Opptil 6. Den første er basis.</string>
+    <string name="widget_amount">Beløp i basisvalutaen</string>
+    <string name="widget_save">Lagre</string>
 </resources>
