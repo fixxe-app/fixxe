@@ -64,22 +64,32 @@ if (!FOLLOW) {
   for (const bank of cat.banks) for (const s of bank.src || []) {
     if (!s.app && !s.web) continue;
     srcAll++;
-    try {
+    const srv = readJson(path.join(OUT, 'cb', bank.id + '.json'));
+    const probe = async at => {
       let found;
       if (s.pre) {
-        const m = (await get(CB.fillUrl(s.pre.url, bank, now), s)).text.match(new RegExp(s.pre.re));
+        const m = (await get(CB.fillUrl(s.pre.url, bank, at), s)).text.match(new RegExp(s.pre.re));
         if (!m) throw new Error('предварительный запрос: формат изменился');
         found = m[1];
       }
-      const { text, cors } = await get(CB.fillUrl(s.url, bank, now, found), s);
+      const { text, cors } = await get(CB.fillUrl(s.url, bank, at, found), s);
       let list;
       try { list = CB.extract(s, text); } catch (e) { throw new Error('формат изменился: ' + e.message); }
       if (s.web && cors !== '*' && cors !== 'https://fixxe.app') throw new Error(`браузеру больше не отвечает (CORS: ${cors || 'нет'})`);
-      const srv = readJson(path.join(OUT, 'cb', bank.id + '.json'));
       const n = Object.keys(list.rates).length, m = srv ? Object.keys(srv.rates).length : 0;
       if (m && n < m / 2) throw new Error(`валют ${n}, на сервере ${m}`);
       if (!CB.isCurrent(bank, list, now) && !(srv && srv.date === list.date))
         throw new Error(`отдаёт старый лист ${list.date}, у сервера ${srv ? srv.date : '—'}`);
+    };
+    try {
+      try { await probe(now); }
+      catch (e) {
+        // Адрес с датой: листа на сегодня может не быть (выходной, ещё не вышел) —
+        // клиент тогда берёт следующий источник. Проверяем тот же адрес на дату действующего листа
+        const today = CB.zoned(now, bank.tz).date;
+        if (!/\{(d|ws|we):/.test(s.url) || !srv || !srv.date || srv.date >= today || !CB.isCurrent(bank, srv, now)) throw e;
+        await probe(new Date(srv.date + 'T12:00:00Z'));
+      }
       srcOk++;
     } catch (e) { warn.push(`${bank.short} · ${s.id}: ${why(e)}`); }
     await new Promise(r => setTimeout(r, 300));

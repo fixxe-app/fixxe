@@ -24,6 +24,10 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Виджет «Мои валюты». Рисует кэш курсов приложения (cached_*); свежие курсы
@@ -39,11 +43,33 @@ class RatesWidget : AppWidgetProvider() {
         super.onReceive(context, intent)
         // язык, часовой пояс, время: подписи и «сегодня» на виджете зависят от них
         if (intent.action in REDRAW_ACTIONS) updateAll(context)
+        // нажали на строку статуса: обновить сейчас, не открывая приложение
+        if (intent.action == ACTION_REFRESH) {
+            refreshing = true
+            updateAll(context)
+            refreshAsync(context, TAP_FRESH_MS)
+        }
     }
 
+    /** Системный таймер (updatePeriodMillis) и добавление виджета. Таймер — второй путь
+     *  обновления: на прошивках, где фоновые задачи без разрешения не запускаются
+     *  (Honor, Huawei, Xiaomi…), он всё равно перерисует время и принесёт курсы старше 4 ч. */
     override fun onUpdate(context: Context, mgr: AppWidgetManager, ids: IntArray) {
-        WidgetWorker.schedule(context)   // KEEP: уже стоящую задачу не трогает
+        WidgetWorker.schedule(context)   // UPDATE: срок следующего запуска не сдвигает
         ids.forEach { render(context, mgr, it) }
+        val at = context.getSharedPreferences(RatesFetcher.PREFS, Context.MODE_PRIVATE).getLong("cached_at", 0L)
+        if (System.currentTimeMillis() - at !in 0 until WidgetWorker.PERIOD_MS) refreshAsync(context, WidgetWorker.PERIOD_MS)
+    }
+
+    /** Запрос из приёмника: goAsync даёт ему дожить до ответа (у фоновой рассылки — до минуты) */
+    private fun refreshAsync(context: Context, freshMs: Long) {
+        val app = context.applicationContext
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try { withTimeoutOrNull(REFRESH_TIMEOUT_MS) { WidgetWorker.refresh(app, freshMs) } }
+            catch (_: Exception) { }
+            finally { refreshing = false; updateAll(app); pending.finish() }
+        }
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, mgr: AppWidgetManager, id: Int, options: Bundle) =
@@ -53,6 +79,16 @@ class RatesWidget : AppWidgetProvider() {
 
     companion object {
         private val REDRAW_ACTIONS = setOf(Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED)
+        private const val ACTION_REFRESH = "com.karpinity.fixxe.widget.REFRESH"
+        /** нажатие подряд не дёргает источник чаще раза в минуту */
+        private const val TAP_FRESH_MS = 60_000L
+        private const val REFRESH_TIMEOUT_MS = 25_000L
+        /** идёт запрос по нажатию — в строке статуса «Загрузка…» */
+        @Volatile private var refreshing = false
+
+        private fun refreshIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(context, 2,
+            Intent(context, RatesWidget::class.java).setAction(ACTION_REFRESH),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
         fun ids(context: Context): IntArray =
             AppWidgetManager.getInstance(context)?.getAppWidgetIds(ComponentName(context, RatesWidget::class.java)) ?: IntArray(0)
@@ -186,10 +222,15 @@ class RatesWidget : AppWidgetProvider() {
             }
             if (!short && s is WidgetStatus.Cb && m.rows.any { it.market })
                 text += " · * " + ctx.getString(R.string.cb_market_note, s.cb.short)
-            val warn = s is WidgetStatus.Stale || (s is WidgetStatus.Cb && !s.current)
-            // перенос не должен начинать строку с «·»
-            text = text.replace(" · ", " · ")
+            val warn = !refreshing && (s is WidgetStatus.Stale || (s is WidgetStatus.Cb && !s.current))
+            if (refreshing) text = ctx.getString(R.string.loading)
+            // перенос не должен начинать строку с «·»; ↻ — строка обновляет курсы по нажатию
+            text = text.replace(" · ", " · ") + " ↻"
             v.setTextViewText(if (warn) R.id.w_status_warn else R.id.w_status, text)
+            for (id in intArrayOf(R.id.w_status, R.id.w_status_warn)) {
+                v.setOnClickPendingIntent(id, refreshIntent(ctx))
+                v.setContentDescription(id, text.removeSuffix(" ↻").trimEnd('.') + ". " + ctx.getString(R.string.refresh))
+            }
             v.setViewVisibility(R.id.w_status, if (warn) View.GONE else View.VISIBLE)
             v.setViewVisibility(R.id.w_status_warn, if (warn) View.VISIBLE else View.GONE)
             v.setViewVisibility(R.id.w_attr, if (m.erApi) View.VISIBLE else View.GONE)

@@ -27,30 +27,34 @@ class WidgetWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         // виджетов не осталось (onDisabled мог не прийти) — задачи снимаем
         if (RatesWidget.ids(ctx).isEmpty()) { cancel(ctx); return Result.success() }
         if (inputData.getBoolean(KEY_REDRAW, false)) { RatesWidget.updateAll(ctx); return Result.success() }
-        val f = RatesFetcher(ctx)
-        val at0 = f.prefs.getLong("cached_at", 0L)
-        val mode0 = f.sourceMode()
-        var failed = false
-        if (System.currentTimeMillis() - at0 !in 0 until FRESH_MS) {
-            val app = f.prefs.getString("currencies", null)?.split(",") ?: emptyList()
-            // своя метка: smoke-тест считает запросы приложения по «rates fetch»
-            Log.d(TAG, "widget rates fetch")
-            f.fetch(app).fold(
-                onSuccess = { (snap, cb) -> saveIfUnchanged(f, at0, mode0) { f.save(snap.rates, snap.source, cb) } },
-                onFailure = { failed = true })
-        }
+        val failed = !refresh(ctx, FRESH_MS)
         RatesWidget.updateAll(ctx)
         // сеть подвела — ещё попытка через несколько минут, а не через 4 часа
         return if (failed && runAttemptCount < 2) Result.retry() else Result.success()
     }
 
-    /** Пока шёл запрос, приложение могло сохранить свои курсы или сменить источник —
-     *  тогда наш ответ уже не нужен: не затираем им более новое и чужое */
-    private fun saveIfUnchanged(f: RatesFetcher, at0: Long, mode0: Int, save: () -> Unit) = synchronized(LOCK) {
-        if (f.prefs.getLong("cached_at", 0L) == at0 && f.sourceMode() == mode0) save()
-    }
-
     companion object {
+        /** Запросить и сохранить курсы, если кэш старше [freshMs]. false — запрос не удался.
+         *  Общая для фоновой задачи, системного таймера виджета и нажатия на строку статуса. */
+        suspend fun refresh(context: Context, freshMs: Long): Boolean {
+            val f = RatesFetcher(context)
+            val at0 = f.prefs.getLong("cached_at", 0L)
+            val mode0 = f.sourceMode()
+            if (System.currentTimeMillis() - at0 in 0 until freshMs) return true
+            val app = f.prefs.getString("currencies", null)?.split(",") ?: emptyList()
+            // своя метка: smoke-тест считает запросы приложения по «rates fetch»
+            Log.d(TAG, "widget rates fetch")
+            return f.fetch(app).fold(
+                onSuccess = { (snap, cb) -> saveIfUnchanged(f, at0, mode0) { f.save(snap.rates, snap.source, cb) }; true },
+                onFailure = { false })
+        }
+
+        /** Пока шёл запрос, приложение могло сохранить свои курсы или сменить источник —
+         *  тогда наш ответ уже не нужен: не затираем им более новое и чужое */
+        private fun saveIfUnchanged(f: RatesFetcher, at0: Long, mode0: Int, save: () -> Unit) = synchronized(LOCK) {
+            if (f.prefs.getLong("cached_at", 0L) == at0 && f.sourceMode() == mode0) save()
+        }
+
         const val TAG = "FIXXE_WIDGET"
         private val LOCK = Any()
         private const val WORK = "fixxe_widget_rates"
@@ -58,6 +62,8 @@ class WidgetWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         private const val KEY_REDRAW = "redraw"
         private const val FRESH_MS = 30 * 60 * 1000L
         private const val PERIOD_H = 4L
+        /** курсы старше этого системный таймер виджета обновляет сам — если фоновую задачу не пустили */
+        const val PERIOD_MS = PERIOD_H * 3600_000L
 
         fun schedule(context: Context) {
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE,

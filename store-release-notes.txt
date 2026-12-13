@@ -1,2 +1,2 @@
-• Home screen widget: your currencies at the current rate, with the source and time. Choose the currencies and the amount in the widget settings; rates refresh in the background every 4 hours while the widget is on the screen.
-• Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos.
+• Widget: tap the line with the time at the bottom to refresh rates right away, without opening the app.
+• Widget: rates and the update time now refresh more reliably on phones that restrict background activity.
