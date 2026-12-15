@@ -68,7 +68,7 @@ description: 'FIXXE est un convertisseur de devises rapide et épuré, avec des 
   L’une des sources de taux de secours : Rates By Exchange Rate API.
 
   '
-whats_new: "Widgets pour l’écran d’accueil et l’écran verrouillé (iOS 17 et versions ultérieures) : vos devises au cours actuel, avec la source et l’heure. Choisissez les devises et le montant directement dans le widget ; les cours se mettent à jour en arrière-plan toutes les 4 heures. Argentine : en plus du cours officiel, le dollar « blue » du marché parallèle — moyen, quand vous achetez des pesos et quand vous vendez des pesos."
+whats_new: "Widget : chacun peut avoir sa propre source — comme dans l’app, cours du marché ou banque centrale. Si le site de la banque ne répond pas, l’app signale désormais clairement que le cours officiel est peut-être périmé."
 landing:
   credit_prefix: "L’une des sources de taux de secours :"
   page_title: FIXXE — convertisseur de devises

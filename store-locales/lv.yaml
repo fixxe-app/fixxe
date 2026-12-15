@@ -68,7 +68,7 @@ description: 'FIXXE ir ātrs un pārskatāms valūtas konvertors ar reāllaika v
   Viens no rezerves kursu avotiem: Rates By Exchange Rate API.
 
   '
-whats_new: "Logrīki sākuma un bloķēšanas ekrānam (iOS 17 un jaunāka): jūsu valūtas pēc pašreizējā kursa, ar avotu un laiku. Valūtas un summu izvēlieties tieši logrīkā; kursi fonā atjaunojas ik pēc 4 stundām. Argentīna: bez oficiālā kursa arī neoficiālais “zilais” dolārs — vidējais, kad pērkat peso un kad pārdodat peso."
+whats_new: "Logrīks: katram var būt savs kursa avots — kā lietotnē, tirgus kurss vai centrālā banka. Ja bankas vietne neatbild, lietotne tagad skaidri brīdina, ka oficiālais kurss var būt novecojis."
 landing:
   credit_prefix: "Viens no rezerves kursu avotiem:"
   page_title: FIXXE — valūtas konvertors

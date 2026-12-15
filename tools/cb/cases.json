@@ -1108,6 +1108,24 @@
    "date": "2026-12-06",
    "now": "2026-12-13T10:00:00Z",
    "current": false
+  },
+  {
+   "bank": "bazg",
+   "date": "2026-12-12",
+   "now": "2026-12-14T06:00:00Z",
+   "current": true
+  },
+  {
+   "bank": "bazg",
+   "date": "2026-12-12",
+   "now": "2026-12-15T06:00:00Z",
+   "current": false
+  },
+  {
+   "bank": "bazg",
+   "date": "2026-12-15",
+   "now": "2026-12-15T06:00:00Z",
+   "current": true
   }
  ],
  "urls": [

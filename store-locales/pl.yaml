@@ -68,7 +68,7 @@ description: 'FIXXE to szybki, przejrzysty przelicznik walut z aktualnymi kursam
   Jedno z zapasowych źródeł kursów: Rates By Exchange Rate API.
 
   '
-whats_new: "Widżety na ekran początkowy i ekran blokady (iOS 17 i nowszy): Twoje waluty po bieżącym kursie, ze źródłem i godziną. Waluty i kwotę wybierasz bezpośrednio w widżecie; kursy odświeżają się w tle co 4 godziny. Argentyna: oprócz kursu oficjalnego także nieoficjalny „niebieski” dolar — średni, gdy kupujesz pesos i gdy sprzedajesz pesos."
+whats_new: "Widżet: każdy może mieć własne źródło kursu — jak w aplikacji, kurs rynkowy lub bank centralny. Gdy strona banku nie odpowiada, aplikacja teraz wyraźnie ostrzega, że oficjalny kurs może być nieaktualny."
 landing:
   credit_prefix: "Jedno z zapasowych źródeł kursów:"
   page_title: FIXXE — przelicznik walut

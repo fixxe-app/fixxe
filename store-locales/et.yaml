@@ -68,7 +68,7 @@ description: 'FIXXE on kiire ja puhas valuutakalkulaator reaalajas keskkurssideg
   Üks varukursiallikatest: Rates By Exchange Rate API.
 
   '
-whats_new: "Vidinad avakuvale ja lukustuskuvale (iOS 17 ja uuem): sinu valuutad praeguse kursiga, koos allika ja ajaga. Vali valuutad ja summa otse vidinas; kursid uuenevad taustal iga 4 tunni järel. Argentina: lisaks ametlikule kursile ka mitteametlik „sinine“ dollar — keskmine, kui ostad peesosid ja kui müüd peesosid."
+whats_new: "Vidin: igal vidinal võib olla oma kursi allikas — nagu rakenduses, turukurss või keskpank. Kui panga leht ei vasta, hoiatab rakendus nüüd selgelt, et ametlik kurss võib olla aegunud."
 landing:
   credit_prefix: "Üks varukursiallikatest:"
   page_title: FIXXE — valuutakalkulaator

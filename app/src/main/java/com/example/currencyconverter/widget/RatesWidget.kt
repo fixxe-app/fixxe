@@ -16,6 +16,7 @@ import android.widget.RemoteViews
 import com.example.currencyconverter.R
 import com.example.currencyconverter.data.CbRates
 import com.example.currencyconverter.data.RatesFetcher
+import com.example.currencyconverter.ui.CbPicker
 import com.example.currencyconverter.ui.CbUi
 import com.example.currencyconverter.ui.CurrencyViewModel
 import com.google.gson.Gson
@@ -30,8 +31,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Виджет «Мои валюты». Рисует кэш курсов приложения (cached_*); свежие курсы
- * приносят приложение и WidgetWorker раз в 4 часа.
+ * Виджет «Мои валюты». Рисует кэш курсов приложения или, если в настройке виджета выбран
+ * свой источник, — его кэш (WidgetRates); свежие курсы приносят приложение и WidgetWorker.
  */
 class RatesWidget : AppWidgetProvider() {
 
@@ -45,9 +46,12 @@ class RatesWidget : AppWidgetProvider() {
         if (intent.action in REDRAW_ACTIONS) updateAll(context)
         // нажали на строку статуса: обновить сейчас, не открывая приложение
         if (intent.action == ACTION_REFRESH) {
-            refreshing = true
+            // нажатие обновляет источник этого виджета, остальные не трогает
+            val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+            val keys = if (id == AppWidgetManager.INVALID_APPWIDGET_ID) sources(context) else setOf(source(context, WidgetPrefs.load(context, id)))
+            refreshing.addAll(keys.map { it ?: "" })
             updateAll(context)
-            refreshAsync(context, TAP_FRESH_MS)
+            refreshAsync(context, TAP_FRESH_MS, keys)
         }
     }
 
@@ -57,25 +61,29 @@ class RatesWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, mgr: AppWidgetManager, ids: IntArray) {
         WidgetWorker.schedule(context)   // UPDATE: срок следующего запуска не сдвигает
         ids.forEach { render(context, mgr, it) }
-        val at = context.getSharedPreferences(RatesFetcher.PREFS, Context.MODE_PRIVATE).getLong("cached_at", 0L)
-        if (System.currentTimeMillis() - at !in 0 until WidgetWorker.PERIOD_MS) refreshAsync(context, WidgetWorker.PERIOD_MS)
+        val now = System.currentTimeMillis()
+        val due = sources(context).filter { now - (rates(context, it)?.at ?: 0L) !in 0 until WidgetWorker.PERIOD_MS }
+        if (due.isNotEmpty()) refreshAsync(context, WidgetWorker.PERIOD_MS, due)
     }
 
     /** Запрос из приёмника: goAsync даёт ему дожить до ответа (у фоновой рассылки — до минуты) */
-    private fun refreshAsync(context: Context, freshMs: Long) {
+    private fun refreshAsync(context: Context, freshMs: Long, keys: Collection<String?>) {
         val app = context.applicationContext
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
-            try { withTimeoutOrNull(REFRESH_TIMEOUT_MS) { WidgetWorker.refresh(app, freshMs) } }
+            try { withTimeoutOrNull(REFRESH_TIMEOUT_MS) { WidgetWorker.refresh(app, freshMs, keys) } }
             catch (_: Exception) { }
-            finally { refreshing = false; updateAll(app); pending.finish() }
+            finally { refreshing.removeAll(keys.map { it ?: "" }.toSet()); updateAll(app); pending.finish() }
         }
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, mgr: AppWidgetManager, id: Int, options: Bundle) =
         render(context, mgr, id)
 
-    override fun onDeleted(context: Context, ids: IntArray) = ids.forEach { WidgetPrefs.remove(context, it) }
+    override fun onDeleted(context: Context, ids: IntArray) {
+        ids.forEach { WidgetPrefs.remove(context, it) }
+        WidgetRates.prune(context, sources(context))
+    }
 
     companion object {
         private val REDRAW_ACTIONS = setOf(Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED)
@@ -83,12 +91,38 @@ class RatesWidget : AppWidgetProvider() {
         /** нажатие подряд не дёргает источник чаще раза в минуту */
         private const val TAP_FRESH_MS = 60_000L
         private const val REFRESH_TIMEOUT_MS = 25_000L
-        /** идёт запрос по нажатию — в строке статуса «Загрузка…» */
-        @Volatile private var refreshing = false
+        /** источники, по которым идёт запрос по нажатию, — у их виджетов в строке статуса «Загрузка…» */
+        private val refreshing: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
-        private fun refreshIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(context, 2,
-            Intent(context, RatesWidget::class.java).setAction(ACTION_REFRESH),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        private fun refreshBroadcast(context: Context, id: Int) =
+            Intent(context, RatesWidget::class.java).setAction(ACTION_REFRESH).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+
+        /** свой код у каждого виджета: иначе система сочтёт намерения одним и оставит номер последнего */
+        private fun refreshIntent(context: Context, id: Int): PendingIntent = PendingIntent.getBroadcast(context, 1000 + id,
+            refreshBroadcast(context, id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+        /** Настройку виджета сменили: нарисовать и, если у источника курсов ещё нет или они старые, загрузить */
+        fun configured(context: Context, id: Int) {
+            WidgetRates.prune(context, sources(context))
+            val at = rates(context, source(context, WidgetPrefs.load(context, id)))?.at ?: 0L
+            if (System.currentTimeMillis() - at in 0 until WidgetWorker.PERIOD_MS)
+                AppWidgetManager.getInstance(context)?.let { render(context, it, id) }
+            else context.sendBroadcast(refreshBroadcast(context, id))
+            WidgetWorker.schedule(context)
+        }
+
+        /** Источник виджета из настройки (null — как в приложении) */
+        private fun source(context: Context, cfg: WidgetConfig): String? =
+            if (cfg.source == null) null else WidgetSource.normalize(cfg.source, RatesFetcher(context).cbBanks.map { it.id })
+
+        /** Источники всех виджетов на экране */
+        fun sources(context: Context): Set<String?> = ids(context).map { source(context, WidgetPrefs.load(context, it)) }.toSet()
+
+        /** Курсы источника: кэш приложения или свой */
+        fun rates(context: Context, key: String?): SourceRates? {
+            val f = RatesFetcher(context)
+            return WidgetSource.pick(key, f.sourceMode(), f.cached(), key?.let { WidgetRates.load(context, it) })
+        }
 
         fun ids(context: Context): IntArray =
             AppWidgetManager.getInstance(context)?.getAppWidgetIds(ComponentName(context, RatesWidget::class.java)) ?: IntArray(0)
@@ -107,41 +141,36 @@ class RatesWidget : AppWidgetProvider() {
             val app = context.applicationContext
             val ctx = localized(app)
             val views = try {
-                val model = model(app, WidgetPrefs.load(app, id))
+                val cfg = WidgetPrefs.load(app, id)
+                val key = source(app, cfg)
+                val model = model(app, cfg, rates(app, key))
+                val st = Tap(id, key, (key ?: "") in refreshing)
                 val fs = app.resources.configuration.fontScale.coerceAtLeast(1f)
                 if (Build.VERSION.SDK_INT >= 31) {
-                    RemoteViews(mapOf(SizeF(0f, 0f) to small(ctx, model)) +
-                        (3..6).associate { n -> SizeF(WidgetLayout.LIST_MIN_W, WidgetLayout.minHeight(n, fs)) to list(ctx, model, n) })
+                    RemoteViews(mapOf(SizeF(0f, 0f) to small(ctx, model, st)) +
+                        (3..6).associate { n -> SizeF(WidgetLayout.LIST_MIN_W, WidgetLayout.minHeight(n, fs)) to list(ctx, model, n, st) })
                 } else {
                     // до Android 12: размер из настроек виджета; в портрете ширина — min, высота — max
                     val o = mgr.getAppWidgetOptions(id)
                     val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110).toFloat()
                     val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110).toFloat()
                     val n = WidgetLayout.rows(w, h, fs)
-                    if (n == 0) small(ctx, model) else list(ctx, model, n)
+                    if (n == 0) small(ctx, model, st) else list(ctx, model, n, st)
                 }
             } catch (e: Exception) {
                 // битые данные не должны оставить виджет без перерисовки
-                small(ctx, WidgetModel(emptyList(), "", "", WidgetStatus.NoData, false))
+                small(ctx, WidgetModel(emptyList(), "", "", WidgetStatus.NoData, false), Tap(id, null, false))
             }
             mgr.updateAppWidget(id, views)
         }
 
-        /** Содержимое из кэша приложения и настройки этого виджета. */
-        fun model(context: Context, cfg: WidgetConfig): WidgetModel {
+        /** Содержимое из курсов источника и настройки этого виджета. */
+        fun model(context: Context, cfg: WidgetConfig, r: SourceRates?): WidgetModel {
             val p = context.getSharedPreferences(RatesFetcher.PREFS, Context.MODE_PRIVATE)
-            val rates = p.getString("cached_rates", null)?.split(",")?.mapNotNull {
-                val kv = it.split("="); val v = kv.getOrNull(1)?.toDoubleOrNull()
-                if (kv.size == 2 && v != null) kv[0] to v else null
-            }?.toMap()
-            val source = p.getString("cached_source", "") ?: ""
-            val cb = if (!source.startsWith("cb:")) null else try {
-                Gson().fromJson(p.getString("cached_cb", null), CbUi::class.java)
-            } catch (_: Exception) { null }
-            val at = p.getLong("cached_at", 0L)
+            val at = r?.at ?: 0L
             val appCodes = p.getString("currencies", null)?.split(",") ?: CurrencyViewModel.DEFAULT_CODES
             return WidgetModelBuilder.build(
-                rates, source, at, cb, appCodes, cfg,
+                r?.rates, r?.source ?: "", at, r?.cb, appCodes, cfg,
                 p.getInt("decimal_places", 0), p.getInt("grouping", 0), p.getBoolean("round_up", true),
                 System.currentTimeMillis(), cbCurrent = { cbCurrent(context, it, at) },
                 flag = { CurrencyViewModel.currencyFlag(it) })
@@ -174,7 +203,10 @@ class RatesWidget : AppWidgetProvider() {
             return PendingIntent.getActivity(context, 0, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         }
 
-        private fun small(ctx: Context, m: WidgetModel): RemoteViews {
+        /** Строка статуса: чей это виджет, его источник и идёт ли запрос */
+        private class Tap(val id: Int, val source: String?, val loading: Boolean)
+
+        private fun small(ctx: Context, m: WidgetModel, tap: Tap): RemoteViews {
             val v = RemoteViews(ctx.packageName, R.layout.widget_small)
             v.setOnClickPendingIntent(android.R.id.background, openApp(ctx))
             val a = m.rows.getOrNull(0); val b = m.rows.getOrNull(1)
@@ -182,11 +214,11 @@ class RatesWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.w_main, b?.let { "${it.amount} ${it.code}" + if (it.market) " *" else "" } ?: "")
             // при сумме 1 прямой курс уже виден крупно — показываем обратный
             v.setTextViewText(R.id.w_rate, if (m.unit) m.inverse else m.rate)
-            status(ctx, v, m, short = true)
+            status(ctx, v, m, tap, short = true)
             return v
         }
 
-        private fun list(ctx: Context, m: WidgetModel, rows: Int): RemoteViews {
+        private fun list(ctx: Context, m: WidgetModel, rows: Int, tap: Tap): RemoteViews {
             val v = RemoteViews(ctx.packageName, R.layout.widget_list)
             v.setOnClickPendingIntent(android.R.id.background, openApp(ctx))
             for (i in 0 until 6) {
@@ -196,19 +228,20 @@ class RatesWidget : AppWidgetProvider() {
                 v.setTextViewText(CODE[i], "${r.flag} ${r.code}".trim() + if (r.market) " *" else "")
                 v.setTextViewText(AMT[i], r.amount)
             }
-            status(ctx, v, m, short = false)
+            status(ctx, v, m, tap, short = false)
             return v
         }
 
         /** Строка статуса — те же правила, что в шапке приложения: время и источник, у курса ЦБ —
          *  банк и дата; устаревшее и недействующее — со знаком ⚠ и своим цветом. В малом виде
          *  коротко, чтобы время и источник не обрезались. Подпись ER-API — своей строкой. */
-        private fun status(ctx: Context, v: RemoteViews, m: WidgetModel, short: Boolean) {
+        private fun status(ctx: Context, v: RemoteViews, m: WidgetModel, tap: Tap, short: Boolean) {
             val s = m.status
             val src = { name: String -> if (m.erApi) "" else WidgetModelBuilder.shortSource(name) }
             val join = { parts: List<String> -> parts.filter { it.isNotEmpty() }.joinToString(" · ") }
             var text = when (s) {
-                is WidgetStatus.NoData -> ctx.getString(R.string.widget_no_data)
+                // свой источник приложение не загрузит — поможет только нажатие на эту строку
+                is WidgetStatus.NoData -> ctx.getString(if (tap.source == null) R.string.widget_no_data else R.string.refresh)
                 is WidgetStatus.Stale -> if (short) "⚠ " + join(listOf(time(ctx, s.at), src(s.source)))
                     else ctx.getString(R.string.rates_stale, time(ctx, s.at), src(s.source)).trimEnd().removeSuffix("·").trimEnd()
                 is WidgetStatus.Market -> join((if (short) emptyList() else listOf(ctx.getString(R.string.market_rate))) +
@@ -222,14 +255,14 @@ class RatesWidget : AppWidgetProvider() {
             }
             if (!short && s is WidgetStatus.Cb && m.rows.any { it.market })
                 text += " · * " + ctx.getString(R.string.cb_market_note, s.cb.short)
-            val warn = !refreshing && (s is WidgetStatus.Stale || (s is WidgetStatus.Cb && !s.current))
-            if (refreshing) text = ctx.getString(R.string.loading)
-            // перенос не должен начинать строку с «·»; ↻ — строка обновляет курсы по нажатию
-            text = text.replace(" · ", " · ") + " ↻"
+            val warn = !tap.loading && (s is WidgetStatus.Stale || (s is WidgetStatus.Cb && !s.current))
+            if (tap.loading) text = ctx.getString(R.string.loading)
+            // перенос не должен начинать строку с «·» или «↻»; ↻ — строка обновляет курсы по нажатию
+            text = text.replace(" · ", " · ") + "\u00A0↻"
             v.setTextViewText(if (warn) R.id.w_status_warn else R.id.w_status, text)
             for (id in intArrayOf(R.id.w_status, R.id.w_status_warn)) {
-                v.setOnClickPendingIntent(id, refreshIntent(ctx))
-                v.setContentDescription(id, text.removeSuffix(" ↻").trimEnd('.') + ". " + ctx.getString(R.string.refresh))
+                v.setOnClickPendingIntent(id, refreshIntent(ctx, tap.id))
+                v.setContentDescription(id, text.removeSuffix("\u00A0↻").trimEnd('.') + ". " + ctx.getString(R.string.refresh))
             }
             v.setViewVisibility(R.id.w_status, if (warn) View.GONE else View.VISIBLE)
             v.setViewVisibility(R.id.w_status_warn, if (warn) View.VISIBLE else View.GONE)
@@ -240,14 +273,8 @@ class RatesWidget : AppWidgetProvider() {
         }
 
         /** «TCMB (покупка)» — вариант курса, как в шапке приложения */
-        private fun cbShort(ctx: Context, cb: CbUi): String {
-            val v = RatesFetcher(ctx).cbBanks.firstOrNull { it.id == cb.id }?.variant ?: return cb.short
-            val res = when (v) { "buying" -> R.string.cb_variant_buying; "tax" -> R.string.cb_variant_tax
-                "informal" -> R.string.cb_variant_informal
-                "informal_buy" -> R.string.cb_variant_informal_buy; "informal_sell" -> R.string.cb_variant_informal_sell
-                "customs" -> R.string.cb_variant_customs; "treasury" -> R.string.cb_variant_treasury; else -> R.string.cb_variant_mid }
-            return "${cb.short} (${ctx.getString(res)})"
-        }
+        private fun cbShort(ctx: Context, cb: CbUi): String =
+            RatesFetcher(ctx).cbBanks.firstOrNull { it.id == cb.id }?.let { CbPicker.label(ctx, it) } ?: cb.short
 
         /** Сегодня — только часы, иначе ещё день и месяц (как в шапке приложения) */
         private fun time(ctx: Context, at: Long): String {

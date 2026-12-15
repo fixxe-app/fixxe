@@ -68,7 +68,7 @@ description: 'FIXXE, canlı piyasa ortalaması kurlarla çalışan hızlı ve sa
   Yedek kur kaynaklarından biri: Rates By Exchange Rate API.
 
   '
-whats_new: "Ana ekran ve kilit ekranı için widget'lar (iOS 17 ve sonrası): para birimleriniz güncel kurdan, kaynak ve saatle birlikte. Para birimlerini ve tutarı doğrudan widget'ta seçin; kurlar arka planda 4 saatte bir yenilenir. Arjantin: resmi kurun yanında serbest piyasadaki “mavi” dolar — ortalama, peso alırken ve peso satarken."
+whats_new: "Widget: her birinin kendi kur kaynağı olabilir — uygulamadaki gibi, piyasa kuru veya bir merkez bankası. Bankanın sitesi yanıt vermezse uygulama artık resmi kurun güncel olmayabileceğini açıkça belirtir."
 landing:
   credit_prefix: "Yedek kur kaynaklarından biri:"
   page_title: FIXXE — döviz çevirici

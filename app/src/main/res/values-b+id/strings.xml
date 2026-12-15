@@ -99,6 +99,8 @@
     <string name="widget_description">Mata uang Anda dengan kurs saat ini</string>
     <string name="widget_no_data">Buka FIXXE untuk memuat kurs</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Sama seperti di aplikasi</string>
+    <string name="widget_currencies">Mata uang</string>
     <string name="widget_from_app">Mata uang pertama dari daftar aplikasi</string>
     <string name="widget_choose">Pilih mata uang</string>
     <string name="widget_choose_hint">Hingga 6. Yang pertama adalah dasar.</string>

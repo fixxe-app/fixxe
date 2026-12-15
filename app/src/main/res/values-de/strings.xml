@@ -99,6 +99,8 @@
     <string name="widget_description">Ihre Währungen zum aktuellen Kurs</string>
     <string name="widget_no_data">FIXXE öffnen, um Kurse zu laden</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Wie in der App</string>
+    <string name="widget_currencies">Währungen</string>
     <string name="widget_from_app">Erste Währungen aus der App-Liste</string>
     <string name="widget_choose">Währungen wählen</string>
     <string name="widget_choose_hint">Bis zu 6. Die erste ist die Basis.</string>

@@ -68,7 +68,7 @@ description: 'FIXXE is een snelle, opgeruimde valutaomrekener met actuele midden
   Een van de reservebronnen voor koersen: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgets voor het beginscherm en het toegangsscherm (iOS 17 en later): je valuta tegen de huidige koers, met bron en tijd. Kies valuta en bedrag direct in de widget; koersen worden elke 4 uur op de achtergrond bijgewerkt. Argentinië: naast de officiële koers ook de informele ‘blue’ dollar — middenkoers, als je pesos koopt en als je pesos verkoopt."
+whats_new: "Widget: elke widget kan een eigen koersbron hebben — zoals in de app, marktkoers of een centrale bank. Reageert de site van de bank niet, dan waarschuwt de app nu duidelijk dat de officiële koers verouderd kan zijn."
 landing:
   credit_prefix: "Een van de reservebronnen voor koersen:"
   page_title: FIXXE — valutaomrekener

@@ -99,6 +99,8 @@
     <string name="widget_description">Suas moedas na cotação atual</string>
     <string name="widget_no_data">Abra o FIXXE para carregar as cotações</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Como no app</string>
+    <string name="widget_currencies">Moedas</string>
     <string name="widget_from_app">Primeiras moedas da lista do app</string>
     <string name="widget_choose">Escolher moedas</string>
     <string name="widget_choose_hint">Até 6. A primeira é a base.</string>

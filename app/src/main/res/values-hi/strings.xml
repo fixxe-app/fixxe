@@ -99,6 +99,8 @@
     <string name="widget_description">मौजूदा दर पर आपकी मुद्राएँ</string>
     <string name="widget_no_data">दरें लोड करने के लिए FIXXE खोलें</string>
     <string name="widget_config_title">विजेट</string>
+    <string name="widget_source_app">ऐप जैसा ही</string>
+    <string name="widget_currencies">मुद्राएँ</string>
     <string name="widget_from_app">ऐप सूची की पहली मुद्राएँ</string>
     <string name="widget_choose">मुद्राएँ चुनें</string>
     <string name="widget_choose_hint">6 तक। पहली आधार मुद्रा है।</string>

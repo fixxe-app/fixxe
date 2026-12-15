@@ -99,6 +99,8 @@
     <string name="widget_description">Τα νομίσματά σας στην τρέχουσα ισοτιμία</string>
     <string name="widget_no_data">Ανοίξτε το FIXXE για να φορτωθούν οι ισοτιμίες</string>
     <string name="widget_config_title">Γραφικό στοιχείο</string>
+    <string name="widget_source_app">Όπως στην εφαρμογή</string>
+    <string name="widget_currencies">Νομίσματα</string>
     <string name="widget_from_app">Τα πρώτα νομίσματα από τη λίστα της εφαρμογής</string>
     <string name="widget_choose">Επιλογή νομισμάτων</string>
     <string name="widget_choose_hint">Έως 6. Το πρώτο είναι η βάση.</string>

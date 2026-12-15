@@ -68,7 +68,7 @@ description: 'FIXXE je brz i pregledan konvertor valuta sa živim srednjim kurse
   Jedan od rezervnih izvora kursa: Rates By Exchange Rate API.
 
   '
-whats_new: "Vidžeti za početni i zaključani ekran (iOS 17 i noviji): vaše valute po trenutnom kursu, s izvorom i vremenom. Valute i iznos birate direktno u vidžetu; kursevi se osvježavaju u pozadini svaka 4 sata. Argentina: pored zvaničnog kursa i neslužbeni „plavi“ dolar — srednji, kada kupujete pezose i kada prodajete pezose."
+whats_new: "Vidžet: svaki može imati svoj izvor kursa — kao u aplikaciji, tržišni ili centralna banka. Ako stranica banke ne odgovara, aplikacija sada jasno upozorava da zvanični kurs može biti zastario."
 landing:
   credit_prefix: "Jedan od rezervnih izvora kursa:"
   page_title: FIXXE — konvertor valuta

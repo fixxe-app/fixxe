@@ -99,6 +99,8 @@
     <string name="widget_description">Vaše valute po trenutnem tečaju</string>
     <string name="widget_no_data">Odprite FIXXE, da naložite tečaje</string>
     <string name="widget_config_title">Pripomoček</string>
+    <string name="widget_source_app">Kot v aplikaciji</string>
+    <string name="widget_currencies">Valute</string>
     <string name="widget_from_app">Prve valute s seznama v aplikaciji</string>
     <string name="widget_choose">Izberite valute</string>
     <string name="widget_choose_hint">Do 6. Prva je osnovna.</string>

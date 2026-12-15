@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.78';
+const APP_VERSION = '1.79';
 
 /* ---------- Persistence ---------- */
 const store = {
@@ -443,9 +443,12 @@ async function cbList(bank){
   const age = c ? now - c.at : Infinity;
   // по расписанию лист ещё действует, или сервер недавно подтвердил, что новее нет (праздник)
   if (c && age < CB_KEEP_MS && (FxCb.isCurrent(bank, c.list, now) || (c.list.current && age < 3600e3))) return c.list;
+  // обновить не вышло — запомненный лист, но «действует» считаем заново: отметка при нём с прошлой
+  // загрузки. Подтверждённый недавно действует и без расписания (праздник)
+  const kept = () => ({ ...c.list, current: FxCb.isCurrent(bank, c.list, now) || (c.list.current && age < 3 * 3600e3) });
   const tr = store.get(tryKey, { n: 0, at: 0 });
   const wait = tr.n ? CB_BACKOFF[Math.min(tr.n, CB_BACKOFF.length) - 1] : (c ? CB_MIN_MS : 0);
-  if (now - tr.at < wait){ if (c) return c.list; throw new Error('backoff'); }   // не чаще, чем можно
+  if (now - tr.at < wait){ if (c) return kept(); throw new Error('backoff'); }   // не чаще, чем можно
   store.set(tryKey, { n: tr.n, at: +now });
   try {
     const list = await FxCb.load(bank, 'web', cbFetchText, async id => JSON.parse(await cbFetchText(CB_SERVER + id + '.json')));
@@ -454,7 +457,7 @@ async function cbList(bank){
     return list;
   } catch (e) {
     store.set(tryKey, { n: tr.n + 1, at: +now });
-    if (c) return c.list;
+    if (c) return kept();
     throw e;
   }
 }

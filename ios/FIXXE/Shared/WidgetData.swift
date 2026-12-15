@@ -40,6 +40,55 @@ struct WidgetSnapshot: Codable, Equatable {
     }
 }
 
+/// Загруженные курсы одного источника — у виджетов со своим источником они отдельно от снимка приложения
+struct SourceRates: Codable, Equatable {
+    var rates: [String: Double]
+    var source: String
+    var at: Double
+    var cb: WidgetSnapshot.Cb?
+
+    private static func key(_ source: String) -> String { "widget_rates_" + source }
+    static func load(_ source: String) -> SourceRates? {
+        WidgetSnapshot.store?.data(forKey: key(source)).flatMap { try? JSONDecoder().decode(SourceRates.self, from: $0) }
+    }
+    func save(_ source: String) { WidgetSnapshot.store?.set(try? JSONEncoder().encode(self), forKey: Self.key(source)) }
+}
+
+/// Источник курсов виджета: nil — как в приложении, auto — рыночный курс, «cb:<банк>» —
+/// центробанк. Те же правила, что WidgetSource на Android.
+enum WidgetSource {
+    static let auto = "auto"
+    static let cb = "cb:"
+
+    static func bankId(_ key: String?) -> String? {
+        guard let k = key, k.hasPrefix(cb) else { return nil }
+        return String(k.dropFirst(cb.count))
+    }
+
+    /// Незнакомое значение или банк, которого в каталоге нет, — как в приложении
+    static func normalize(_ key: String?, banks: [String]) -> String? {
+        key.flatMap { k in k == auto || bankId(k).map(banks.contains) == true ? k : nil }
+    }
+
+    /// Что запрашивать: источник тот же, что в приложении, — обновляем общий снимок, а не второй такой же
+    static func toFetch(_ key: String?, app: WidgetSnapshot, cbMode: Int) -> String? {
+        if key == auto, app.sourceMode == 0 { return nil }
+        if let id = bankId(key), app.sourceMode == cbMode, app.cbBank == id { return nil }
+        return key
+    }
+
+    /// Снимок для виджета: курсы своего источника или приложения, если источник тот же, —
+    /// что новее. Своих ещё нет — снимок без курсов: чужие под видом своих не показываем
+    static func pick(_ key: String?, app: WidgetSnapshot, own: SourceRates?) -> WidgetSnapshot {
+        guard let key = key else { return app }
+        let same = !app.rates.isEmpty && (key == auto ? app.sourceMode == 0 && app.cb == nil : app.source == key)
+        if same, app.at >= (own?.at ?? 0) { return app }
+        var s = app
+        s.rates = own?.rates ?? [:]; s.source = own?.source ?? ""; s.at = own?.at ?? 0; s.cb = own?.cb
+        return s
+    }
+}
+
 struct WidgetRow: Equatable {
     let code: String, flag: String, amount: String
     /// в режиме ЦБ валюты нет в листе банка — сумма по рыночному курсу

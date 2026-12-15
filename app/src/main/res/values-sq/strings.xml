@@ -99,6 +99,8 @@
     <string name="widget_description">Monedhat tuaja me kursin aktual</string>
     <string name="widget_no_data">Hapni FIXXE për të ngarkuar kurset</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Si në aplikacion</string>
+    <string name="widget_currencies">Monedhat</string>
     <string name="widget_from_app">Monedhat e para nga lista e aplikacionit</string>
     <string name="widget_choose">Zgjidhni monedhat</string>
     <string name="widget_choose_hint">Deri në 6. E para është baza.</string>

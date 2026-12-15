@@ -68,7 +68,7 @@ description: 'FIXXE je hiter in pregleden pretvornik valut z živimi srednjimi t
   Eden od rezervnih virov tečajev: Rates By Exchange Rate API.
 
   '
-whats_new: "Pripomočki za začetni in zaklenjeni zaslon (iOS 17 in novejši): vaše valute po trenutnem tečaju, z virom in uro. Valute in znesek izberete neposredno v pripomočku; tečaji se v ozadju osvežijo vsake 4 ure. Argentina: poleg uradnega tečaja tudi neuradni »modri« dolar — srednji, ko kupujete pese in ko prodajate pese."
+whats_new: "Pripomoček: vsak ima lahko svoj vir tečaja — kot v aplikaciji, tržni ali centralna banka. Če se spletna stran banke ne odziva, aplikacija zdaj jasno opozori, da je uradni tečaj morda zastarel."
 landing:
   credit_prefix: "Eden od rezervnih virov tečajev:"
   page_title: FIXXE — pretvornik valut

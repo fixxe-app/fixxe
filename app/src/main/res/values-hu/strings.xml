@@ -99,6 +99,8 @@
     <string name="widget_description">Pénznemei az aktuális árfolyamon</string>
     <string name="widget_no_data">Nyissa meg a FIXXE-et az árfolyamok betöltéséhez</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Mint az alkalmazásban</string>
+    <string name="widget_currencies">Pénznemek</string>
     <string name="widget_from_app">Az első pénznemek az alkalmazás listájából</string>
     <string name="widget_choose">Pénznemek kiválasztása</string>
     <string name="widget_choose_hint">Legfeljebb 6. Az első az alap.</string>

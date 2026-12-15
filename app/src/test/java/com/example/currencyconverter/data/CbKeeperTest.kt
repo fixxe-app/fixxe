@@ -3,6 +3,7 @@ package com.example.currencyconverter.data
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -71,5 +72,17 @@ class CbKeeperTest {
         now += 31_000L
         keeper().list(bank, ::ok)
         assertEquals(2, calls)
+    }
+
+    /** Сеть подвела: старый лист показываем, но отметку «действует» с прошлой загрузки не повторяем */
+    @Test fun failedRefresh_oldSheetIsNotCurrent() {
+        keeper().list(bank) { old.copy(current = true) }
+        now += 2 * 3600_000L                    // подтверждён два часа назад — праздник, ещё действует
+        assertTrue(keeper().list(bank, ::down).current)
+        now += 4 * 24 * 3600_000L
+        val l = keeper().list(bank, ::down)
+        assertEquals(old.date, l.date)
+        assertFalse("четыре дня без связи", l.current)
+        assertFalse("и во время паузы", keeper().list(bank, ::down).current)
     }
 }

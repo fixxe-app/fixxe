@@ -68,7 +68,7 @@ description: 'FIXXE es un conversor de divisas rápido y despejado, con tipos me
   Una de las fuentes de tipos de respaldo: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgets para la pantalla de inicio y la pantalla bloqueada (iOS 17 o posterior): tus divisas al tipo actual, con fuente y hora. Elige las divisas y el importe en el propio widget; los tipos se actualizan en segundo plano cada 4 horas. Argentina: además del tipo oficial, el dólar blue informal — promedio, cuando compras pesos y cuando vendes pesos."
+whats_new: "Widget: cada uno puede tener su propia fuente: como en la app, el tipo de mercado o un banco central. Si la web del banco no responde, la app ahora avisa claramente de que el tipo oficial puede estar desactualizado."
 landing:
   credit_prefix: "Una de las fuentes de tipos de respaldo:"
   page_title: FIXXE — conversor de divisas

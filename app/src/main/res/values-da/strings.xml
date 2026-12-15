@@ -99,6 +99,8 @@
     <string name="widget_description">Dine valutaer til aktuel kurs</string>
     <string name="widget_no_data">Åbn FIXXE for at hente kurser</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Som i appen</string>
+    <string name="widget_currencies">Valutaer</string>
     <string name="widget_from_app">De første valutaer fra appens liste</string>
     <string name="widget_choose">Vælg valutaer</string>
     <string name="widget_choose_hint">Op til 6. Den første er basis.</string>

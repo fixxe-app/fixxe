@@ -68,7 +68,7 @@ description: 'FIXXE este un convertor valutar rapid și curat, cu cursuri medii 
   Una dintre sursele de curs de rezervă: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgeturi pentru ecranul principal și ecranul de blocare (iOS 17 și ulterior): monedele tale la cursul actual, cu sursa și ora. Alege monedele și suma direct în widget; cursurile se actualizează în fundal la fiecare 4 ore. Argentina: pe lângă cursul oficial, și dolarul „albastru” neoficial — mediu, când cumperi pesos și când vinzi pesos."
+whats_new: "Widget: fiecare poate avea propria sursă — ca în aplicație, cursul pieței sau o bancă centrală. Dacă site-ul băncii nu răspunde, aplicația avertizează acum clar că este posibil ca cursul oficial să fie vechi."
 landing:
   credit_prefix: "Una dintre sursele de curs de rezervă:"
   page_title: FIXXE — convertor valutar

@@ -4,8 +4,9 @@ import com.example.currencyconverter.ui.AmountFormat
 import com.example.currencyconverter.ui.CbUi
 import java.util.Locale
 
-/** Настройка одного виджета: свои валюты (null — первые из списка приложения) и сумма. */
-data class WidgetConfig(val codes: List<String>? = null, val amount: Double = 1.0)
+/** Настройка одного виджета: свои валюты (null — первые из списка приложения), сумма
+ *  и источник курсов (null — как в приложении, см. WidgetSource). */
+data class WidgetConfig(val codes: List<String>? = null, val amount: Double = 1.0, val source: String? = null)
 
 data class WidgetRow(val code: String, val flag: String, val amount: String,
                      /** в режиме ЦБ валюты нет в листе банка — сумма по рыночному курсу */

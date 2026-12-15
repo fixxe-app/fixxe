@@ -1,0 +1,44 @@
+# Событие App Store «Крупное обновление» про виджеты. Создаёт черновик: tools/app-event.py
+# Пределы Apple: name 30, short 50, long 120 знаков.
+reference_name: Widgets - Home and Lock Screen (Dec 2026)
+badge: MAJOR_UPDATE
+priority: HIGH
+purpose: APPROPRIATE_FOR_ALL_USERS
+purchase: NO_COST_ASSOCIATED
+primary_locale: en-US
+publish_start: "2026-12-29T08:00:00Z"
+start: "2026-12-29T08:00:00Z"
+end: "2027-01-28T08:00:00Z"
+# язык: [локали App Store, name, short, long]
+texts:
+  en: [[en-US, en-GB, en-AU, en-CA], "Rates on Your Home Screen", "Your currencies at a glance, no need to open FIXXE", "See your currencies on the Home or Lock Screen. Pick the amount; rates refresh in the background. For iOS 17 and later."]
+  ru: [[ru], "Курсы на экране «Домой»", "Ваши валюты всегда на виду, без запуска приложения", "Ваши валюты на экране «Домой» и экране блокировки. Выберите сумму, курсы обновятся сами. Для iOS 17 и новее."]
+  ar: [[ar-SA], "الأسعار على الشاشة الرئيسية", "عملاتك أمامك دائمًا دون فتح التطبيق", "شاهد عملاتك على الشاشة الرئيسية أو شاشة القفل. اختر المبلغ، وتُحدَّث الأسعار في الخلفية. لنظام iOS 17 وما بعده."]
+  cs: [[cs], "Kurzy přímo na ploše", "Vaše měny na očích bez otevírání aplikace", "Vaše měny na ploše i zamčené obrazovce. Zvolte částku, kurzy se obnovují na pozadí. Pro iOS 17 a novější."]
+  da: [[da], "Kurser på hjemmeskærmen", "Dine valutaer med et blik, uden at åbne appen", "Se dine valutaer på hjemme- eller låseskærmen. Vælg beløbet; kurserne opdateres i baggrunden. Til iOS 17 og nyere."]
+  de: [[de-DE], "Kurse auf dem Home-Bildschirm", "Ihre Währungen im Blick, ohne die App zu öffnen", "Ihre Währungen auf Home- und Sperrbildschirm. Betrag wählen, Kurse aktualisieren sich im Hintergrund. Ab iOS 17."]
+  el: [[el], "Ισοτιμίες στην αρχική οθόνη", "Τα νομίσματά σας, χωρίς να ανοίξετε την εφαρμογή", "Τα νομίσματά σας στην αρχική οθόνη ή την οθόνη κλειδώματος. Οι ισοτιμίες ανανεώνονται στο παρασκήνιο. Από iOS 17."]
+  es: [[es-ES], "Divisas en pantalla de inicio", "Tus divisas de un vistazo, sin abrir la app", "Tus divisas en la pantalla de inicio o bloqueada. Elige el importe; los tipos se actualizan solos. iOS 17 o posterior."]
+  es-MX: [[es-MX], "Divisas en pantalla de inicio", "Tus divisas de un vistazo, sin abrir la app", "Tus divisas en la pantalla de inicio o bloqueada. Elige el monto; las tasas se actualizan solas. iOS 17 o posterior."]
+  fi: [[fi], "Valuuttakurssit kotinäytöllä", "Valuuttasi aina esillä, avaamatta sovellusta", "Näe valuuttasi koti- tai lukitusnäytöllä. Valitse summa; kurssit päivittyvät taustalla. iOS 17 ja uudemmat."]
+  fr: [[fr-FR, fr-CA], "Cours sur l’écran d’accueil", "Vos devises en un coup d’œil, sans ouvrir l’app", "Vos devises sur l’écran d’accueil ou verrouillé. Choisissez le montant ; les cours s’actualisent seuls. Dès iOS 17."]
+  he: [[he], "שערי מטבע במסך הבית", "המטבעות שלך במבט אחד, בלי לפתוח את האפליקציה", "המטבעות שלך במסך הבית או במסך הנעילה. בוחרים סכום, והשערים מתעדכנים ברקע. ל-iOS 17 ואילך."]
+  hi: [[hi], "होम स्क्रीन पर मुद्रा दरें", "ऐप खोले बिना आपकी मुद्राएँ एक नज़र में", "होम या लॉक स्क्रीन पर अपनी मुद्राएँ देखें। राशि चुनें; दरें बैकग्राउंड में अपडेट होती हैं। iOS 17 और बाद के लिए।"]
+  hr: [[hr], "Tečajevi na početnom zaslonu", "Vaše valute na oku, bez otvaranja aplikacije", "Vaše valute na početnom ili zaključanom zaslonu. Odaberite iznos; tečajevi se osvježavaju u pozadini. Od iOS 17."]
+  hu: [[hu], "Árfolyamok a kezdőképernyőn", "Pénznemei szem előtt, az app megnyitása nélkül", "Pénznemei a kezdő- vagy a zárolási képernyőn. Válasszon összeget; az árfolyamok a háttérben frissülnek. iOS 17-től."]
+  id: [[id], "Kurs di Layar Utama Anda", "Mata uang Anda sekilas, tanpa membuka aplikasi", "Mata uang Anda di Layar Utama atau Layar Terkunci. Pilih jumlahnya; kurs diperbarui di latar belakang. Mulai iOS 17."]
+  it: [[it], "I cambi sulla schermata Home", "Le tue valute a colpo d’occhio, senza aprire l’app", "Le tue valute sulla schermata Home o di blocco. Scegli l’importo; i cambi si aggiornano in background. Da iOS 17."]
+  ja: [[ja], "ホーム画面で為替レートをチェック", "アプリを開かずに、あなたの通貨がひと目でわかる", "ホーム画面やロック画面であなたの通貨を確認。金額を選べば、レートはバックグラウンドで更新されます。iOS 17以降に対応。"]
+  ko: [[ko], "홈 화면에서 보는 환율", "앱을 열지 않아도 내 통화를 한눈에", "홈 화면이나 잠금 화면에서 내 통화를 확인하세요. 금액을 선택하면 환율은 백그라운드에서 갱신됩니다. iOS 17 이상."]
+  nl: [[nl-NL], "Koersen op je beginscherm", "Je valuta altijd in beeld, zonder de app te openen", "Je valuta op het begin- of toegangsscherm. Kies het bedrag; koersen worden op de achtergrond bijgewerkt. Vanaf iOS 17."]
+  nb: [["no"], "Kurser på Hjem-skjermen", "Valutaene dine med et blikk, uten å åpne appen", "Se valutaene dine på Hjem- eller låseskjermen. Velg beløpet; kursene oppdateres i bakgrunnen. For iOS 17 og nyere."]
+  pl: [[pl], "Kursy na ekranie początkowym", "Twoje waluty na widoku, bez otwierania aplikacji", "Twoje waluty na ekranie początkowym lub blokady. Wybierz kwotę; kursy odświeżają się w tle. iOS 17 i nowszy."]
+  pt-BR: [[pt-BR], "Cotações na Tela de Início", "Suas moedas sempre à vista, sem abrir o app", "Suas moedas na Tela de Início ou Bloqueada. Escolha o valor; as cotações se atualizam sozinhas. iOS 17 ou posterior."]
+  pt-PT: [[pt-PT], "Câmbios no ecrã principal", "As suas moedas sempre à vista, sem abrir a app", "As suas moedas no ecrã principal ou bloqueado. Escolha o valor; os câmbios atualizam-se sozinhos. iOS 17 ou posterior."]
+  ro: [[ro], "Cursuri pe ecranul principal", "Monedele tale la vedere, fără a deschide aplicația", "Monedele tale pe ecranul principal sau de blocare. Alege suma; cursurile se actualizează în fundal. De la iOS 17."]
+  sk: [[sk], "Kurzy priamo na ploche", "Vaše meny na očiach bez otvárania aplikácie", "Vaše meny na ploche aj zamknutej obrazovke. Zvoľte sumu, kurzy sa obnovujú na pozadí. Pre iOS 17 a novší."]
+  sv: [[sv], "Kurser på hemskärmen", "Dina valutor med en blick, utan att öppna appen", "Se dina valutor på hem- eller låsskärmen. Välj belopp; kurserna uppdateras i bakgrunden. För iOS 17 och senare."]
+  th: [[th], "อัตราแลกเงินบนหน้าจอโฮม", "ดูสกุลเงินของคุณได้ทันที โดยไม่ต้องเปิดแอป", "ดูสกุลเงินของคุณบนหน้าจอโฮมหรือหน้าจอล็อก เลือกจำนวนเงิน แล้วอัตราจะอัปเดตในเบื้องหลัง สำหรับ iOS 17 ขึ้นไป"]
+  tr: [[tr], "Kurlar Ana Ekranınızda", "Para birimleriniz bir bakışta, uygulamayı açmadan", "Para birimleriniz ana ekranda veya kilit ekranında. Tutarı seçin; kurlar arka planda yenilenir. iOS 17 ve sonrası."]
+  vi: [[vi], "Tỷ giá trên Màn hình chính", "Xem nhanh tiền tệ của bạn, không cần mở ứng dụng", "Xem tiền tệ trên Màn hình chính hoặc Màn hình khóa. Chọn số tiền; tỷ giá tự cập nhật trong nền. Từ iOS 17 trở lên."]
+  zh: [[zh-Hans], "主屏幕上的汇率", "无需打开 App，您的货币一目了然", "在主屏幕或锁定屏幕上查看您的货币。选择金额，汇率会在后台更新。适用于 iOS 17 及更高版本。"]

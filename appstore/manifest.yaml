@@ -88,7 +88,7 @@ locales:
       '
     promotional_text: خمسة مصادر للأسعار مع تبديل تلقائي، أسعار دون اتصال مع تنبيه عند تقادمها، وتقريب ذكي يحفظ المبالغ الصغيرة.
     keywords: عملة,محول,صرف,سعر,مال,سفر,فوركس,عملات رقمية,مالية,يورو,fixer,fixe
-    whats_new: 'أدوات للشاشة الرئيسية وشاشة القفل (iOS 17 وما بعده): عملاتك بالسعر الحالي مع المصدر والوقت. اختر العملات والمبلغ مباشرة في الأداة؛ تُحدَّث الأسعار في الخلفية كل 4 ساعات. الأرجنتين: إلى جانب السعر الرسمي، سعر الدولار «الأزرق» غير الرسمي — الوسطي، وعند شراء البيزو، وعند بيعه.'
+    whats_new: 'الأداة: اختر لكل أداة مصدر سعرها — كما في التطبيق أو سعر السوق أو بنك مركزي. وإذا لم يستجب موقع البنك، ينبّهك التطبيق الآن بوضوح إلى أن السعر الرسمي قد يكون قديمًا.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   cs:
@@ -159,7 +159,7 @@ locales:
       '
     promotional_text: Pět zdrojů kurzů s automatickým přepnutím, offline kurzy s upozorněním na stáří a chytré zaokrouhlování, které nezkazí malé částky.
     keywords: měna,převodník,kurz,směna,peníze,cestování,forex,krypto,finance,euro,fixer,fixe
-    whats_new: 'Widgety na plochu a zamčenou obrazovku (iOS 17 a novější): vaše měny v aktuálním kurzu, se zdrojem a časem. Měny a částku vyberete přímo ve widgetu; kurzy se na pozadí obnovují každé 4 hodiny. Argentina: kromě oficiálního kurzu i neoficiální „modrý“ dolar — střední, když kupujete pesa a když prodáváte pesa.'
+    whats_new: 'Widget: každý může mít vlastní zdroj kurzu — jako v aplikaci, tržní nebo centrální banku. Když web banky neodpovídá, aplikace nyní jasně upozorní, že oficiální kurz může být zastaralý.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   da:
@@ -230,7 +230,7 @@ locales:
       '
     promotional_text: Fem kurskilder med automatisk skift, offlinekurser der advarer når de bliver gamle, og afrunding der ikke ødelægger små beløb.
     keywords: valuta,omregner,vekselkurs,kurs,penge,rejse,forex,krypto,økonomi,euro,fixer,fixe
-    whats_new: 'Widgets til hjemmeskærmen og låseskærmen (iOS 17 og nyere): dine valutaer til aktuel kurs med kilde og tidspunkt. Vælg valutaer og beløb direkte i widgetten; kurserne opdateres i baggrunden hver 4. time. Argentina: ud over den officielle kurs også den uofficielle “blå” dollar — midterkurs, når du køber pesos, og når du sælger pesos.'
+    whats_new: 'Widget: hver widget kan have sin egen kurskilde — som i appen, markedskursen eller en centralbank. Hvis bankens side ikke svarer, advarer appen nu tydeligt om, at den officielle kurs kan være forældet.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   de-DE:
@@ -301,7 +301,7 @@ locales:
       '
     promotional_text: Fünf Kursquellen mit automatischem Wechsel, Offline-Kurse mit Hinweis auf veraltete Daten und eine Rundung, die kleine Beträge nicht verfälscht.
     keywords: umrechnen,devisen,kurs,geld,reise,euro,dollar,franken,pfund,rechner,bargeld,krypto,werbefrei
-    whats_new: 'Widgets für Home-Bildschirm und Sperrbildschirm (ab iOS 17): Ihre Währungen zum aktuellen Kurs, mit Quelle und Uhrzeit. Währungen und Betrag wählen Sie direkt im Widget; die Kurse werden alle 4 Stunden im Hintergrund aktualisiert. Argentinien: neben dem offiziellen Kurs auch der inoffizielle „blaue“ Dollar — Mittelkurs, wenn Sie Pesos kaufen und wenn Sie Pesos verkaufen.'
+    whats_new: 'Widget: Jedes kann eine eigene Kursquelle haben — wie in der App, Marktkurs oder eine Zentralbank. Antwortet die Website der Bank nicht, warnt die App jetzt deutlich, dass der offizielle Kurs veraltet sein kann.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   el:
@@ -372,7 +372,7 @@ locales:
       '
     promotional_text: Πέντε πηγές ισοτιμιών με αυτόματη εναλλαγή, ισοτιμίες εκτός σύνδεσης με προειδοποίηση παλαιότητας και στρογγυλοποίηση που δεν χαλάει τα μικρά ποσά.
     keywords: νόμισμα,μετατροπέας,ισοτιμία,συνάλλαγμα,χρήματα,ταξίδι,forex,κρυπτο,ευρώ,fixer,fixe
-    whats_new: 'Γραφικά στοιχεία για την αρχική οθόνη και την οθόνη κλειδώματος (iOS 17 και νεότερο): τα νομίσματά σας με την τρέχουσα ισοτιμία, με πηγή και ώρα. Επιλέξτε νομίσματα και ποσό μέσα στο γραφικό στοιχείο· οι ισοτιμίες ανανεώνονται στο παρασκήνιο κάθε 4 ώρες. Αργεντινή: εκτός από την επίσημη ισοτιμία, και το ανεπίσημο «μπλε» δολάριο — μέση, όταν αγοράζετε πέσος και όταν πουλάτε πέσος.'
+    whats_new: 'Γραφικό στοιχείο: κάθε ένα μπορεί να έχει τη δική του πηγή ισοτιμίας — όπως στην εφαρμογή, αγοραία ή κεντρική τράπεζα. Αν ο ιστότοπος της τράπεζας δεν απαντά, η εφαρμογή προειδοποιεί πλέον ότι η επίσημη ισοτιμία ίσως είναι παλιά.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-US:
@@ -443,7 +443,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: 'Widgets for the Home Screen and Lock Screen (iOS 17 and later): your currencies at the current rate, with the source and time. Choose the currencies and amount right in the widget; rates refresh in the background every 4 hours. Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos.'
+    whats_new: 'Widget: choose its own rate source — same as in the app, the market rate or a central bank. Each widget can have a different one. If a bank’s site does not respond, the app now clearly warns that the official rate may be out of date.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-GB:
@@ -514,7 +514,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: dinar,lari,tenge,dram,som,rsd,gel,kzt,amd,kgs,kurs,menjacnica,valuta,euro,pound,money,calculator
-    whats_new: 'Widgets for the Home Screen and Lock Screen (iOS 17 and later): your currencies at the current rate, with the source and time. Choose the currencies and amount right in the widget; rates refresh in the background every 4 hours. Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos.'
+    whats_new: 'Widget: choose its own rate source — same as in the app, the market rate or a central bank. Each widget can have a different one. If a bank’s site does not respond, the app now clearly warns that the official rate may be out of date.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-AU:
@@ -585,7 +585,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: 'Widgets for the Home Screen and Lock Screen (iOS 17 and later): your currencies at the current rate, with the source and time. Choose the currencies and amount right in the widget; rates refresh in the background every 4 hours. Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos.'
+    whats_new: 'Widget: choose its own rate source — same as in the app, the market rate or a central bank. Each widget can have a different one. If a bank’s site does not respond, the app now clearly warns that the official rate may be out of date.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   en-CA:
@@ -656,7 +656,7 @@ locales:
       '
     promotional_text: Five rate sources with automatic fallback, offline rates with a staleness warning, and smart rounding that keeps small amounts accurate.
     keywords: money,calculator,forex,fx,travel,dollar,euro,pound,yen,peso,cad,aud,crypto,bitcoin,cash,midmarket
-    whats_new: 'Widgets for the Home Screen and Lock Screen (iOS 17 and later): your currencies at the current rate, with the source and time. Choose the currencies and amount right in the widget; rates refresh in the background every 4 hours. Argentina: besides the official rate, the informal “blue” dollar — average, when you buy pesos or when you sell pesos.'
+    whats_new: 'Widget: choose its own rate source — same as in the app, the market rate or a central bank. Each widget can have a different one. If a bank’s site does not respond, the app now clearly warns that the official rate may be out of date.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   es-ES:
@@ -727,7 +727,7 @@ locales:
       '
     promotional_text: Cinco fuentes de tipos con relevo automático, tipos sin conexión con aviso cuando caducan y un redondeo que no estropea las cantidades pequeñas.
     keywords: moneda,euro,dólar,libra,peso,calculadora,viaje,dinero,forex,cripto,tasa,gratis,divisa,efectivo
-    whats_new: 'Widgets para la pantalla de inicio y la pantalla bloqueada (iOS 17 o posterior): tus divisas al tipo actual, con fuente y hora. Elige las divisas y el importe en el propio widget; los tipos se actualizan en segundo plano cada 4 horas. Argentina: además del tipo oficial, el dólar blue informal — promedio, cuando compras pesos y cuando vendes pesos.'
+    whats_new: 'Widget: cada uno puede tener su propia fuente: como en la app, el tipo de mercado o un banco central. Si la web del banco no responde, la app ahora avisa claramente de que el tipo oficial puede estar desactualizado.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   es-MX:
@@ -798,7 +798,7 @@ locales:
       '
     promotional_text: Cinco fuentes de tipos con relevo automático, tipos sin conexión con aviso cuando caducan y un redondeo que no estropea las cantidades pequeñas.
     keywords: moneda,euro,dólar,libra,peso,calculadora,viaje,dinero,forex,cripto,tasa,gratis,divisa,efectivo
-    whats_new: 'Widgets para la pantalla de inicio y la pantalla bloqueada (iOS 17 o posterior): tus divisas al tipo actual, con fuente y hora. Elige las divisas y el importe en el propio widget; los tipos se actualizan en segundo plano cada 4 horas. Argentina: además del tipo oficial, el dólar blue informal — promedio, cuando compras pesos y cuando vendes pesos.'
+    whats_new: 'Widget: cada uno puede tener su propia fuente: como en la app, el tipo de mercado o un banco central. Si la web del banco no responde, la app ahora avisa claramente de que el tipo oficial puede estar desactualizado.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fi:
@@ -869,7 +869,7 @@ locales:
       '
     promotional_text: Viisi kurssilähdettä automaattisella vaihdolla, offline-kurssit vanhenemisvaroituksella ja pyöristys, joka ei pilaa pieniä summia.
     keywords: valuutta,muunnin,valuuttakurssi,kurssi,raha,matkailu,forex,krypto,talous,euro,fixer,fixe
-    whats_new: 'Widgetit koti- ja lukitusnäyttöön (iOS 17 ja uudempi): valuuttasi nykyisellä kurssilla, lähteen ja ajan kera. Valitse valuutat ja summa suoraan widgetissä; kurssit päivittyvät taustalla 4 tunnin välein. Argentiina: virallisen kurssin lisäksi epävirallinen ”sininen” dollari — keskikurssi, kun ostat pesoja ja kun myyt pesoja.'
+    whats_new: 'Widget: jokaisella voi olla oma kurssilähde — kuten sovelluksessa, markkinakurssi tai keskuspankki. Jos pankin sivusto ei vastaa, sovellus varoittaa nyt selvästi, että virallinen kurssi voi olla vanhentunut.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fr-FR:
@@ -940,7 +940,7 @@ locales:
       '
     promotional_text: Cinq sources de taux avec bascule automatique, taux hors ligne signalés quand ils datent, et un arrondi intelligent qui préserve les petits montants.
     keywords: devise,convertisseur,taux,change,argent,voyage,forex,crypto,finance,euro,fixer,fixe
-    whats_new: 'Widgets pour l’écran d’accueil et l’écran verrouillé (iOS 17 et versions ultérieures) : vos devises au cours actuel, avec la source et l’heure. Choisissez les devises et le montant directement dans le widget ; les cours se mettent à jour en arrière-plan toutes les 4 heures. Argentine : en plus du cours officiel, le dollar « blue » du marché parallèle — moyen, quand vous achetez des pesos et quand vous vendez des pesos.'
+    whats_new: 'Widget : chacun peut avoir sa propre source — comme dans l’app, cours du marché ou banque centrale. Si le site de la banque ne répond pas, l’app signale désormais clairement que le cours officiel est peut-être périmé.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   fr-CA:
@@ -1011,7 +1011,7 @@ locales:
       '
     promotional_text: Cinq sources de taux avec bascule automatique, taux hors ligne signalés quand ils datent, et un arrondi intelligent qui préserve les petits montants.
     keywords: devise,convertisseur,taux,change,argent,voyage,forex,crypto,finance,euro,fixer,fixe
-    whats_new: 'Widgets pour l’écran d’accueil et l’écran verrouillé (iOS 17 et versions ultérieures) : vos devises au cours actuel, avec la source et l’heure. Choisissez les devises et le montant directement dans le widget ; les cours se mettent à jour en arrière-plan toutes les 4 heures. Argentine : en plus du cours officiel, le dollar « blue » du marché parallèle — moyen, quand vous achetez des pesos et quand vous vendez des pesos.'
+    whats_new: 'Widget : chacun peut avoir sa propre source — comme dans l’app, cours du marché ou banque centrale. Si le site de la banque ne répond pas, l’app signale désormais clairement que le cours officiel est peut-être périmé.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   he:
@@ -1082,7 +1082,7 @@ locales:
       '
     promotional_text: חמישה מקורות שערים עם מעבר אוטומטי, שערים לא מקוונים עם אזהרה כשהם מתיישנים, ועיגול חכם ששומר על סכומים קטנים.
     keywords: מטבע,ממיר,שער,חליפין,כסף,טיולים,פורקס,קריפטו,פיננסים,שקל,fixer,fixe
-    whats_new: 'ווידג׳טים למסך הבית ולמסך הנעילה (iOS 17 ואילך): המטבעות שלך בשער הנוכחי, עם המקור והשעה. בחרו מטבעות וסכום ישירות בווידג׳ט; השערים מתעדכנים ברקע כל 4 שעות. ארגנטינה: מלבד השער הרשמי, גם הדולר ה״כחול״ הלא רשמי — שער אמצע, כשאתם קונים פסו וכשאתם מוכרים פסו.'
+    whats_new: 'ווידג׳ט: לכל אחד יכול להיות מקור שער משלו — כמו באפליקציה, שער השוק או בנק מרכזי. אם אתר הבנק לא מגיב, האפליקציה מזהירה עכשיו בבירור שהשער הרשמי עלול להיות לא מעודכן.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hi:
@@ -1153,7 +1153,7 @@ locales:
       '
     promotional_text: स्वतः बदलने वाले पाँच दर-स्रोत, पुरानी पड़ने पर चेतावनी देती ऑफ़लाइन दरें, और छोटी रकम बचाने वाला समझदार पूर्णांकन।
     keywords: मुद्रा,कनवर्टर,विनिमय,दर,पैसा,यात्रा,फॉरेक्स,क्रिप्टो,वित्त,रुपया,fixer,fixe
-    whats_new: 'होम स्क्रीन और लॉक स्क्रीन के लिए विजेट (iOS 17 और बाद के): आपकी मुद्राएँ मौजूदा दर पर, स्रोत और समय के साथ। मुद्राएँ और राशि सीधे विजेट में चुनें; दरें हर 4 घंटे में बैकग्राउंड में अपडेट होती हैं। अर्जेंटीना: आधिकारिक दर के अलावा अनौपचारिक “ब्लू” डॉलर — औसत, पेसो खरीदते समय और पेसो बेचते समय।'
+    whats_new: 'विजेट: हर विजेट का अपना दर स्रोत हो सकता है — ऐप जैसा ही, बाज़ार दर या केंद्रीय बैंक। बैंक की साइट जवाब न दे तो ऐप अब साफ़ चेतावनी देता है कि आधिकारिक दर पुरानी हो सकती है।'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hr:
@@ -1224,7 +1224,7 @@ locales:
       '
     promotional_text: Pet izvora tečaja s automatskom zamjenom, offline tečajevi s upozorenjem na starost i zaokruživanje koje ne kvari male iznose.
     keywords: valuta,pretvarač,tečaj,mjenjačnica,novac,putovanje,forex,kripto,financije,euro,fixer,fixe
-    whats_new: 'Widgeti za početni i zaključani zaslon (iOS 17 i noviji): vaše valute po trenutačnom tečaju, s izvorom i vremenom. Valute i iznos birate izravno u widgetu; tečajevi se osvježavaju u pozadini svaka 4 sata. Argentina: uz službeni tečaj i neslužbeni „plavi” dolar — srednji, kad kupujete pezose i kad prodajete pezose.'
+    whats_new: 'Widget: svaki može imati vlastiti izvor tečaja — kao u aplikaciji, tržišni ili središnja banka. Ako stranica banke ne odgovara, aplikacija sada jasno upozorava da je službeni tečaj možda zastario.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   hu:
@@ -1295,7 +1295,7 @@ locales:
       '
     promotional_text: Öt árfolyamforrás automatikus váltással, offline árfolyamok elavulási figyelmeztetéssel és okos kerekítés, amely a kis összegeket is megőrzi.
     keywords: valuta,átváltó,árfolyam,pénz,utazás,deviza,forex,kripto,pénzügy,euró,fixer,fixe
-    whats_new: 'Widgetek a kezdőképernyőre és a zárolási képernyőre (iOS 17 és újabb): pénznemei az aktuális árfolyamon, forrással és időponttal. A pénznemeket és az összeget közvetlenül a widgetben választhatja ki; az árfolyamok 4 óránként frissülnek a háttérben. Argentína: a hivatalos árfolyam mellett a nem hivatalos „kék” dollár is — közép, amikor pesót vesz, és amikor pesót ad el.'
+    whats_new: 'Widget: mindegyiknek saját árfolyamforrása lehet — mint az alkalmazásban, piaci árfolyam vagy jegybank. Ha a bank oldala nem válaszol, az alkalmazás most egyértelműen jelzi, hogy a hivatalos árfolyam elavult lehet.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   id:
@@ -1366,7 +1366,7 @@ locales:
       '
     promotional_text: Lima sumber kurs dengan pergantian otomatis, kurs offline yang memberi tahu saat menua, dan pembulatan yang tidak merusak jumlah kecil.
     keywords: mata uang,konverter,kurs,tukar,uang,wisata,forex,kripto,keuangan,rupiah,fixer,fixe
-    whats_new: 'Widget untuk Layar Utama dan Layar Terkunci (iOS 17 atau lebih baru): mata uang Anda dengan kurs saat ini, lengkap dengan sumber dan waktu. Pilih mata uang dan jumlah langsung di widget; kurs diperbarui di latar belakang setiap 4 jam. Argentina: selain kurs resmi, ada dolar “biru” tidak resmi — kurs tengah, saat Anda membeli peso dan saat menjual peso.'
+    whats_new: 'Widget: masing-masing bisa punya sumber kurs sendiri — sama seperti di aplikasi, kurs pasar, atau bank sentral. Jika situs bank tidak merespons, aplikasi kini memperingatkan dengan jelas bahwa kurs resmi mungkin sudah usang.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   it:
@@ -1437,7 +1437,7 @@ locales:
       '
     promotional_text: Cinque fonti di tassi con passaggio automatico, tassi offline con avviso quando invecchiano e un arrotondamento che non rovina gli importi piccoli.
     keywords: valuta,convertitore,cambio,tasso,denaro,viaggio,forex,cripto,finanza,euro,fixer,fixe
-    whats_new: 'Widget per la schermata Home e la schermata di blocco (iOS 17 e successivi): le tue valute al cambio attuale, con fonte e ora. Scegli valute e importo direttamente nel widget; i cambi si aggiornano in background ogni 4 ore. Argentina: oltre al cambio ufficiale, il dollaro “blue” informale — medio, quando compri pesos e quando vendi pesos.'
+    whats_new: 'Widget: ognuno può avere la propria fonte — come nell’app, cambio di mercato o banca centrale. Se il sito della banca non risponde, ora l’app avvisa chiaramente che il cambio ufficiale potrebbe non essere aggiornato.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ja:
@@ -1508,7 +1508,7 @@ locales:
       '
     promotional_text: 自動で切り替わる5つのレート情報源、古くなると知らせるオフラインレート、そして少額を崩さない賢い丸め。
     keywords: 通貨,換算,為替,レート,両替,旅行,外国為替,暗号資産,金融,円,fixer,fixe
-    whats_new: ホーム画面とロック画面のウィジェット（iOS 17以降）：あなたの通貨を現在のレートで、情報源と時刻とともに表示。通貨と金額はウィジェットで直接選べます。レートはバックグラウンドで4時間ごとに更新。アルゼンチン：公式レートに加え、非公式の「ブルー」ドル（仲値、ペソを買うとき、ペソを売るとき）。
+    whats_new: ウィジェット：レートのソースをウィジェットごとに選べます（アプリと同じ、市場レート、中央銀行）。銀行のサイトが応答しないときは、公式レートが古い可能性をはっきり知らせるようになりました。
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ko:
@@ -1579,7 +1579,7 @@ locales:
       '
     promotional_text: 자동으로 전환되는 다섯 곳의 환율 출처, 오래되면 알려주는 오프라인 환율, 작은 금액을 망치지 않는 똑똑한 반올림.
     keywords: 환율,환전,통화,변환,계산기,여행,외환,암호화폐,금융,원화,fixer,fixe
-    whats_new: '홈 화면과 잠금 화면용 위젯(iOS 17 이상): 내 통화를 현재 환율로, 출처와 시간과 함께 표시합니다. 통화와 금액은 위젯에서 바로 선택하고, 환율은 4시간마다 백그라운드에서 갱신됩니다. 아르헨티나: 공식 환율 외에 비공식 ‘블루’ 달러 — 중간값, 페소를 살 때, 페소를 팔 때.'
+    whats_new: '위젯: 위젯마다 환율 출처를 따로 고를 수 있습니다 — 앱과 동일, 시장 환율 또는 중앙은행. 은행 사이트가 응답하지 않으면 공식 환율이 오래되었을 수 있음을 이제 분명히 알려 줍니다.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   'no':
@@ -1650,7 +1650,7 @@ locales:
       '
     promotional_text: Fem kurskilder med automatisk bytte, offlinekurser som varsler når de blir gamle, og avrunding som ikke ødelegger små beløp.
     keywords: valuta,omregner,vekslingskurs,kurs,penger,reise,forex,krypto,økonomi,euro,fixer,fixe
-    whats_new: 'Moduler for Hjem-skjermen og låseskjermen (iOS 17 og nyere): valutaene dine til gjeldende kurs, med kilde og tidspunkt. Velg valutaer og beløp rett i modulen; kursene oppdateres i bakgrunnen hver 4. time. Argentina: i tillegg til den offisielle kursen også den uoffisielle «blå» dollaren — midtkurs, når du kjøper pesos og når du selger pesos.'
+    whats_new: 'Modul: hver kan ha sin egen kurskilde — som i appen, markedskurs eller en sentralbank. Hvis bankens nettsted ikke svarer, advarer appen nå tydelig om at den offisielle kursen kan være utdatert.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   nl-NL:
@@ -1721,7 +1721,7 @@ locales:
       '
     promotional_text: Vijf koersbronnen met automatische wissel, offline koersen met waarschuwing als ze verouderen, en afronding die kleine bedragen heel laat.
     keywords: valuta,omrekenen,wisselkoers,koers,geld,reizen,forex,crypto,financiën,euro,fixer,fixe
-    whats_new: 'Widgets voor het beginscherm en het toegangsscherm (iOS 17 en later): je valuta tegen de huidige koers, met bron en tijd. Kies valuta en bedrag direct in de widget; koersen worden elke 4 uur op de achtergrond bijgewerkt. Argentinië: naast de officiële koers ook de informele ‘blue’ dollar — middenkoers, als je pesos koopt en als je pesos verkoopt.'
+    whats_new: 'Widget: elke widget kan een eigen koersbron hebben — zoals in de app, marktkoers of een centrale bank. Reageert de site van de bank niet, dan waarschuwt de app nu duidelijk dat de officiële koers verouderd kan zijn.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pl:
@@ -1792,7 +1792,7 @@ locales:
       '
     promotional_text: Pięć źródeł kursów z automatycznym przełączaniem, kursy offline z ostrzeżeniem o nieaktualności i zaokrąglanie, które nie psuje małych kwot.
     keywords: waluta,przelicznik,kurs,wymiana,pieniądze,podróż,forex,krypto,finanse,euro,fixer,fixe
-    whats_new: 'Widżety na ekran początkowy i ekran blokady (iOS 17 i nowszy): Twoje waluty po bieżącym kursie, ze źródłem i godziną. Waluty i kwotę wybierasz bezpośrednio w widżecie; kursy odświeżają się w tle co 4 godziny. Argentyna: oprócz kursu oficjalnego także nieoficjalny „niebieski” dolar — średni, gdy kupujesz pesos i gdy sprzedajesz pesos.'
+    whats_new: 'Widżet: każdy może mieć własne źródło kursu — jak w aplikacji, kurs rynkowy lub bank centralny. Gdy strona banku nie odpowiada, aplikacja teraz wyraźnie ostrzega, że oficjalny kurs może być nieaktualny.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pt-PT:
@@ -1863,7 +1863,7 @@ locales:
       '
     promotional_text: Cinco fontes de taxas com troca automática, taxas offline com aviso quando envelhecem e um arredondamento que não estraga valores pequenos.
     keywords: moeda,conversor,câmbio,taxa,dinheiro,viagem,forex,cripto,finanças,euro,fixer,fixe
-    whats_new: 'Widgets para a Tela de Início e a Tela Bloqueada (iOS 17 ou posterior): suas moedas na cotação atual, com fonte e horário. Escolha as moedas e o valor no próprio widget; as cotações são atualizadas em segundo plano a cada 4 horas. Argentina: além da cotação oficial, o dólar “blue” informal — médio, quando você compra pesos e quando vende pesos.'
+    whats_new: 'Widget: cada um pode ter sua própria fonte — como no app, cotação de mercado ou banco central. Se o site do banco não responder, o app agora avisa claramente que a cotação oficial pode estar desatualizada.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   pt-BR:
@@ -1934,7 +1934,7 @@ locales:
       '
     promotional_text: Cinco fontes de taxas com troca automática, taxas offline com aviso quando envelhecem e um arredondamento que não estraga valores pequenos.
     keywords: moeda,conversor,câmbio,taxa,dinheiro,viagem,forex,cripto,finanças,euro,fixer,fixe
-    whats_new: 'Widgets para a Tela de Início e a Tela Bloqueada (iOS 17 ou posterior): suas moedas na cotação atual, com fonte e horário. Escolha as moedas e o valor no próprio widget; as cotações são atualizadas em segundo plano a cada 4 horas. Argentina: além da cotação oficial, o dólar “blue” informal — médio, quando você compra pesos e quando vende pesos.'
+    whats_new: 'Widget: cada um pode ter sua própria fonte — como no app, cotação de mercado ou banco central. Se o site do banco não responder, o app agora avisa claramente que a cotação oficial pode estar desatualizada.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ro:
@@ -2005,7 +2005,7 @@ locales:
       '
     promotional_text: Cinci surse de curs cu trecere automată, cursuri offline cu avertisment când se învechesc și rotunjire care nu strică sumele mici.
     keywords: valuta,convertor,curs,schimb,bani,calatorie,forex,cripto,finante,euro,fixer,fixe
-    whats_new: 'Widgeturi pentru ecranul principal și ecranul de blocare (iOS 17 și ulterior): monedele tale la cursul actual, cu sursa și ora. Alege monedele și suma direct în widget; cursurile se actualizează în fundal la fiecare 4 ore. Argentina: pe lângă cursul oficial, și dolarul „albastru” neoficial — mediu, când cumperi pesos și când vinzi pesos.'
+    whats_new: 'Widget: fiecare poate avea propria sursă — ca în aplicație, cursul pieței sau o bancă centrală. Dacă site-ul băncii nu răspunde, aplicația avertizează acum clar că este posibil ca cursul oficial să fie vechi.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   ru:
@@ -2076,7 +2076,7 @@ locales:
       '
     promotional_text: Пять источников курсов с автоматическим резервом, работа офлайн с предупреждением об устаревании и умное округление, которое бережёт малые суммы.
     keywords: курс,обменник,доллар,евро,рубль,тенге,лари,динар,драм,сом,лира,калькулятор,деньги,обмен,юань
-    whats_new: 'Виджеты на экран «Домой» и экран блокировки (iOS 17 и новее): ваши валюты по текущему курсу, с источником и временем. Валюты и сумму можно выбрать прямо в виджете, курсы обновляются в фоне раз в 4 часа. Аргентина: кроме официального курса — неофициальный «голубой» доллар: средний, когда вы покупаете песо и когда продаёте.'
+    whats_new: 'Виджет: у каждого свой источник курса — как в приложении, рыночный или центробанк. Если сайт банка не отвечает, приложение теперь явно предупреждает, что официальный курс мог устареть.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   sk:
@@ -2147,7 +2147,7 @@ locales:
       '
     promotional_text: Päť zdrojov kurzov s automatickým prepnutím, offline kurzy s upozornením na vek a chytré zaokrúhľovanie, ktoré nepokazí malé sumy.
     keywords: mena,prevodník,kurz,výmena,peniaze,cestovanie,forex,krypto,financie,euro,fixer,fixe
-    whats_new: 'Widgety na plochu a zamknutú obrazovku (iOS 17 a novší): vaše meny v aktuálnom kurze, so zdrojom a časom. Meny a sumu vyberiete priamo vo widgete; kurzy sa na pozadí obnovujú každé 4 hodiny. Argentína: okrem oficiálneho kurzu aj neoficiálny „modrý“ dolár — stredný, keď kupujete pesá a keď predávate pesá.'
+    whats_new: 'Widget: každý môže mať vlastný zdroj kurzu — ako v aplikácii, trhový alebo centrálnu banku. Ak web banky neodpovedá, aplikácia teraz jasne upozorní, že oficiálny kurz môže byť zastaraný.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   sv:
@@ -2218,7 +2218,7 @@ locales:
       '
     promotional_text: Fem kurskällor med automatiskt byte, offlinekurser som varnar när de blivit gamla och avrundning som inte förstör små belopp.
     keywords: valuta,omvandlare,växelkurs,kurs,pengar,resa,forex,krypto,ekonomi,euro,fixer,fixe
-    whats_new: 'Widgetar för hemskärmen och låsskärmen (iOS 17 och senare): dina valutor till aktuell kurs, med källa och tid. Välj valutor och belopp direkt i widgeten; kurserna uppdateras i bakgrunden var fjärde timme. Argentina: förutom den officiella kursen även den inofficiella ”blå” dollarn — mittkurs, när du köper pesos och när du säljer pesos.'
+    whats_new: 'Widget: varje widget kan ha sin egen kurskälla — som i appen, marknadskurs eller en centralbank. Om bankens sajt inte svarar varnar appen nu tydligt för att den officiella kursen kan vara inaktuell.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   th:
@@ -2289,7 +2289,7 @@ locales:
       '
     promotional_text: ห้าแหล่งอัตราที่สลับให้อัตโนมัติ อัตราออฟไลน์ที่เตือนเมื่อเก่าเกินไป และการปัดเศษที่ไม่ทำให้จำนวนเล็ก ๆ เพี้ยน
     keywords: สกุลเงิน,แปลงค่า,อัตราแลกเปลี่ยน,เงิน,ท่องเที่ยว,ฟอเร็กซ์,คริปโต,การเงิน,บาท,fixer,fixe
-    whats_new: 'วิดเจ็ตสำหรับหน้าจอโฮมและหน้าจอล็อก (iOS 17 ขึ้นไป): สกุลเงินของคุณตามอัตราปัจจุบัน พร้อมแหล่งที่มาและเวลา เลือกสกุลเงินและจำนวนได้ในวิดเจ็ตโดยตรง อัตราอัปเดตในเบื้องหลังทุก 4 ชั่วโมง อาร์เจนตินา: นอกจากอัตราทางการ ยังมีดอลลาร์ “บลู” นอกระบบ — ค่ากลาง เมื่อคุณซื้อเปโซ และเมื่อคุณขายเปโซ'
+    whats_new: 'วิดเจ็ต: แต่ละอันเลือกแหล่งอัตราของตัวเองได้ — เหมือนในแอป อัตราตลาด หรือธนาคารกลาง หากเว็บไซต์ของธนาคารไม่ตอบสนอง แอปจะเตือนอย่างชัดเจนว่าอัตราทางการอาจล้าสมัย'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   tr:
@@ -2360,7 +2360,7 @@ locales:
       '
     promotional_text: Otomatik yedekli beş kur kaynağı, eskidiğinde uyaran çevrimdışı kurlar ve küçük tutarları bozmayan akıllı yuvarlama.
     keywords: döviz,çevirici,kur,para,seyahat,forex,kripto,finans,hesaplama,euro,fixer,fixe
-    whats_new: 'Ana ekran ve kilit ekranı için widget''lar (iOS 17 ve sonrası): para birimleriniz güncel kurdan, kaynak ve saatle birlikte. Para birimlerini ve tutarı doğrudan widget''ta seçin; kurlar arka planda 4 saatte bir yenilenir. Arjantin: resmi kurun yanında serbest piyasadaki “mavi” dolar — ortalama, peso alırken ve peso satarken.'
+    whats_new: 'Widget: her birinin kendi kur kaynağı olabilir — uygulamadaki gibi, piyasa kuru veya bir merkez bankası. Bankanın sitesi yanıt vermezse uygulama artık resmi kurun güncel olmayabileceğini açıkça belirtir.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   vi:
@@ -2431,7 +2431,7 @@ locales:
       '
     promotional_text: Năm nguồn tỷ giá tự động chuyển đổi, tỷ giá ngoại tuyến có cảnh báo khi cũ, và cách làm tròn không phá hỏng số tiền nhỏ.
     keywords: tiền tệ,quy đổi,tỷ giá,ngoại tệ,tiền,du lịch,forex,crypto,tài chính,euro,fixer,fixe
-    whats_new: 'Tiện ích cho Màn hình chính và Màn hình khóa (iOS 17 trở lên): các loại tiền của bạn theo tỷ giá hiện tại, kèm nguồn và thời gian. Chọn loại tiền và số tiền ngay trong tiện ích; tỷ giá cập nhật nền mỗi 4 giờ. Argentina: ngoài tỷ giá chính thức, có thêm đô la “xanh” phi chính thức — giá giữa, khi bạn mua peso và khi bạn bán peso.'
+    whats_new: 'Tiện ích: mỗi tiện ích có thể có nguồn tỷ giá riêng — giống trong ứng dụng, tỷ giá thị trường hoặc ngân hàng trung ương. Nếu trang của ngân hàng không phản hồi, ứng dụng giờ cảnh báo rõ rằng tỷ giá chính thức có thể đã cũ.'
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html
   zh-Hans:
@@ -2502,6 +2502,6 @@ locales:
       '
     promotional_text: 五个汇率来源自动接替，离线汇率会提示是否过期，智能取整不会把小额算没。
     keywords: 货币,汇率,换算,兑换,外汇,旅行,加密货币,金融,计算器,人民币,fixer,fixe
-    whats_new: 主屏幕和锁定屏幕小组件（iOS 17 及更高版本）：按当前汇率显示您的货币，并注明来源和时间。可直接在小组件中选择货币和金额；汇率每 4 小时在后台更新。阿根廷：除官方汇率外，新增非官方“蓝色”美元汇率——中间价、您买入比索时、您卖出比索时。
+    whats_new: 小组件：每个小组件都可单独选择汇率来源——与应用相同、市场汇率或某家央行。如果银行网站没有响应，应用现在会明确提示官方汇率可能已过期。
     support_url: https://telebimmer.com/fixxe/
     privacy_policy_url: https://telebimmer.com/fixxe/privacy.html

@@ -99,6 +99,8 @@
     <string name="widget_description">สกุลเงินของคุณตามอัตราปัจจุบัน</string>
     <string name="widget_no_data">เปิด FIXXE เพื่อโหลดอัตราแลกเปลี่ยน</string>
     <string name="widget_config_title">วิดเจ็ต</string>
+    <string name="widget_source_app">เหมือนในแอป</string>
+    <string name="widget_currencies">สกุลเงิน</string>
     <string name="widget_from_app">สกุลเงินแรกๆ จากรายการในแอป</string>
     <string name="widget_choose">เลือกสกุลเงิน</string>
     <string name="widget_choose_hint">สูงสุด 6 สกุล สกุลแรกคือสกุลหลัก</string>

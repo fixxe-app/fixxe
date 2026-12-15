@@ -1,2 +1,2 @@
-• Widget: tap the line with the time at the bottom to refresh rates right away, without opening the app.
-• Widget: rates and the update time now refresh more reliably on phones that restrict background activity.
+• Widget: each widget can now have its own rate source — same as in the app, the market rate or a central bank. Choose it in the widget settings.
+• If a bank’s site does not respond, the app now clearly warns that the official rate may be out of date.

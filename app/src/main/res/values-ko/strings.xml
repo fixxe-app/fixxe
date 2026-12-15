@@ -99,6 +99,8 @@
     <string name="widget_description">현재 환율로 보는 내 통화</string>
     <string name="widget_no_data">환율을 불러오려면 FIXXE를 여세요</string>
     <string name="widget_config_title">위젯</string>
+    <string name="widget_source_app">앱과 동일</string>
+    <string name="widget_currencies">통화</string>
     <string name="widget_from_app">앱 목록의 첫 통화들</string>
     <string name="widget_choose">통화 선택</string>
     <string name="widget_choose_hint">최대 6개. 첫 번째가 기준입니다.</string>

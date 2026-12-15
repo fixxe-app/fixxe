@@ -15,25 +15,36 @@ enum WidgetFetcher {
     /// Общий срок загрузки: система не ждёт расширение долго, лучше показать прежние курсы
     static let budget: TimeInterval = 20
 
-    /// codes — валюты, нужные виджету (свои + список приложения)
-    static func refresh(_ s: WidgetSnapshot, codes: [String]) async -> WidgetSnapshot? {
-        await withTaskGroup(of: WidgetSnapshot?.self) { g in
-            g.addTask { await load(s, codes: codes) }
-            g.addTask { try? await Task.sleep(nanoseconds: UInt64(budget * 1e9)); return nil }
-            let first = await g.next() ?? nil
+    static var cbMode: Int { RatesService.sources.count + 1 }
+
+    /// Источник из настройки виджета: nil — как в приложении
+    static func source(_ id: String?) -> String? { WidgetSource.normalize(id, banks: banks.map(\.id)) }
+
+    /// Снимок с курсами источника этого виджета
+    static func current(_ key: String?) -> WidgetSnapshot? {
+        WidgetSnapshot.load().map { WidgetSource.pick(key, app: $0, own: key.flatMap(SourceRates.load)) }
+    }
+
+    /// Загрузить курсы источника key; codes — валюты, нужные виджету (свои + список приложения)
+    static func refresh(_ app: WidgetSnapshot, source key: String?, codes: [String]) async -> Bool {
+        await withTaskGroup(of: Bool.self) { g in
+            g.addTask { await load(app, source: WidgetSource.toFetch(key, app: app, cbMode: cbMode), codes: codes) }
+            g.addTask { try? await Task.sleep(nanoseconds: UInt64(budget * 1e9)); return false }
+            let first = await g.next() ?? false
             g.cancelAll()
             return first
         }
     }
 
-    private static func load(_ s: WidgetSnapshot, codes: [String]) async -> WidgetSnapshot? {
-        var n = s
-        if s.sourceMode == RatesService.sources.count + 1 {
-            guard let id = s.cbBank ?? s.cb?.id, let bank = banks.first(where: { $0.id == id }),
+    private static func load(_ app: WidgetSnapshot, source key: String?, codes: [String]) async -> Bool {
+        let n: SourceRates
+        let bankId = key == nil ? (app.sourceMode == cbMode ? app.cbBank ?? app.cb?.id ?? "" : nil) : WidgetSource.bankId(key)
+        if let id = bankId {
+            guard let bank = banks.first(where: { $0.id == id }),
                   let list = try? await CbRates.load(bank,
                         fetch: { url, o in CbRates.decode(try await RatesService.loader(url), o["enc"] as? String) },
                         server: { id in CbRates.decode(try await RatesService.loader(cbServer + "\(id).json"), nil) })
-            else { return nil }
+            else { return false }
             var r: [String: Double] = [bank.cur: 1]
             for c in list.rates.keys { if let v = CbRates.localPerOne(list, bank.cur, c) { r[c] = 1 / v } }
             var market: [String] = []
@@ -41,16 +52,18 @@ enum WidgetFetcher {
                let m = try? await RatesService.fetchRates(preferred: 0, codes: codes), let base = m.rates[bank.cur], base > 0 {
                 for (c, v) in m.rates where r[c] == nil { r[c] = v / base; market.append(c) }
             }
-            n.rates = r; n.source = "cb:" + bank.id
-            n.cb = WidgetSnapshot.Cb(id: bank.id, short: s.cb?.id == bank.id ? s.cb!.short : bank.short, date: list.date,
-                                     current: list.current, cur: bank.cur, inv: list.inv, raw: list.rates, market: market.sorted())
+            n = SourceRates(rates: r, source: WidgetSource.cb + bank.id, at: Date().timeIntervalSince1970,
+                            cb: WidgetSnapshot.Cb(id: bank.id, short: bank.label, date: list.date, current: list.current,
+                                                  cur: bank.cur, inv: list.inv, raw: list.rates, market: market.sorted()))
         } else {
-            guard let r = try? await RatesService.fetchRates(preferred: s.sourceMode, codes: codes) else { return nil }
-            n.rates = r.rates; n.source = r.source; n.cb = nil
+            guard let r = try? await RatesService.fetchRates(preferred: key == nil ? app.sourceMode : 0, codes: codes) else { return false }
+            n = SourceRates(rates: r.rates, source: r.source, at: Date().timeIntervalSince1970, cb: nil)
         }
-        n.at = Date().timeIntervalSince1970
-        WidgetSnapshot.saveRates(from: n)
-        return WidgetSnapshot.load() ?? n
+        if let key = key { n.save(key); return true }
+        var s = app
+        s.rates = n.rates; s.source = n.source; s.at = n.at; s.cb = n.cb
+        WidgetSnapshot.saveRates(from: s)
+        return true
     }
 
     /// Лист ЦБ действует сейчас: подтверждён при загрузке и по расписанию банка следующий ещё

@@ -99,6 +99,8 @@
     <string name="widget_description">Je valuta tegen de huidige koers</string>
     <string name="widget_no_data">Open FIXXE om koersen te laden</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Zoals in de app</string>
+    <string name="widget_currencies">Valuta</string>
     <string name="widget_from_app">Eerste valuta uit de app-lijst</string>
     <string name="widget_choose">Valuta kiezen</string>
     <string name="widget_choose_hint">Tot 6. De eerste is de basis.</string>

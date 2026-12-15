@@ -103,6 +103,15 @@ frame.addEventListener('load', async () => {
     await ev(`cbList(${zz}).catch(e => e.message)`);
     eq(calls.length > 0, true, 'пауза 5 мин прошла — снова запрос');
 
+    // сеть подвела: старый лист показываем, но отметку «действует» с прошлой загрузки не повторяем
+    for (const [h, want] of [[2, true], [96, false]]) {
+      ev(`store.del('cb_try_zz'); store.set('cb_cache_zz', { at: Date.now() - ${h}*3600e3,
+        list: { date:'2020-01-01', rates:{USD:[1.1,1]}, inv:false, current:true } })`);
+      eq(await ev(`cbList(${zz}).then(l => l.date + ' ' + l.current)`), '2020-01-01 ' + want, `лист загружен ${h} ч назад, сети нет`);
+      eq(await ev(`cbList(${zz}).then(l => l.current)`), want, `он же во время паузы (${h} ч)`);
+    }
+    ev(`store.del('cb_cache_zz')`);
+
     // 6. списки кодов: если один источник не ответил, набор живёт 10 минут, а не сутки
     // (иначе фильтр этого источника в «Добавить валюту» пуст весь день)
     const codesReset = () => ev(`store.del('source_codes'); codesTriedAt = 0; codesLoading = null;

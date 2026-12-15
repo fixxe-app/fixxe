@@ -99,6 +99,8 @@
     <string name="widget_description">Le tue valute al cambio attuale</string>
     <string name="widget_no_data">Apri FIXXE per caricare i cambi</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Come nell’app</string>
+    <string name="widget_currencies">Valute</string>
     <string name="widget_from_app">Prime valute dall’elenco dell’app</string>
     <string name="widget_choose">Scegli le valute</string>
     <string name="widget_choose_hint">Fino a 6. La prima è la base.</string>

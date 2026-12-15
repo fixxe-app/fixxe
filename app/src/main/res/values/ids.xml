@@ -6,4 +6,8 @@
     <!-- окно настройки виджета -->
     <item name="widget_cfg_app" type="id" />
     <item name="widget_cfg_own" type="id" />
+    <item name="widget_src_app" type="id" />
+    <item name="widget_src_auto" type="id" />
+    <item name="widget_src_cb" type="id" />
+    <item name="widget_src_bank" type="id" />
 </resources>

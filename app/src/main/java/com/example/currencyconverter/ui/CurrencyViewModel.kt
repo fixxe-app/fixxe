@@ -146,12 +146,7 @@ class CurrencyViewModel(app: Application) : AndroidViewModel(app) {
 
     // --- Курс центробанка: пункт после всех источников ---
     val cbBanks: List<CbRates.Bank> get() = fetcher.cbBanks
-    /** Поиск банка тем же движком, что поиск валют: страна на любом языке, код страны,
-     *  местные названия, опечатки, раскладка (словарь — tools/cb/sync.mjs) */
-    val cbSearch: com.example.currencyconverter.data.CurrencySearch? by lazy {
-        try { com.example.currencyconverter.data.CurrencySearch(
-            getApplication<Application>().assets.open("cb-search.json").bufferedReader().readText()) } catch (_: Exception) { null }
-    }
+    val cbSearch: com.example.currencyconverter.data.CurrencySearch? by lazy { CbPicker.search(getApplication()) }
 
     /** Выбранный банк; не выбран — страны устройства, иначе ЕЦБ */
     fun cbBank(): CbRates.Bank = fetcher.cbBank()

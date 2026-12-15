@@ -99,6 +99,8 @@
     <string name="widget_description">თქვენი ვალუტები მიმდინარე კურსით</string>
     <string name="widget_no_data">კურსების ჩასატვირთად გახსენით FIXXE</string>
     <string name="widget_config_title">ვიჯეტი</string>
+    <string name="widget_source_app">როგორც აპში</string>
+    <string name="widget_currencies">ვალუტები</string>
     <string name="widget_from_app">პირველი ვალუტები აპის სიიდან</string>
     <string name="widget_choose">ვალუტების არჩევა</string>
     <string name="widget_choose_hint">6-მდე. პირველი საბაზოა.</string>

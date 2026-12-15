@@ -99,6 +99,8 @@
     <string name="widget_description">ارزهای شما با نرخ فعلی</string>
     <string name="widget_no_data">برای دریافت نرخ‌ها FIXXE را باز کنید</string>
     <string name="widget_config_title">ویجت</string>
+    <string name="widget_source_app">مانند برنامه</string>
+    <string name="widget_currencies">ارزها</string>
     <string name="widget_from_app">اولین ارزهای فهرست برنامه</string>
     <string name="widget_choose">انتخاب ارزها</string>
     <string name="widget_choose_hint">تا ۶ مورد. اولی ارز پایه است.</string>

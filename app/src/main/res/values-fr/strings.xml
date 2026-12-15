@@ -99,6 +99,8 @@
     <string name="widget_description">Vos devises au cours actuel</string>
     <string name="widget_no_data">Ouvrez FIXXE pour charger les cours</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Comme dans l’app</string>
+    <string name="widget_currencies">Devises</string>
     <string name="widget_from_app">Premières devises de la liste de l’app</string>
     <string name="widget_choose">Choisir les devises</string>
     <string name="widget_choose_hint">Jusqu’à 6. La première est la base.</string>

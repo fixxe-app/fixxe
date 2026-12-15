@@ -99,6 +99,8 @@
     <string name="widget_description">Jūsų valiutos dabartiniu kursu</string>
     <string name="widget_no_data">Atidarykite FIXXE, kad įkeltumėte kursus</string>
     <string name="widget_config_title">Valdiklis</string>
+    <string name="widget_source_app">Kaip programėlėje</string>
+    <string name="widget_currencies">Valiutos</string>
     <string name="widget_from_app">Pirmosios valiutos iš programėlės sąrašo</string>
     <string name="widget_choose">Pasirinkti valiutas</string>
     <string name="widget_choose_hint">Iki 6. Pirmoji – bazinė.</string>

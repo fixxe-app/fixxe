@@ -99,6 +99,8 @@
     <string name="widget_description">Twoje waluty po bieżącym kursie</string>
     <string name="widget_no_data">Otwórz FIXXE, aby wczytać kursy</string>
     <string name="widget_config_title">Widżet</string>
+    <string name="widget_source_app">Jak w aplikacji</string>
+    <string name="widget_currencies">Waluty</string>
     <string name="widget_from_app">Pierwsze waluty z listy w aplikacji</string>
     <string name="widget_choose">Wybierz waluty</string>
     <string name="widget_choose_hint">Do 6. Pierwsza jest bazowa.</string>

@@ -68,7 +68,7 @@ description: 'FIXXE er en hurtig og ren valutaomregner med aktuelle middelkurser
   En af reservekilderne til kurser: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgets til hjemmeskærmen og låseskærmen (iOS 17 og nyere): dine valutaer til aktuel kurs med kilde og tidspunkt. Vælg valutaer og beløb direkte i widgetten; kurserne opdateres i baggrunden hver 4. time. Argentina: ud over den officielle kurs også den uofficielle “blå” dollar — midterkurs, når du køber pesos, og når du sælger pesos."
+whats_new: "Widget: hver widget kan have sin egen kurskilde — som i appen, markedskursen eller en centralbank. Hvis bankens side ikke svarer, advarer appen nu tydeligt om, at den officielle kurs kan være forældet."
 landing:
   credit_prefix: "En af reservekilderne til kurser:"
   page_title: FIXXE — valutaomregner

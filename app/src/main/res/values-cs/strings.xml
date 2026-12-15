@@ -99,6 +99,8 @@
     <string name="widget_description">Vaše měny v aktuálním kurzu</string>
     <string name="widget_no_data">Otevřete FIXXE a načtěte kurzy</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Jako v aplikaci</string>
+    <string name="widget_currencies">Měny</string>
     <string name="widget_from_app">První měny ze seznamu v aplikaci</string>
     <string name="widget_choose">Vybrat měny</string>
     <string name="widget_choose_hint">Až 6. První je základní.</string>

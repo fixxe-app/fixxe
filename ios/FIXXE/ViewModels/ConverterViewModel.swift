@@ -259,12 +259,6 @@ final class ConverterViewModel: ObservableObject {
         sourceMode = Self.cbMode
         Task { await refresh(force: true) }
     }
-    /// «TCMB (покупка)» — у Турции два варианта курса
-    static func cbShort(_ b: CbRates.Bank) -> String {
-        guard let v = b.variant else { return b.short }
-        return "\(b.short) (\(L10n.t("cb_variant_" + v)))"
-    }
-
     private static func cbGet(_ url: String, _ enc: String?) async throws -> String {
         CbRates.decode(try await RatesService.loader(url), enc)
     }
@@ -287,10 +281,17 @@ final class ConverterViewModel: ObservableObject {
         let c = d.data(forKey: key).flatMap { try? JSONDecoder().decode(CbCache.self, from: $0) }
         let age = c.map { t - $0.at } ?? .infinity
         if let c = c, age < 12 * 3600, CbRates.isCurrent(bank, c.list, now) || (c.list.current && age < 3600) { return c.list }
+        // обновить не вышло — запомненный лист, но «действует» считаем заново: отметка при нём с прошлой
+        // загрузки. Подтверждённый недавно действует и без расписания (праздник)
+        let kept = c.map { c -> CbRates.CbList in
+            var l = c.list
+            l.current = CbRates.isCurrent(bank, l, now) || (l.current && age < 3 * 3600)
+            return l
+        }
         let tr = d.dictionary(forKey: tryKey)
         let n = (tr?["n"] as? Int) ?? 0, at = (tr?["at"] as? Double) ?? 0
         if t - at < Self.cbWait(fails: n, hasCache: c != nil) {   // не чаще, чем можно
-            if let c = c { return c.list }
+            if let l = kept { return l }
             throw CbRates.Bad(what: "backoff")
         }
         // попытку отмечаем до запроса: выгрузили посреди него — пауза всё равно считается
@@ -304,7 +305,7 @@ final class ConverterViewModel: ObservableObject {
             return list
         } catch {
             d.set(["n": n + 1, "at": t], forKey: tryKey)
-            if let c = c { return c.list }
+            if let l = kept { return l }
             throw error
         }
     }
@@ -321,7 +322,7 @@ final class ConverterViewModel: ObservableObject {
            let m = try? await RatesService.fetchRates(preferred: 0, codes: currencies), let base = m.rates[bank.cur], base > 0 {
             for (c, v) in m.rates where r[c] == nil { r[c] = v / base; market.append(c) }
         }
-        return (r, "cb:" + bank.id, CbUi(id: bank.id, short: Self.cbShort(bank), name: bank.name, date: list.date,
+        return (r, "cb:" + bank.id, CbUi(id: bank.id, short: bank.label, name: bank.name, date: list.date,
                                          current: list.current, cur: bank.cur, inv: list.inv, raw: list.rates, market: market.sorted()))
     }
 

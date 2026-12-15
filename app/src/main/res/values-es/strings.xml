@@ -99,6 +99,8 @@
     <string name="widget_description">Tus divisas al tipo actual</string>
     <string name="widget_no_data">Abre FIXXE para cargar los tipos</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Como en la app</string>
+    <string name="widget_currencies">Divisas</string>
     <string name="widget_from_app">Primeras divisas de la lista de la app</string>
     <string name="widget_choose">Elegir divisas</string>
     <string name="widget_choose_hint">Hasta 6. La primera es la base.</string>

@@ -3,6 +3,8 @@ package com.example.currencyconverter.data
 import android.content.Context
 import android.content.SharedPreferences
 import com.example.currencyconverter.ui.CbUi
+import com.example.currencyconverter.widget.SourceRates
+import com.example.currencyconverter.widget.WidgetSource
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -55,8 +57,16 @@ class RatesFetcher(context: Context, private val repository: CurrencyRepository 
     suspend fun fetch(codes: List<String>, onlyNew: Boolean = false): Result<Pair<RatesSnapshot, CbUi?>> {
         // валюты виджетов тоже: источник «по запросу» (Wise) иначе их не отдаст, и строка пропадёт
         val all = (codes + com.example.currencyconverter.widget.WidgetPrefs.allCodes(app)).distinct()
-        return if (sourceMode() == CB_MODE) runCatching { cbRates(all) }
+        return if (sourceMode() == CB_MODE) runCatching { cbRates(all, cbBank()) }
         else repository.getRates(sourceMode(), all, onlyNew).map { it to null }
+    }
+
+    /** Курсы своего источника виджета (см. WidgetSource), а не выбранного в приложении */
+    suspend fun fetchSource(key: String, codes: List<String>): Result<Pair<RatesSnapshot, CbUi?>> {
+        val all = (codes + com.example.currencyconverter.widget.WidgetPrefs.allCodes(app)).distinct()
+        val id = WidgetSource.bankId(key) ?: return repository.getRates(0, all).map { it to null }
+        val bank = cbBanks.firstOrNull { it.id == id } ?: return Result.failure(IllegalArgumentException("нет банка $id"))
+        return runCatching { cbRates(all, bank) }
     }
 
     private fun cbList(bank: CbRates.Bank): CbRates.CbList = cbKeeper.list(bank) { now ->
@@ -65,8 +75,7 @@ class RatesFetcher(context: Context, private val repository: CurrencyRepository 
 
     /** Курсы ЦБ как у остальных источников (единиц валюты за единицу местной);
      *  валют не из листа — по рыночному курсу (цепочка «Авто»), с пометкой. */
-    private suspend fun cbRates(codes: List<String>): Pair<RatesSnapshot, CbUi> {
-        val bank = cbBank()
+    private suspend fun cbRates(codes: List<String>, bank: CbRates.Bank): Pair<RatesSnapshot, CbUi> {
         val list = withContext(Dispatchers.IO) { cbList(bank) }
         val rates = HashMap<String, Double>()
         rates[bank.cur] = 1.0
@@ -91,6 +100,21 @@ class RatesFetcher(context: Context, private val repository: CurrencyRepository 
             .putString("cached_cb", cb?.let { Gson().toJson(it) })
             .putLong("cached_at", at)
             .apply()
+    }
+
+    /** Кэш приложения — то, что записал save */
+    fun cached(): SourceRates? {
+        val rates = prefs.getString("cached_rates", null)?.split(",")?.mapNotNull {
+            val kv = it.split("="); val v = kv.getOrNull(1)?.toDoubleOrNull()
+            if (kv.size == 2 && v != null) kv[0] to v else null
+        }?.toMap()
+        val at = prefs.getLong("cached_at", 0L)
+        if (rates.isNullOrEmpty() || at <= 0L) return null
+        val source = prefs.getString("cached_source", "") ?: ""
+        val cb = if (!source.startsWith(WidgetSource.CB)) null else try {
+            Gson().fromJson(prefs.getString("cached_cb", null), CbUi::class.java)
+        } catch (_: Exception) { null }
+        return SourceRates(rates, source, at, cb)
     }
 
     companion object {

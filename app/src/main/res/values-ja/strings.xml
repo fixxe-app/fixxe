@@ -99,6 +99,8 @@
     <string name="widget_description">現在のレートで見るあなたの通貨</string>
     <string name="widget_no_data">FIXXE を開いてレートを読み込んでください</string>
     <string name="widget_config_title">ウィジェット</string>
+    <string name="widget_source_app">アプリと同じ</string>
+    <string name="widget_currencies">通貨</string>
     <string name="widget_from_app">アプリのリストの先頭の通貨</string>
     <string name="widget_choose">通貨を選択</string>
     <string name="widget_choose_hint">最大6つ。最初の通貨が基準です。</string>

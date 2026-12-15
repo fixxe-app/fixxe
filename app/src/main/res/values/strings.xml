@@ -119,6 +119,8 @@
     <string name="widget_description">Your currencies at the current rate</string>
     <string name="widget_no_data">Open FIXXE to load rates</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Same as in the app</string>
+    <string name="widget_currencies">Currencies</string>
     <string name="widget_from_app">First currencies from the app list</string>
     <string name="widget_choose">Choose currencies</string>
     <string name="widget_choose_hint">Up to 6. The first one is the base.</string>

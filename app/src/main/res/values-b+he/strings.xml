@@ -99,6 +99,8 @@
     <string name="widget_description">המטבעות שלך בשער הנוכחי</string>
     <string name="widget_no_data">פתחו את FIXXE כדי לטעון שערים</string>
     <string name="widget_config_title">ווידג׳ט</string>
+    <string name="widget_source_app">כמו באפליקציה</string>
+    <string name="widget_currencies">מטבעות</string>
     <string name="widget_from_app">המטבעות הראשונים מרשימת האפליקציה</string>
     <string name="widget_choose">בחירת מטבעות</string>
     <string name="widget_choose_hint">עד 6. הראשון הוא הבסיס.</string>

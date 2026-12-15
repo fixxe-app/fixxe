@@ -96,14 +96,17 @@ final class RatesSourcesTests: XCTestCase {
         XCTAssertEqual(RatesService.order(preferred: 99).map(\.name).count, 5, "неизвестный номер = «Авто»")
     }
 
+    /// Запросы этого теста: приложение-хозяин при старте ходит за курсами через тот же loader
+    @TaskLocal static var mine = false
+
     func testFallsBackWhenCoinbaseIsDownAndNeverAsksWise() async throws {
         let asked = Asked()
         RatesService.loader = { url in
-            asked.add(url)
+            if Self.mine { asked.add(url) }
             if url.contains("api.fxratesapi.com") { return Data(#"{"success":true,"rates":{"EUR":1,"USD":1.5}}"#.utf8) }
             throw RatesError.allFailed          // Coinbase недоступен
         }
-        let r = try await RatesService.fetchRates(preferred: 0, codes: ["EUR", "USD"])
+        let r = try await Self.$mine.withValue(true) { try await RatesService.fetchRates(preferred: 0, codes: ["EUR", "USD"]) }
         XCTAssertEqual(r.source, "FXRatesAPI")
         XCTAssertEqual(r.rates["USD"], 1.5)
         XCTAssertEqual(asked.urls.count, 2, "после успешного ответа дальше не спрашиваем: \(asked.urls)")
@@ -114,11 +117,11 @@ final class RatesSourcesTests: XCTestCase {
     func testWiseAsksOnlyShownCurrencies() async throws {
         let asked = Asked()
         RatesService.loader = { url in
-            asked.add(url)
+            if Self.mine { asked.add(url) }
             guard url.contains("wise.com") else { throw RatesError.allFailed }
             return Data(#"{"source":"EUR","target":"X","value":117.6,"time":1}"#.utf8)
         }
-        let r = try await RatesService.fetchRates(preferred: wise, codes: ["EUR", "RSD", "USD", "RSD"])
+        let r = try await Self.$mine.withValue(true) { try await RatesService.fetchRates(preferred: wise, codes: ["EUR", "RSD", "USD", "RSD"]) }
         XCTAssertEqual(r.source, "Wise")
         XCTAssertEqual(r.rates, ["EUR": 1, "RSD": 117.6, "USD": 117.6])
         XCTAssertEqual(Set(asked.urls), ["https://wise.com/rates/live?source=EUR&target=RSD",
@@ -199,6 +202,27 @@ final class RatesFloodTests: XCTestCase {
         XCTAssertEqual([0, 1, 2, 3, 4, 9].map { ConverterViewModel.cbWait(fails: $0, hasCache: false) }, [0, 120, 300, 900, 1800, 1800])
         XCTAssertEqual(ConverterViewModel.cbWait(fails: 0, hasCache: true), 60)
         d.removeObject(forKey: "cb_try_zz")
+    }
+
+    /// Сеть подвела: старый лист показываем, но отметку «действует» с прошлой загрузки не повторяем
+    func testCbFailedRefresh_oldSheetIsNotCurrent() async throws {
+        let bank = CbRates.Bank(o: ["id": "zz", "country": "ZZ", "cur": "EUR", "name": "Z", "short": "Z", "tz": "UTC", "src": [[String: Any]]()])
+        RatesService.loader = { _ in throw RatesError.allFailed }
+        let d = UserDefaults.standard
+        defer { d.removeObject(forKey: "cb_cache_zz"); d.removeObject(forKey: "cb_try_zz") }
+        func after(hours: Double) async throws -> Bool {
+            let at = Date().timeIntervalSince1970 - hours * 3600
+            d.set(Data(#"{"list":{"date":"2020-01-01","rates":{"USD":[1.1,1]},"inv":false,"src":"","current":true},"at":\#(at)}"#.utf8), forKey: "cb_cache_zz")
+            d.removeObject(forKey: "cb_try_zz")
+            let l = try await model().cbList(bank)
+            XCTAssertEqual(l.date, "2020-01-01")
+            let paused = try await model().cbList(bank)          // второй раз — уже во время паузы
+            XCTAssertEqual(paused.current, l.current)
+            return l.current
+        }
+        let holiday = try await after(hours: 2), old = try await after(hours: 96)
+        XCTAssertTrue(holiday, "подтверждён два часа назад — праздник, ещё действует")
+        XCTAssertFalse(old, "четыре дня без связи")
     }
 
     private final class Count { private let lock = NSLock(); private var n = 0

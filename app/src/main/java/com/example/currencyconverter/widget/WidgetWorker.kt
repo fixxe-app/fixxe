@@ -13,6 +13,9 @@ import androidx.work.workDataOf
 import com.example.currencyconverter.data.RatesFetcher
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 
 /**
  * Фоновое обновление курсов для виджета — раз в 4 часа (решение владельца), только
@@ -34,18 +37,29 @@ class WidgetWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     }
 
     companion object {
-        /** Запросить и сохранить курсы, если кэш старше [freshMs]. false — запрос не удался.
+        /** Запросить и сохранить курсы источников [keys], у которых кэш старше [freshMs]. false — что-то не удалось.
          *  Общая для фоновой задачи, системного таймера виджета и нажатия на строку статуса. */
-        suspend fun refresh(context: Context, freshMs: Long): Boolean {
+        suspend fun refresh(context: Context, freshMs: Long, keys: Collection<String?> = RatesWidget.sources(context)): Boolean {
             val f = RatesFetcher(context)
+            val now = System.currentTimeMillis()
+            val due = keys.filter { now - (RatesWidget.rates(context, it)?.at ?: 0L) !in 0 until freshMs }
+                .map { WidgetSource.toFetch(it, f.sourceMode(), RatesFetcher.CB_MODE, f.cbBank().id) }.toSet()
+            // разом, а не по очереди: у приёмника на всё меньше полуминуты
+            return coroutineScope { due.map { async { fetch(context, f, it) } }.awaitAll().all { it } }
+        }
+
+        private suspend fun fetch(context: Context, f: RatesFetcher, key: String?): Boolean {
             val at0 = f.prefs.getLong("cached_at", 0L)
             val mode0 = f.sourceMode()
-            if (System.currentTimeMillis() - at0 in 0 until freshMs) return true
             val app = f.prefs.getString("currencies", null)?.split(",") ?: emptyList()
             // своя метка: smoke-тест считает запросы приложения по «rates fetch»
-            Log.d(TAG, "widget rates fetch")
-            return f.fetch(app).fold(
-                onSuccess = { (snap, cb) -> saveIfUnchanged(f, at0, mode0) { f.save(snap.rates, snap.source, cb) }; true },
+            Log.d(TAG, "widget rates fetch " + (key ?: "app"))
+            return (if (key == null) f.fetch(app) else f.fetchSource(key, app)).fold(
+                onSuccess = { (snap, cb) ->
+                    if (key == null) saveIfUnchanged(f, at0, mode0) { f.save(snap.rates, snap.source, cb) }
+                    else WidgetRates.save(context, key, SourceRates(snap.rates, snap.source, System.currentTimeMillis(), cb))
+                    true
+                },
                 onFailure = { false })
         }
 
@@ -77,15 +91,15 @@ class WidgetWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         /** Перерисовка без сети в ближайший из моментов: кэшу исполнятся сутки («⚠ устарело»)
          *  или наступит полночь (вчерашнее время должно получить дату). */
         fun scheduleRedraw(context: Context) {
-            val at = context.getSharedPreferences(RatesFetcher.PREFS, Context.MODE_PRIVATE).getLong("cached_at", 0L)
-            if (at <= 0L) return
+            val ats = RatesWidget.sources(context).mapNotNull { RatesWidget.rates(context, it)?.at }
+            if (ats.isEmpty()) return
             val now = System.currentTimeMillis()
             val midnight = Calendar.getInstance().apply {
                 add(Calendar.DAY_OF_YEAR, 1); set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
                 set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
             }.timeInMillis
-            val stale = at + WidgetModelBuilder.STALE_MS
-            val next = if (stale > now) minOf(stale, midnight) else midnight
+            val stale = ats.map { it + WidgetModelBuilder.STALE_MS }.filter { it > now }.minOrNull()
+            val next = if (stale != null) minOf(stale, midnight) else midnight
             WorkManager.getInstance(context).enqueueUniqueWork(REDRAW_WORK, ExistingWorkPolicy.REPLACE,
                 OneTimeWorkRequestBuilder<WidgetWorker>().setInitialDelay(next - now + 60_000L, TimeUnit.MILLISECONDS)
                     .setInputData(workDataOf(KEY_REDRAW to true)).build())

@@ -99,6 +99,8 @@
     <string name="widget_description">Jūsu valūtas pēc pašreizējā kursa</string>
     <string name="widget_no_data">Atveriet FIXXE, lai ielādētu kursus</string>
     <string name="widget_config_title">Logrīks</string>
+    <string name="widget_source_app">Kā lietotnē</string>
+    <string name="widget_currencies">Valūtas</string>
     <string name="widget_from_app">Pirmās valūtas no lietotnes saraksta</string>
     <string name="widget_choose">Izvēlēties valūtas</string>
     <string name="widget_choose_hint">Līdz 6. Pirmā ir bāzes valūta.</string>

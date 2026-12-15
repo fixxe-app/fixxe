@@ -68,7 +68,7 @@ description: 'FIXXE on nopea ja selkeä valuuttamuunnin, jossa on ajantasaiset k
   Yksi varakurssilähteistä: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgetit koti- ja lukitusnäyttöön (iOS 17 ja uudempi): valuuttasi nykyisellä kurssilla, lähteen ja ajan kera. Valitse valuutat ja summa suoraan widgetissä; kurssit päivittyvät taustalla 4 tunnin välein. Argentiina: virallisen kurssin lisäksi epävirallinen ”sininen” dollari — keskikurssi, kun ostat pesoja ja kun myyt pesoja."
+whats_new: "Widget: jokaisella voi olla oma kurssilähde — kuten sovelluksessa, markkinakurssi tai keskuspankki. Jos pankin sivusto ei vastaa, sovellus varoittaa nyt selvästi, että virallinen kurssi voi olla vanhentunut."
 landing:
   credit_prefix: "Yksi varakurssilähteistä:"
   page_title: FIXXE — valuuttamuunnin

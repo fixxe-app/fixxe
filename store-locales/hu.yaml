@@ -68,7 +68,7 @@ description: 'A FIXXE gyors, letisztult valutaváltó élő középárfolyamokka
   Az egyik tartalék árfolyamforrás: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgetek a kezdőképernyőre és a zárolási képernyőre (iOS 17 és újabb): pénznemei az aktuális árfolyamon, forrással és időponttal. A pénznemeket és az összeget közvetlenül a widgetben választhatja ki; az árfolyamok 4 óránként frissülnek a háttérben. Argentína: a hivatalos árfolyam mellett a nem hivatalos „kék” dollár is — közép, amikor pesót vesz, és amikor pesót ad el."
+whats_new: "Widget: mindegyiknek saját árfolyamforrása lehet — mint az alkalmazásban, piaci árfolyam vagy jegybank. Ha a bank oldala nem válaszol, az alkalmazás most egyértelműen jelzi, hogy a hivatalos árfolyam elavult lehet."
 landing:
   credit_prefix: "Az egyik tartalék árfolyamforrás:"
   page_title: FIXXE — valutaváltó

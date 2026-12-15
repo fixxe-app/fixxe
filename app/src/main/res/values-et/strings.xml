@@ -99,6 +99,8 @@
     <string name="widget_description">Sinu valuutad praeguse kursiga</string>
     <string name="widget_no_data">Kursside laadimiseks ava FIXXE</string>
     <string name="widget_config_title">Vidin</string>
+    <string name="widget_source_app">Nagu rakenduses</string>
+    <string name="widget_currencies">Valuutad</string>
     <string name="widget_from_app">Esimesed valuutad rakenduse loendist</string>
     <string name="widget_choose">Vali valuutad</string>
     <string name="widget_choose_hint">Kuni 6. Esimene on baasvaluuta.</string>

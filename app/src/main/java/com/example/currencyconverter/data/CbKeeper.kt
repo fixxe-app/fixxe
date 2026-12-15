@@ -33,7 +33,7 @@ class CbKeeper(
             (CbRates.isCurrent(bank, c.list, Date(now)) || (c.list.current && age < 3600_000L))) return c.list
         // счётчик неудач — на диске по банку: перезапуск процесса и поворот экрана его не сбрасывают
         val tr = read(tryKey, Try::class.java) ?: Try(0, 0L)
-        if (!mayTry(tr.n, tr.at, c != null, now)) return c?.list ?: throw IllegalStateException("backoff")
+        if (!mayTry(tr.n, tr.at, c != null, now)) return c?.let { kept(bank, it, now) } ?: throw IllegalStateException("backoff")
         // попытку пишем до запроса: процесс, убитый посреди запроса, тоже её отсчитает
         put(tryKey, gson.toJson(Try(tr.n, now)))
         return try {
@@ -43,11 +43,17 @@ class CbKeeper(
             list
         } catch (e: Exception) {
             put(tryKey, gson.toJson(Try(tr.n + 1, now)))
-            c?.list ?: throw e
+            c?.let { kept(bank, it, now) } ?: throw e
         }
     }
 
+    /** Обновить не вышло — запомненный лист, но «действует» считаем заново: отметка при нём
+     *  с прошлой загрузки. Подтверждённый недавно действует и без расписания (праздник). */
+    private fun kept(bank: CbRates.Bank, c: Cache, now: Long): CbRates.CbList =
+        c.list.copy(current = CbRates.isCurrent(bank, c.list, Date(now)) || (c.list.current && now - c.at < CONFIRM_MS))
+
     companion object {
+        private const val CONFIRM_MS = 3 * 3600_000L
         const val KEEP_MS = 12 * 3600_000L
         /** С запомненным листом — не чаще раза в минуту даже без неудач */
         const val MIN_MS = 60_000L

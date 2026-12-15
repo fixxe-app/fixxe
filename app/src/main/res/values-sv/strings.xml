@@ -99,6 +99,8 @@
     <string name="widget_description">Dina valutor till aktuell kurs</string>
     <string name="widget_no_data">Öppna FIXXE för att hämta kurser</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_source_app">Som i appen</string>
+    <string name="widget_currencies">Valutor</string>
     <string name="widget_from_app">De första valutorna från appens lista</string>
     <string name="widget_choose">Välj valutor</string>
     <string name="widget_choose_hint">Upp till 6. Den första är basen.</string>

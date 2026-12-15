@@ -68,7 +68,7 @@ description: 'FIXXE je rýchly a prehľadný prevodník mien s aktuálnymi stred
   Jeden zo záložných zdrojov kurzov: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgety na plochu a zamknutú obrazovku (iOS 17 a novší): vaše meny v aktuálnom kurze, so zdrojom a časom. Meny a sumu vyberiete priamo vo widgete; kurzy sa na pozadí obnovujú každé 4 hodiny. Argentína: okrem oficiálneho kurzu aj neoficiálny „modrý“ dolár — stredný, keď kupujete pesá a keď predávate pesá."
+whats_new: "Widget: každý môže mať vlastný zdroj kurzu — ako v aplikácii, trhový alebo centrálnu banku. Ak web banky neodpovedá, aplikácia teraz jasne upozorní, že oficiálny kurz môže byť zastaraný."
 landing:
   credit_prefix: "Jeden zo záložných zdrojov kurzov:"
   page_title: FIXXE — prevodník mien

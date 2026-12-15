@@ -2,7 +2,7 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
-// MARK: настройка — валюты из списка приложения и сумма первой
+// MARK: настройка — источник курсов, валюты из списка приложения и сумма первой
 
 struct CurrencyEntity: AppEntity {
     let id: String
@@ -22,8 +22,48 @@ struct CurrencyQuery: EntityQuery {
     }
 }
 
+/// Источник курсов виджета: «Как в приложении», рыночный или центробанк (см. WidgetSource)
+struct SourceEntity: AppEntity {
+    let id: String
+    static let app = SourceEntity(id: "app")
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Source"
+    static var defaultQuery = SourceQuery()
+    var displayRepresentation: DisplayRepresentation {
+        if let b = WidgetFetcher.banks.first(where: { $0.id == WidgetSource.bankId(id) }) {
+            return DisplayRepresentation(title: "\(CurrencyData.flagOrNil(b.cur) ?? "") \(b.countryName) · \(b.label)", subtitle: "\(b.name)")
+        }
+        return DisplayRepresentation(title: "\(L10n.t(id == WidgetSource.auto ? "market_rate" : "widget_source_app"))")
+    }
+}
+
+struct SourceQuery: EntityStringQuery {
+    private static let fixed = [SourceEntity.app, SourceEntity(id: WidgetSource.auto)]
+    /// подписи — на языке приложения, как и сам виджет
+    private func useAppLanguage() { if let lang = WidgetSnapshot.load()?.lang { L10n.override = lang } }
+
+    func entities(for identifiers: [String]) async throws -> [SourceEntity] {
+        useAppLanguage()
+        return identifiers.map { SourceEntity(id: WidgetFetcher.source($0) ?? SourceEntity.app.id) }
+    }
+    func suggestedEntities() async throws -> [SourceEntity] {
+        useAppLanguage()
+        return Self.fixed + CbRates.Bank.byCountry(WidgetFetcher.banks).map { SourceEntity(id: WidgetSource.cb + $0.id) }
+    }
+    /// Поиск тем же движком, что в приложении: страна на любом языке, город, опечатки
+    func entities(matching string: String) async throws -> [SourceEntity] {
+        useAppLanguage()
+        guard let u = Bundle.main.url(forResource: "cb-search", withExtension: "json"), let d = try? Data(contentsOf: u),
+              let idx = CurrencySearch(data: d) else { return [] }
+        let byKey = Dictionary(uniqueKeysWithValues: WidgetFetcher.banks.map { ($0.searchKey, $0.id) })
+        return idx.search(string, codes: Array(byKey.keys)).compactMap { h in byKey[h.code].map { SourceEntity(id: WidgetSource.cb + $0) } }
+    }
+    func defaultResult() async -> SourceEntity? { useAppLanguage(); return .app }
+}
+
 struct RatesIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "FIXXE"
+    /// пусто (виджеты до 1.79) — как в приложении
+    @Parameter(title: "Source") var source: SourceEntity?
     /// пусто — первые валюты из списка приложения
     @Parameter(title: "Currencies") var currencies: [CurrencyEntity]?
     @Parameter(title: "Amount", default: 1) var amount: Double
@@ -43,22 +83,23 @@ struct Provider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> RatesEntry { RatesEntry(date: Date(), content: Self.sample) }
 
     func snapshot(for config: RatesIntent, in context: Context) async -> RatesEntry {
-        let s = WidgetSnapshot.load()
+        let s = WidgetFetcher.current(WidgetFetcher.source(config.source?.id))
         return RatesEntry(date: Date(), content: s == nil && context.isPreview ? Self.sample : Self.content(s, config, Date()))
     }
 
     func timeline(for config: RatesIntent, in context: Context) async -> Timeline<RatesEntry> {
-        var s = WidgetSnapshot.load()
+        let key = WidgetFetcher.source(config.source?.id)
+        var s = WidgetFetcher.current(key)
         var failed = false
-        if let old = s, Date().timeIntervalSince1970 - old.at >= Self.period {
+        if let app = WidgetSnapshot.load(), Date().timeIntervalSince1970 - (s?.at ?? 0) >= Self.period {
             // свои валюты виджета тоже нужны источникам «по запросу» (Wise) и рынку в режиме ЦБ
-            let codes = (config.currencies?.map(\.id) ?? []) + old.currencies
-            if let n = await WidgetFetcher.refresh(old, codes: codes) { s = n } else { failed = true }
+            let codes = (config.currencies?.map(\.id) ?? []) + app.currencies
+            if await WidgetFetcher.refresh(app, source: key, codes: codes) { s = WidgetFetcher.current(key) } else { failed = true }
         }
         let now = Date()
         var entries = [RatesEntry(date: now, content: Self.content(s, config, now))]
         // в момент, когда кэшу исполнятся сутки, — запись с «⚠ устарело», без сети и бюджета обновлений
-        if let s = s, s.cb == nil {
+        if let s = s, s.cb == nil, !s.rates.isEmpty {
             let staleAt = Date(timeIntervalSince1970: s.at + WidgetContentBuilder.staleAge + 60)
             if staleAt > now { entries.append(RatesEntry(date: staleAt, content: Self.content(s, config, staleAt))) }
         }

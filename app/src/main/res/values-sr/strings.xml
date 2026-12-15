@@ -99,6 +99,8 @@
     <string name="widget_description">Ваше валуте по тренутном курсу</string>
     <string name="widget_no_data">Отворите FIXXE да бисте учитали курсеве</string>
     <string name="widget_config_title">Виџет</string>
+    <string name="widget_source_app">Као у апликацији</string>
+    <string name="widget_currencies">Валуте</string>
     <string name="widget_from_app">Прве валуте са листе у апликацији</string>
     <string name="widget_choose">Изаберите валуте</string>
     <string name="widget_choose_hint">До 6. Прва је основна.</string>

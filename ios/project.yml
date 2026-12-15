@@ -7,8 +7,8 @@ options:
 # release.sh и ship-ios.sh ищут ровно одну строку MARKETING_VERSION
 settings:
   base:
-    MARKETING_VERSION: "1.78"
-    CURRENT_PROJECT_VERSION: "78"
+    MARKETING_VERSION: "1.79"
+    CURRENT_PROJECT_VERSION: "79"
 targets:
   FIXXE:
     type: application
@@ -62,9 +62,11 @@ targets:
       - FIXXE/Support/SmartFormat.swift
       - FIXXE/Services/RatesService.swift
       - FIXXE/Models/CbRates.swift
+      - FIXXE/Models/CurrencySearch.swift
       - FIXXE/Models/CurrencyData.swift
       - FIXXE/Resources/i18n.json
       - FIXXE/Resources/cb-banks.json
+      - FIXXE/Resources/cb-search.json
       - FIXXE/Resources/currency-data.json
     settings:
       base:

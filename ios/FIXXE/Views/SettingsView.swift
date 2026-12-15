@@ -14,7 +14,7 @@ struct SettingsView: View {
     private var memoryOptions: [String] { AmountMemory.labelKeys.map { L10n.t($0) } }
     private var sourceLabel: String {
         if vm.sourceMode == ConverterViewModel.cbMode {
-            return L10n.t("source_cb") + (vm.cbBank.map { " · " + ConverterViewModel.cbShort($0) } ?? "")
+            return L10n.t("source_cb") + (vm.cbBank.map { " · " + $0.label } ?? "")
         }
         return vm.sourceMode == 0 ? L10n.t("source_auto")
             : RatesService.sources.indices.contains(vm.sourceMode - 1) ? RatesService.sources[vm.sourceMode - 1].title : L10n.t("source_auto")
@@ -225,30 +225,16 @@ struct CbPickerPage: View {
     @ObservedObject var vm: ConverterViewModel
     var done: () -> Void
     @State private var query = ""
-    private var loc: Locale { Locale(identifier: L10n.resolved()) }
-    /// своё название, если задано в каталоге (Македония — без «Северной»), иначе из справочника стран
-    private func country(_ b: CbRates.Bank) -> String {
-        (b.o["names"] as? [String: String])?[L10n.resolved()] ?? loc.localizedString(forRegionCode: b.country) ?? b.name
-    }
-    private static func key(_ id: String) -> String { id.replacingOccurrences(of: "-", with: "").uppercased() }
     /// без запроса — по алфавиту стран; с запросом — по совпадению, с подсказкой «почему нашлось»
     private var found: [(bank: CbRates.Bank, hint: String?)] {
-        // у одной страны основной курс первым, остальные — в порядке каталога (sorted нестабилен)
-        let order = Dictionary(uniqueKeysWithValues: ConverterViewModel.cbBanks.enumerated().map { ($1.id, $0) })
-        let second = { (b: CbRates.Bank) in b.variant == "buying" || (b.variant ?? "").hasPrefix("informal") }
-        let all = ConverterViewModel.cbBanks.sorted {
-            let a = country($0), b = country($1)
-            if a != b { return a.compare(b, locale: loc) == .orderedAscending }
-            if second($0) != second($1) { return !second($0) }
-            return order[$0.id, default: 0] < order[$1.id, default: 0]
-        }
+        let all = CbRates.Bank.byCountry(ConverterViewModel.cbBanks)
         let q = query.trimmingCharacters(in: .whitespaces)
         if q.isEmpty { return all.map { ($0, nil) } }
         guard let idx = ConverterViewModel.cbSearch else {
-            return all.filter { b in [country(b), b.short, b.name, b.cur].contains { $0.lowercased().contains(q.lowercased()) } }.map { ($0, nil) }
+            return all.filter { b in [b.countryName, b.short, b.name, b.cur].contains { $0.lowercased().contains(q.lowercased()) } }.map { ($0, nil) }
         }
-        let byKey = Dictionary(uniqueKeysWithValues: all.map { (Self.key($0.id), $0) })
-        return idx.search(q, codes: all.map { Self.key($0.id) }).compactMap { h in byKey[h.code].map { ($0, h.hint) } }
+        let byKey = Dictionary(uniqueKeysWithValues: all.map { ($0.searchKey, $0) })
+        return idx.search(q, codes: all.map(\.searchKey)).compactMap { h in byKey[h.code].map { ($0, h.hint) } }
     }
     // Вид — как у «Добавить валюту»: поиск в шапке, строки «флаг · код валюты · страна»,
     // под страной — банк и почему нашёлся; выбранный — с зелёной галочкой
@@ -258,7 +244,7 @@ struct CbPickerPage: View {
             List(found, id: \.bank.id) { item in
                 let b = item.bank
                 // подсказка не нужна, если страна в строке и есть то, что нашлось
-                let why = item.hint.flatMap { CurrencySearch.skel($0) == CurrencySearch.skel(country(b)) ? nil : "\($0) → \(b.short)" }
+                let why = item.hint.flatMap { CurrencySearch.skel($0) == CurrencySearch.skel(b.countryName) ? nil : "\($0) → \(b.short)" }
                 Button {
                     vm.selectCbBank(b.id)
                     done()
@@ -267,8 +253,8 @@ struct CbPickerPage: View {
                         FlagView(code: b.cur, size: 21)
                         Text(b.cur).font(.subheadline.bold()).frame(width: 54, alignment: .leading)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(country(b)).font(.footnote).foregroundColor(.primary).lineLimit(1)
-                            Text(ConverterViewModel.cbShort(b)).font(.caption2).foregroundColor(.secondary).lineLimit(1)
+                            Text(b.countryName).font(.footnote).foregroundColor(.primary).lineLimit(1)
+                            Text(b.label).font(.caption2).foregroundColor(.secondary).lineLimit(1)
                             if let why = why { Text(why).font(.caption2).foregroundColor(.brandBlue).lineLimit(1) }
                         }
                         Spacer()

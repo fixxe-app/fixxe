@@ -68,7 +68,7 @@ description: 'FIXXE ist ein schneller, aufgeräumter Währungsrechner mit aktuel
   Eine der Reserve-Kursquellen: Rates By Exchange Rate API.
 
   '
-whats_new: "Widgets für Home-Bildschirm und Sperrbildschirm (ab iOS 17): Ihre Währungen zum aktuellen Kurs, mit Quelle und Uhrzeit. Währungen und Betrag wählen Sie direkt im Widget; die Kurse werden alle 4 Stunden im Hintergrund aktualisiert. Argentinien: neben dem offiziellen Kurs auch der inoffizielle „blaue“ Dollar — Mittelkurs, wenn Sie Pesos kaufen und wenn Sie Pesos verkaufen."
+whats_new: "Widget: Jedes kann eine eigene Kursquelle haben — wie in der App, Marktkurs oder eine Zentralbank. Antwortet die Website der Bank nicht, warnt die App jetzt deutlich, dass der offizielle Kurs veraltet sein kann."
 landing:
   credit_prefix: "Eine der Reserve-Kursquellen:"
   page_title: FIXXE — Währungsrechner
