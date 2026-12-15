@@ -99,6 +99,7 @@
     <string name="widget_description">Valuuttasi nykyisellä kurssilla</string>
     <string name="widget_no_data">Avaa FIXXE ladataksesi kurssit</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_howto">Pidä sormea kotinäytön tyhjällä kohdalla, napauta yläkulman painiketta ja lisää FIXXE-widget.\n\nValitse valuutat, summa ja kurssilähde pitämällä sormea itse widgetin päällä.</string>
     <string name="widget_source_app">Kuten sovelluksessa</string>
     <string name="widget_currencies">Valuutat</string>
     <string name="widget_from_app">Ensimmäiset valuutat sovelluksen listasta</string>

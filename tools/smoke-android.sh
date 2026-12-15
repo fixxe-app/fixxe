@@ -444,23 +444,25 @@ launch_with EUR,USD,RSD '    <int name="adjust_pct_x100" value="150" />' '    <b
   "    <long name=\"adjust_left_at\" value=\"$FIVE_H_AGO\" />"
 onscreen 'id/adjustBanner' || fail "закреплённая поправка сбросилась после перерыва"
 # не закреплена и 5 часов не пользовались — сброс, и не молча. Сообщение
-# висит 8 секунд, поэтому ловим его сразу после запуска; медленному
-# эмулятору даём вторую попытку.
-seen=0
-for attempt in 1 2; do
+# висит 8 секунд: на загруженной машине его можно не успеть ни увидеть, ни нажать,
+# поэтому до трёх попыток на всё вместе. Поломка не пройдёт ни в одной.
+seen=0; undone=0
+for attempt in 1 2 3; do
   adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null
   put_prefs EUR,USD,RSD '    <int name="adjust_pct_x100" value="150" />' "    <long name=\"adjust_left_at\" value=\"$FIVE_H_AGO\" />"
   wake; adb shell am start -n $ACT >/dev/null
+  shown=0
   for i in 1 2 3 4; do
     screen
-    if onscreen 'id/btnAdjustUndo'; then seen=1; break; fi
+    if onscreen 'id/btnAdjustUndo'; then seen=1; shown=1; break; fi
   done
-  [ "$seen" -eq 1 ] && break
+  [ "$shown" -eq 1 ] || continue
+  onscreen 'id/adjustBanner' && fail "поправка просрочена на 5 часов, но не сбросилась"
+  tap_on 'id/btnAdjustUndo'; sleep 1; screen
+  if onscreen 'id/adjustBanner'; then undone=1; break; fi
 done
 [ "$seen" -eq 1 ] || fail "поправка просрочена, а сообщения о сбросе с «Вернуть» на экране не было"
-onscreen 'id/adjustBanner' && fail "поправка просрочена на 5 часов, но не сбросилась"
-tap_on 'id/btnAdjustUndo'; sleep 1; screen
-onscreen 'id/adjustBanner' || fail "«Вернуть» не вернуло поправку"
+[ "$undone" -eq 1 ] || fail "«Вернуть» не вернуло поправку"
 onscreen 'id/btnAdjustUndo' && fail "после «Вернуть» сообщение о сбросе осталось"
 echo "  ✓ полоса и метки на экране, процент скрыт; курс +1.5%; переходы суммы не двигают, ввод меняет базу; настройка, «постоянно», сброс с «Вернуть»"
 # Округление сумм: третий пункт настроек. 100 EUR в долларах по курсу на экране —

@@ -99,6 +99,7 @@
     <string name="widget_description">Vaše valute po trenutnem tečaju</string>
     <string name="widget_no_data">Odprite FIXXE, da naložite tečaje</string>
     <string name="widget_config_title">Pripomoček</string>
+    <string name="widget_howto">Pridržite prst na praznem mestu začetnega zaslona, tapnite gumb v zgornjem kotu in dodajte pripomoček FIXXE.\n\nZa izbiro valut, zneska in vira tečajev pridržite prst na samem pripomočku.</string>
     <string name="widget_source_app">Kot v aplikaciji</string>
     <string name="widget_currencies">Valute</string>
     <string name="widget_from_app">Prve valute s seznama v aplikaciji</string>

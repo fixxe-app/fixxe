@@ -119,6 +119,7 @@
     <string name="widget_description">Your currencies at the current rate</string>
     <string name="widget_no_data">Open FIXXE to load rates</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_howto">Touch and hold an empty area of the Home Screen, tap the button in the top corner and add the FIXXE widget.\n\nTo choose its currencies, amount and rate source, touch and hold the widget itself.</string>
     <string name="widget_source_app">Same as in the app</string>
     <string name="widget_currencies">Currencies</string>
     <string name="widget_from_app">First currencies from the app list</string>

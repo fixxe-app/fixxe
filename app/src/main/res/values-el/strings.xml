@@ -99,6 +99,7 @@
     <string name="widget_description">Τα νομίσματά σας στην τρέχουσα ισοτιμία</string>
     <string name="widget_no_data">Ανοίξτε το FIXXE για να φορτωθούν οι ισοτιμίες</string>
     <string name="widget_config_title">Γραφικό στοιχείο</string>
+    <string name="widget_howto">Κρατήστε πατημένο ένα κενό σημείο της αρχικής οθόνης, πατήστε το κουμπί στην πάνω γωνία και προσθέστε το γραφικό στοιχείο FIXXE.\n\nΓια νομίσματα, ποσό και πηγή ισοτιμίας, κρατήστε πατημένο το ίδιο το γραφικό στοιχείο.</string>
     <string name="widget_source_app">Όπως στην εφαρμογή</string>
     <string name="widget_currencies">Νομίσματα</string>
     <string name="widget_from_app">Τα πρώτα νομίσματα από τη λίστα της εφαρμογής</string>

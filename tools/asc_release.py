@@ -272,8 +272,9 @@ def cmd_finish(ver):
         if "err" in r:
             sys.exit(f"✗ не создать заявку на ревью: {r['body'][:300]}")
         sid = r["data"]["id"]
-    items = req("GET", f"/v1/reviewSubmissions/{sid}/items")["data"]
-    if not items:
+    # в заявке может уже лежать событие App Store (tools/app-event.py --attach) — версия едет вместе с ним
+    items = req("GET", f"/v1/reviewSubmissions/{sid}/items?include=appStoreVersion")["data"]
+    if not any(((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data") for i in items):
         for i in range(30):          # до 15 минут: Apple обрабатывает материалы
             r = req("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
                     "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},

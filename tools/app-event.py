@@ -3,9 +3,11 @@
 
     tools/app-event.py store-assets/promo/event-widgets          # создать или обновить
     tools/app-event.py store-assets/promo/event-widgets --check  # только сверить
+    tools/app-event.py store-assets/promo/event-widgets --attach # положить в заявку к версии
 
 Повторный запуск правит тот же черновик (ищет по reference_name) и догружает
-недостающие картинки. На ревью НЕ отправляет. Запускать интерпретатором appstore-ops
+недостающие картинки. На ревью сам НЕ отправляет: --attach кладёт событие в открытую заявку,
+а отправит её ship-ios.sh вместе с версией. Запускать интерпретатором appstore-ops
 с TESTFLIGHT_OPS_PROFILE — как tools/asc_release.py.
 """
 import pathlib, sys, time, urllib.request
@@ -137,10 +139,27 @@ def check(cfg, want):
     print(f"✓ локалей {len(want)}, тексты совпадают, картинки обработаны")
 
 
+def attach(cfg):
+    ev = find_event(cfg)
+    if ev["attributes"]["eventState"] == "READY_FOR_REVIEW":
+        print("✓ событие уже в заявке"); return
+    subs = call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]=IOS&limit=20")["data"]
+    ready = [s for s in subs if s["attributes"]["state"] == "READY_FOR_REVIEW"]
+    sid = ready[0]["id"] if ready else call("POST", "/v1/reviewSubmissions", {"data": {
+        "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+        "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})["data"]["id"]
+    call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
+        "appEvent": {"data": {"type": "appEvents", "id": ev["id"]}}}}})
+    print(f"✓ событие в заявке {sid} (ещё не отправлена)")
+
+
 if __name__ == "__main__":
     d = pathlib.Path(sys.argv[1])
     cfg = yaml.safe_load((d / "event.yaml").read_text())
     want = texts(cfg)
-    if "--check" not in sys.argv:
+    if "--check" not in sys.argv and "--attach" not in sys.argv:
         sync(d, cfg, want)
     check(cfg, want)
+    if "--attach" in sys.argv:
+        attach(cfg)

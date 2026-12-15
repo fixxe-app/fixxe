@@ -99,6 +99,7 @@
     <string name="widget_description">現在のレートで見るあなたの通貨</string>
     <string name="widget_no_data">FIXXE を開いてレートを読み込んでください</string>
     <string name="widget_config_title">ウィジェット</string>
+    <string name="widget_howto">ホーム画面の何もないところを長押しし、上の隅にあるボタンをタップして、FIXXEのウィジェットを追加します。\n\n通貨、金額、レートのソースを選ぶには、ウィジェット自体を長押しします。</string>
     <string name="widget_source_app">アプリと同じ</string>
     <string name="widget_currencies">通貨</string>
     <string name="widget_from_app">アプリのリストの先頭の通貨</string>

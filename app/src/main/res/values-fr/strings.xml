@@ -99,6 +99,7 @@
     <string name="widget_description">Vos devises au cours actuel</string>
     <string name="widget_no_data">Ouvrez FIXXE pour charger les cours</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_howto">Touchez de façon prolongée une zone vide de l’écran d’accueil, touchez le bouton dans le coin supérieur et ajoutez le widget FIXXE.\n\nPour choisir les devises, le montant et la source, touchez le widget lui-même de façon prolongée.</string>
     <string name="widget_source_app">Comme dans l’app</string>
     <string name="widget_currencies">Devises</string>
     <string name="widget_from_app">Premières devises de la liste de l’app</string>

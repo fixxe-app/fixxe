@@ -5,6 +5,8 @@ badge: MAJOR_UPDATE
 priority: HIGH
 purpose: APPROPRIATE_FOR_ALL_USERS
 purchase: NO_COST_ASSOCIATED
+# обязательна при отправке на ревью; приложение понимает её с 1.80 (AppLink)
+deep_link: "fixxe://widget"
 primary_locale: en-US
 publish_start: "2026-12-29T08:00:00Z"
 start: "2026-12-29T08:00:00Z"

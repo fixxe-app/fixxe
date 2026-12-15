@@ -99,6 +99,7 @@
     <string name="widget_description">המטבעות שלך בשער הנוכחי</string>
     <string name="widget_no_data">פתחו את FIXXE כדי לטעון שערים</string>
     <string name="widget_config_title">ווידג׳ט</string>
+    <string name="widget_howto">לחצו לחיצה ארוכה על אזור ריק במסך הבית, הקישו על הכפתור בפינה העליונה והוסיפו את הווידג׳ט של FIXXE.\n\nלבחירת מטבעות, סכום ומקור השער, לחצו לחיצה ארוכה על הווידג׳ט עצמו.</string>
     <string name="widget_source_app">כמו באפליקציה</string>
     <string name="widget_currencies">מטבעות</string>
     <string name="widget_from_app">המטבעות הראשונים מרשימת האפליקציה</string>

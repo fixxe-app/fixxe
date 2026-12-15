@@ -7,8 +7,8 @@ options:
 # release.sh и ship-ios.sh ищут ровно одну строку MARKETING_VERSION
 settings:
   base:
-    MARKETING_VERSION: "1.79"
-    CURRENT_PROJECT_VERSION: "79"
+    MARKETING_VERSION: "1.80"
+    CURRENT_PROJECT_VERSION: "80"
 targets:
   FIXXE:
     type: application
@@ -49,6 +49,10 @@ targets:
         # узнает, что приложение говорит на его языке, пока не установит.
         CFBundleLocalizations: [ar, bg, bs, cs, da, de, el, en, es, et, fa, fi, fr, he, hi, hr, hu, id, it, ja, ka, ko, lt, lv, mk, nb, nl, pl, pt, ro, ru, sk, sl, sq, sr, sv, th, tr, vi, zh]
         CFBundleDevelopmentRegion: en
+        # fixxe://widget — ссылка события в App Store (кнопка «Открыть»), см. AppLink
+        CFBundleURLTypes:
+          - CFBundleURLName: com.karpinity.fixxe
+            CFBundleURLSchemes: [fixxe]
   # Виджет «Мои валюты» (iOS 17+: настройка через AppIntent). Приложение остаётся
   # с iOS 15 — на iOS 15–16 виджета просто нет. Код курсов и формата — общий.
   FIXXEWidget:

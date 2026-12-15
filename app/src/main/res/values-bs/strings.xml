@@ -99,6 +99,7 @@
     <string name="widget_description">Vaše valute po trenutnom kursu</string>
     <string name="widget_no_data">Otvorite FIXXE da učitate kurseve</string>
     <string name="widget_config_title">Vidžet</string>
+    <string name="widget_howto">Držite prst na praznom mjestu početnog ekrana, dodirnite dugme u gornjem uglu i dodajte vidžet FIXXE.\n\nDa izaberete valute, iznos i izvor kursa, držite prst na samom vidžetu.</string>
     <string name="widget_source_app">Kao u aplikaciji</string>
     <string name="widget_currencies">Valute</string>
     <string name="widget_from_app">Prve valute s liste u aplikaciji</string>

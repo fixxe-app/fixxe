@@ -99,6 +99,7 @@
     <string name="widget_description">عملاتك بالسعر الحالي</string>
     <string name="widget_no_data">افتح FIXXE لتحميل الأسعار</string>
     <string name="widget_config_title">الأداة</string>
+    <string name="widget_howto">المس مطولًا مساحة فارغة في الشاشة الرئيسية، ثم اضغط الزر في الزاوية العلوية وأضف أداة FIXXE.\n\nلاختيار العملات والمبلغ ومصدر السعر، المس الأداة نفسها مطولًا.</string>
     <string name="widget_source_app">كما في التطبيق</string>
     <string name="widget_currencies">العملات</string>
     <string name="widget_from_app">أولى العملات من قائمة التطبيق</string>

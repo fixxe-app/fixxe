@@ -99,6 +99,7 @@
     <string name="widget_description">Monedele tale la cursul actual</string>
     <string name="widget_no_data">Deschide FIXXE pentru a încărca cursurile</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_howto">Ține apăsat pe o zonă goală a ecranului principal, atinge butonul din colțul de sus și adaugă widgetul FIXXE.\n\nPentru a alege monedele, suma și sursa cursului, ține apăsat chiar pe widget.</string>
     <string name="widget_source_app">Ca în aplicație</string>
     <string name="widget_currencies">Monede</string>
     <string name="widget_from_app">Primele monede din lista aplicației</string>

@@ -99,6 +99,7 @@
     <string name="widget_description">Dina valutor till aktuell kurs</string>
     <string name="widget_no_data">Öppna FIXXE för att hämta kurser</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_howto">Håll fingret på en tom yta på hemskärmen, tryck på knappen i det övre hörnet och lägg till FIXXE-widgeten.\n\nHåll fingret på själva widgeten för att välja valutor, belopp och kurskälla.</string>
     <string name="widget_source_app">Som i appen</string>
     <string name="widget_currencies">Valutor</string>
     <string name="widget_from_app">De första valutorna från appens lista</string>

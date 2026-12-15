@@ -99,6 +99,7 @@
     <string name="widget_description">Ihre Währungen zum aktuellen Kurs</string>
     <string name="widget_no_data">FIXXE öffnen, um Kurse zu laden</string>
     <string name="widget_config_title">Widget</string>
+    <string name="widget_howto">Halten Sie eine freie Stelle des Home-Bildschirms gedrückt, tippen Sie auf die Taste in der oberen Ecke und fügen Sie das FIXXE-Widget hinzu.\n\nWährungen, Betrag und Kursquelle wählen Sie, indem Sie das Widget selbst gedrückt halten.</string>
     <string name="widget_source_app">Wie in der App</string>
     <string name="widget_currencies">Währungen</string>
     <string name="widget_from_app">Erste Währungen aus der App-Liste</string>
