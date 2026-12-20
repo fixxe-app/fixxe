@@ -561,10 +561,11 @@ fi
 if from 11; then
 echo "→ 11/13 «Добавить валюту» с клавиатурой: прокруткой видны все найденные"
 # Экран как у невысокого телефона: при открытой клавиатуре на список остаётся
-# ~1 строка. Раньше у списка была постоянная высота, низ уходил под клавиатуру,
+# ~1 строка (1700: у клавиатуры эмулятора появилась строка подсказок, и при 1600
+# список сжимался меньше строки — прокручивать было нечего). Раньше у списка была постоянная высота, низ уходил под клавиатуру,
 # и прокрутка не доставала до последних строк. По «rub» последняя — AWG
 # (подстрока в «Aruba»): RUB, затем белорусские рубли, затем она.
-adb shell wm size 1080x1600
+adb shell wm size 1080x1700
 launch_with EUR,USD
 for try in 1 2 3; do
   screen; if onscreen 'id/etSearch'; then tap_on 'id/etSearch'; else tap_on 'id/btnAddCurrency'; fi
@@ -577,7 +578,8 @@ read -r LX LT LR LB <<<"$(bounds 'id/listView')"
 [ -n "${LB:-}" ] || fail "нет списка валют в окне"
 seen=""
 for i in $(seq 1 25); do
-  screen; seen="$seen $(grep 'id/tvCode' "$WORK/ui.txt" | grep -o ' text="[A-Z0-9]*"' | cut -d'"' -f2 | tr '\n' ' ')"
+  # пустой экран (кадр без строк) — не ошибка: иначе set -e молча обрывал весь прогон
+  screen; seen="$seen $(grep 'id/tvCode' "$WORK/ui.txt" | grep -o ' text="[A-Z0-9]*"' | cut -d'"' -f2 | tr '\n' ' ' || true)"
   echo "$seen" | grep -qw AWG && break
   adb shell input swipe $(( (LX+LR)/2 )) $(( LB - 8 )) $(( (LX+LR)/2 )) $(( LT + 8 )) 400
 done
@@ -588,7 +590,7 @@ read -r _ CT _ _ <<<"$(bounds 'android:id/button2')"
 [ "$RB" -le "$CT" ] || fail "строка AWG под кнопкой «Отмена»: низ $RB, кнопка с $CT"
 adb shell input keyevent KEYCODE_BACK; adb shell input keyevent KEYCODE_BACK
 adb shell wm size reset
-echo "  ✓ экран 1080×1600, клавиатура открыта: по «rub» прокруткой видна последняя строка AWG, над кнопкой «Отмена»"
+echo "  ✓ экран 1080×1700, клавиатура открыта: по «rub» прокруткой видна последняя строка AWG, над кнопкой «Отмена»"
 fi
 
 if from 12; then
@@ -636,7 +638,8 @@ for i in $(seq 1 30); do sleep 1; screen; txt 'id/tvStatus' | grep -q 'NBS' && o
 st=$(txt 'id/tvStatus')
 echo "$st" | grep -qE 'NBS.*[0-9]' || fail "строка статуса не называет курс NBS с датой: «$st»"
 USDLINE=$(grep -o 'text="1 USD = [^"]*"' "$WORK/ui.txt" | head -1 || true)
-echo "$USDLINE" | grep -qE '^text="1 USD = [0-9]+\.[0-9]{4} RSD"$' || fail "строка USD не в виде курса НБС (к динару, 4 знака): $USDLINE"
+# как публикует банк: до 4 знаков без нулей в конце (109.7010 → 109.701); рыночный — ровно 2 (109.70)
+echo "$USDLINE" | grep -qE '^text="1 USD = [0-9]+(\.[0-9]{0,3}[1-9])? RSD"$' || fail "строка USD не в виде курса НБС (к динару, до 4 знаков): $USDLINE"
 onscreen '1 GEL = [0-9.]* RSD · [^"]*NBS' || fail "GEL нет в листе НБС — строка должна быть рыночной с пометкой: $(grep -o 'text="1 GEL[^"]*"' "$WORK/ui.txt" || true)"
 echo "  ✓ «${st%%[[:space:]]}», ${USDLINE#text=}, GEL по рынку с пометкой"
 fi

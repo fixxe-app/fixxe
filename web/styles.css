@@ -132,12 +132,12 @@ svg.info{width:1.15em; height:1.15em; vertical-align:-.22em}
   cursor:grab; touch-action:none; flex:none; display:flex; align-items:center; justify-content:center;
 }
 .handle svg{width:18px; height:18px}
-.row2{display:flex; padding:0 12px 10px 90px}
+.row2{display:flex; padding:0 12px 10px 16px}   /* по крестику: 6 − 4 + (44 − 15) / 2, как на iOS */
 @media (max-width:360px){
   .row1{padding-left:2px; padding-right:4px}
   .flag{width:30px; margin-left:0}
   .code{margin-left:6px}
-  .row2{padding-left:74px}   /* название — под кодом: 2 + 36 + 30 + 6 */
+  .row2{padding-left:12px}   /* по крестику: 2 − 4 + (44 − 15) / 2 */
 }
 .name{flex:1; font-size:11px; color:var(--gray2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .rate{font-size:10px; color:var(--gray2); text-align:right; white-space:nowrap; padding-left:8px}

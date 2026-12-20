@@ -7,8 +7,8 @@ options:
 # release.sh и ship-ios.sh ищут ровно одну строку MARKETING_VERSION
 settings:
   base:
-    MARKETING_VERSION: "1.80"
-    CURRENT_PROJECT_VERSION: "80"
+    MARKETING_VERSION: "1.81"
+    CURRENT_PROJECT_VERSION: "81"
 targets:
   FIXXE:
     type: application

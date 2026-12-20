@@ -17,7 +17,7 @@ final class CbRateUITests: XCTestCase {
         // «1 USD = 108.1902 RSD»: к динару, единицами и знаками банка
         let usd = app.descendants(matching: .any)["rate-USD"]
         XCTAssertTrue(usd.waitForExistence(timeout: 10))
-        XCTAssertNotNil(usd.label.range(of: #"^1 USD = \d+\.\d{4} RSD$"#, options: .regularExpression),
+        XCTAssertNotNil(usd.label.range(of: #"^1 USD = \d+(\.\d{0,3}[1-9])? RSD$"#, options: .regularExpression),
                         "строка USD: «\(usd.label)»")
     }
 }

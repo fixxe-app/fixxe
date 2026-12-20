@@ -1,2 +1,1 @@
-• Widget: each widget can now have its own rate source — same as in the app, the market rate or a central bank. Choose it in the widget settings.
-• If a bank’s site does not respond, the app now clearly warns that the official rate may be out of date.
+• Currency names now start at the left edge of the row, so a long rate line (for example, a market rate in central bank mode) no longer cuts them off.

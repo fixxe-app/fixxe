@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.80';
+const APP_VERSION = '1.81';
 
 /* ---------- Persistence ---------- */
 const store = {

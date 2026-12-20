@@ -51,7 +51,8 @@ function inspect(d, tag){
       check(e.left >= box.left - 0.5 && e.right <= box.right + 0.5, `${t}: ${name} за краем карточки (${Math.round(e.left)}…${Math.round(e.right)} при ${Math.round(box.left)}…${Math.round(box.right)})`);
     const inp = card.querySelector('.amount');
     check(inp.scrollWidth <= inp.clientWidth, `${t}: сумма «${inp.value}» не видна целиком (${inp.scrollWidth} > ${inp.clientWidth})`);
-    check(Math.abs(n.left - c.left) <= 2, `${t}: название не под кодом (${Math.round(n.left)} vs ${Math.round(c.left)})`);
+    // название — от левого края, под крестиком (как на iOS): под кодом его обрезала длинная строка курса
+    check(Math.abs(n.left - x.left) <= 2, `${t}: название не под крестиком (${Math.round(n.left)} vs ${Math.round(x.left)})`);
   }
 }
 
